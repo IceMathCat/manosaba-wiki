@@ -62,6 +62,8 @@ class Renderer:
     SEP = re.compile(r'^\s*\|?\s*:?-{1,}:?\s*(?:\|\s*:?-{1,}:?\s*)*\|?\s*$')
     FILTER = re.compile(r'^<!--\s*filter:\s*(.+?)\s*-->\s*$')
     COLOR = re.compile(r'\{\{(#[0-9a-fA-F]{6}):([^{}\n]+)\}\}')
+    NAME_HEADS = ('名称', '道具', '产物', '武器')
+    RARITY_HEADS = ('稀有度', '品质')
 
     def __init__(self, src_rel):
         self.src_rel = src_rel.replace(os.sep, '/')
@@ -72,6 +74,8 @@ class Renderer:
         self.headings = []
         self.ids = {}
         self.plain = []
+        self.current_rarity = None
+        self.item_rarity = {}
 
     def slug_base(self, text):
         '''把标题文字转成锚点的基础形式，不登记重名。链接里的 #锚点 也按这个规则计算。'''
@@ -108,6 +112,36 @@ class Renderer:
         '''写进搜索索引的纯文本：去掉颜色标记与链接语法。'''
         s = self.COLOR.sub(r'\2', s)
         return re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', s)
+
+    def collect_item_rarity(self, lines):
+        '''从带稀有度列的表格收集 名称 -> 稀有度，供同页无稀有度列的武器表使用。'''
+        mapping = {}
+        i = 0
+        n = len(lines)
+        while i + 1 < n:
+            line = lines[i]
+            if '|' in line and '|' in lines[i + 1] and self.SEP.match(lines[i + 1]):
+                head = self.split_row(line)
+                name_col = next((k for k, h in enumerate(head) if h in self.NAME_HEADS), None)
+                rarity_col = next((k for k, h in enumerate(head) if h in self.RARITY_HEADS), None)
+                if name_col is not None and rarity_col is not None:
+                    j = i + 2
+                    while j < n and lines[j].strip() and '|' in lines[j]:
+                        cells = self.split_row(lines[j])
+                        if len(cells) > max(name_col, rarity_col):
+                            name = self.text(cells[name_col]).strip()
+                            rarity = cells[rarity_col].strip()
+                            if name and rarity in RARITY:
+                                if name not in mapping:
+                                    mapping[name] = rarity
+                                base = re.sub(r'[（(][^（）()]*[）)]$', '', name).strip()
+                                if base and base != name and base not in mapping:
+                                    mapping[base] = rarity
+                        j += 1
+                    i = j
+                    continue
+            i += 1
+        return mapping
 
     # 合成表：页面里用 recipes 块写死配方数据，前端按数据画出九宫格。
     CRAFT_TYPES = {'shaped': '图形', 'shapeless': '无序', 'transmute': '转化', 'campfire': '营火'}
@@ -206,9 +240,12 @@ class Renderer:
         script = json.dumps(payload, ensure_ascii=False).replace('</', '<\\/')
         table = ['<noscript><table><thead><tr><th>产物</th><th>摆放</th><th>材料</th><th>说明</th></tr></thead><tbody>']
         for rar, name, kind, mats, note in rows:
+            name_html = html.escape(name)
+            if rar in RARITY:
+                name_html = '<span class="quality-name rar-%s">%s</span>' % (rar, name_html)
             table.append('<tr><td>%s%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
                 ('<span class="rar rar-%s">%s</span> ' % (rar, rar)) if rar in RARITY else '',
-                html.escape(name), html.escape(kind), html.escape(mats), html.escape(note)))
+                name_html, html.escape(kind), html.escape(mats), html.escape(note)))
         table.append('</tbody></table></noscript>')
         return '<div class="recipes" id="recipes"></div><script type="application/json" id="recipes-data">%s</script>%s' % (
             script, ''.join(table))
@@ -219,6 +256,12 @@ class Renderer:
         if s in RARITY:
             return '<span class="rar rar-%s">%s</span>' % (s, s)
         return self.inline(c)
+
+    def quality_cell(self, c, rarity):
+        '''名称单元格：按稀有度上色，保留链接与其他行内格式。'''
+        if rarity in RARITY and c.strip():
+            return '<span class="quality-name rar-%s">%s</span>' % (rarity, self.cell(c))
+        return self.cell(c)
 
     def inline(self, s):
         codes = []
@@ -335,15 +378,21 @@ class Renderer:
                 plain = re.sub(r'[`*]', '', plain).strip()
                 sid = self.slug(plain)
                 if plain in RARITY:
+                    self.current_rarity = plain
                     disp = '%s %s' % (plain, RARITY[plain])
                     self.headings.append((level, disp, sid))
                     self.plain.append(disp)
                     inner = '<span class="rar rar-%s">%s</span>%s' % (plain, plain, RARITY[plain])
                     out.append('<h%d id="%s" class="rar-h">%s</h%d>' % (level, html.escape(sid, quote=True), inner, level))
                 else:
+                    if level <= 2:
+                        self.current_rarity = None
+                    inner = self.inline(text)
+                    if level == 3 and self.current_rarity in RARITY:
+                        inner = '<span class="quality-name rar-%s">%s</span>' % (self.current_rarity, inner)
                     self.headings.append((level, plain, sid))
                     self.plain.append(plain)
-                    out.append('<h%d id="%s">%s</h%d>' % (level, html.escape(sid, quote=True), self.inline(text), level))
+                    out.append('<h%d id="%s">%s</h%d>' % (level, html.escape(sid, quote=True), inner, level))
                 i += 1; continue
             if self.HR.match(line):
                 out.append('<hr>'); i += 1; continue
@@ -362,12 +411,26 @@ class Renderer:
                     t.append('<th%s>%s</th>' % (' style="text-align:%s"' % a if a else '', self.cell(c)))
                     self.plain.append(self.text(c))
                 t.append('</tr></thead><tbody>')
+                name_col = next((k for k, h in enumerate(head) if h in self.NAME_HEADS), None)
+                rarity_col = next((k for k, h in enumerate(head) if h in self.RARITY_HEADS), None)
                 for r in rows:
+                    row_rarity = None
+                    if rarity_col is not None and rarity_col < len(r):
+                        rv = r[rarity_col].strip()
+                        if rv in RARITY:
+                            row_rarity = rv
                     t.append('<tr>')
                     for k in range(len(head)):
                         c = r[k] if k < len(r) else ''
                         a = aligns[k] if k < len(aligns) else ''
-                        t.append('<td%s>%s</td>' % (' style="text-align:%s"' % a if a else '', self.cell(c)))
+                        if name_col is not None and k == name_col:
+                            qr = row_rarity
+                            if qr is None and head[k] in ('武器', '道具', '产物'):
+                                qr = self.item_rarity.get(self.text(c).strip())
+                            cell_html = self.quality_cell(c, qr)
+                        else:
+                            cell_html = self.cell(c)
+                        t.append('<td%s>%s</td>' % (' style="text-align:%s"' % a if a else '', cell_html))
                         self.plain.append(self.text(c))
                     t.append('</tr>')
                 t.append('</tbody></table>')
@@ -458,6 +521,7 @@ class Renderer:
 
     def render(self, text):
         lines = text.replace('\r\n', '\n').replace('\r', '\n').split('\n')
+        self.item_rarity = self.collect_item_rarity(lines)
         body = ''.join(self.blocks(lines))
         title = next((t for lv, t, _ in self.headings if lv == 1), self.src_rel)
         return body, title

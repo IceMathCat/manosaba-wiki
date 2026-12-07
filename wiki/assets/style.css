@@ -225,6 +225,13 @@ h2.rar-h .rar { margin-right: .5em; }
   paint-order: stroke fill;
 }
 
+/* 道具与武器的品质名：沿用稀有度色，细描边压住浅色 */
+.quality-name {
+  -webkit-text-stroke: 0.25px rgba(0, 0, 0, .35);
+  paint-order: stroke fill;
+}
+.quality-name a { color: inherit; }
+
 /* 可筛选表格 */
 .fctl {
   display: flex;

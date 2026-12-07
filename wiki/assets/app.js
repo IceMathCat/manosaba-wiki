@@ -248,7 +248,8 @@
       out += '<span class="slot slot-out"' + bgStyle() + '>' + itemHtml(r.result) + '</span></div>';
       var cap = '';
       if (r.rarity) cap += '<span class="rar rar-' + esc(r.rarity) + '">' + esc(r.rarity) + '</span>';
-      cap += '<strong>' + nameHtml(r.result) + '</strong>';
+      var nameClass = r.rarity ? ' class="quality-name rar-' + esc(r.rarity) + '"' : '';
+      cap += '<strong' + nameClass + '>' + nameHtml(r.result) + '</strong>';
       cap += '<span class="ctype">' + esc(types[type] || '') + '</span>';
       cap += '<br>材料：' + matsHtml(list);
       if (r.note) cap += '<br>' + esc(r.note);
