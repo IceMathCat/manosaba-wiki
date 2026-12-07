@@ -102,9 +102,23 @@
     var heads = table.querySelectorAll('thead th');
     var rows = table.querySelectorAll('tbody tr');
     var names = (wrap.getAttribute('data-filter') || '').split(',');
+    var searchCols = (wrap.getAttribute('data-search') || '').split(',').filter(function (x) {
+      return x !== '';
+    }).map(Number);
     var ctl = document.createElement('div');
     ctl.className = 'fctl';
     var selects = [];
+    var search = null;
+    if (searchCols.length) {
+      var slabel = document.createElement('label');
+      slabel.appendChild(document.createTextNode('搜索 '));
+      search = document.createElement('input');
+      search.type = 'search';
+      search.placeholder = '名称或摘要';
+      search.className = 'fsearch';
+      slabel.appendChild(search);
+      ctl.appendChild(slabel);
+    }
     names.forEach(function (name) {
       name = name.trim();
       var col = -1;
@@ -143,7 +157,7 @@
       ctl.appendChild(label);
       selects.push({ col: col, el: sel });
     });
-    if (!selects.length) return;
+    if (!selects.length && !search) return;
     var reset = document.createElement('button');
     reset.type = 'button';
     reset.textContent = '重置';
@@ -156,6 +170,15 @@
       var shown = 0;
       for (var r = 0; r < rows.length; r++) {
         var ok = true;
+        var q = search ? search.value.trim().toLowerCase() : '';
+        if (q) {
+          var hit = false;
+          for (var si = 0; si < searchCols.length; si++) {
+            var cell = rows[r].cells[searchCols[si]];
+            if (cell && cell.textContent.toLowerCase().indexOf(q) >= 0) { hit = true; break; }
+          }
+          if (!hit) ok = false;
+        }
         for (var k = 0; k < selects.length; k++) {
           var want = selects[k].el.value;
           if (want !== '全部' && rows[r].cells[selects[k].col].textContent.trim() !== want) { ok = false; break; }
@@ -166,8 +189,10 @@
       count.textContent = '显示 ' + shown + ' / ' + rows.length + ' 项';
     }
     selects.forEach(function (s) { s.el.addEventListener('change', apply); });
+    if (search) search.addEventListener('input', apply);
     reset.addEventListener('click', function () {
       selects.forEach(function (s) { s.el.value = '全部'; });
+      if (search) search.value = '';
       apply();
     });
     apply();

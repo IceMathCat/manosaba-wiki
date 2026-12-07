@@ -44,18 +44,18 @@
     - [](systems/magic/23-reach.md)
     - [](systems/magic/24-portal.md)
     - [](systems/magic/101-majokiller.md)
-  - [道具总览](systems/props/index.md)
-    - [通用道具](systems/props/common.md)
-    - [物资池道具](systems/props/general.md)
-    - [道具包：Tiroaw](systems/props/pack-tiroaw.md)
-    - [道具包：Skadi](systems/props/pack-skadi.md)
-    - [道具包：Myc](systems/props/pack-myc.md)
-    - [道具包：Mtiao](systems/props/pack-mtiao.md)
-    - [道具包：Songbing](systems/props/pack-songbing.md)
-    - [道具包：Rain](systems/props/pack-rain.md)
-    - [道具包：Anan](systems/props/pack-anan.md)
-    - [合成表](systems/props/recipes.md)
-    - [按获取途径查道具](systems/props/by-source.md)
+  - [道具大全](systems/props/index.md)
+    - [通用道具](systems/props/common.md) <!-- hidden -->
+    - [物资池道具](systems/props/general.md) <!-- hidden -->
+    - [道具包：Tiroaw](systems/props/pack-tiroaw.md) <!-- hidden -->
+    - [道具包：Skadi](systems/props/pack-skadi.md) <!-- hidden -->
+    - [道具包：Myc](systems/props/pack-myc.md) <!-- hidden -->
+    - [道具包：Mtiao](systems/props/pack-mtiao.md) <!-- hidden -->
+    - [道具包：Songbing](systems/props/pack-songbing.md) <!-- hidden -->
+    - [道具包：Rain](systems/props/pack-rain.md) <!-- hidden -->
+    - [道具包：Anan](systems/props/pack-anan.md) <!-- hidden -->
+    - [合成表](systems/props/recipes.md) <!-- hidden -->
+    - [按获取途径查道具](systems/props/by-source.md) <!-- hidden -->
   - [天赋](systems/talent.md)
   - [饰品](systems/accessories.md)
   - [武器](systems/weapons.md)

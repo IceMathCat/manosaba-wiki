@@ -61,6 +61,7 @@ class Renderer:
     LIST = re.compile(r'^(\s*)([-*+]|\d+[.)])\s+(.*)$')
     SEP = re.compile(r'^\s*\|?\s*:?-{1,}:?\s*(?:\|\s*:?-{1,}:?\s*)*\|?\s*$')
     FILTER = re.compile(r'^<!--\s*filter:\s*(.+?)\s*-->\s*$')
+    SEARCH = re.compile(r'^<!--\s*search:\s*(.+?)\s*-->\s*$')
     COLOR = re.compile(r'\{\{(#[0-9a-fA-F]{6}):([^{}\n]+)\}\}')
     NAME_HEADS = ('名称', '道具', '产物', '武器')
     RARITY_HEADS = ('稀有度', '品质')
@@ -335,17 +336,19 @@ class Renderer:
         i = 0
         n = len(lines)
         pending = None
+        pending_search = None
         while i < n:
             line = lines[i]
             if not line.strip():
                 i += 1; continue
             m = self.FILTER.match(line)
             if m:
-                j = i + 1
-                if j + 1 < n and '|' in lines[j] and self.SEP.match(lines[j + 1]):
-                    pending = [c.strip() for c in m.group(1).split(',') if c.strip()]
-                    i = j
-                    line = lines[i]
+                pending = [c.strip() for c in m.group(1).split(',') if c.strip()]
+                i += 1; continue
+            m = self.SEARCH.match(line)
+            if m:
+                pending_search = [c.strip() for c in m.group(1).split(',') if c.strip()]
+                i += 1; continue
             m = self.FENCE.match(line)
             if m:
                 mark, lang = m.group(2)[0] * 3, m.group(3)
@@ -435,10 +438,21 @@ class Renderer:
                     t.append('</tr>')
                 t.append('</tbody></table>')
                 table_html = ''.join(t)
-                if pending:
-                    table_html = '<div class="ftable" data-filter="%s">%s</div>' % (
-                        html.escape(','.join(pending), quote=True), table_html)
+                if pending or pending_search:
+                    attrs = ''
+                    if pending:
+                        attrs += ' data-filter="%s"' % html.escape(','.join(pending), quote=True)
+                    if pending_search:
+                        cols = []
+                        for name in pending_search:
+                            for k, h in enumerate(head):
+                                if h == name:
+                                    cols.append(str(k)); break
+                        if cols:
+                            attrs += ' data-search="%s"' % ','.join(cols)
+                    table_html = '<div class="ftable"%s>%s</div>' % (attrs, table_html)
                     pending = None
+                    pending_search = None
                 out.append(table_html); continue
             if line.lstrip().startswith('>'):
                 body = []
@@ -538,9 +552,13 @@ def parse_nav(path):
                 continue
             indent = len(m.group(1).expandtabs(4))
             body = m.group(2).strip()
+            hidden = '<!-- hidden -->' in body
+            if hidden:
+                body = body.replace('<!-- hidden -->', '').strip()
             lm = re.match(r'\[([^\]]*)\]\(([^)]+)\)', body)
             label = lm.group(1) if lm else body
-            node = {'label': label if label else '*', 'href': lm.group(2) if lm else None, 'children': []}
+            node = {'label': label if label else '*', 'href': lm.group(2) if lm else None,
+                    'children': [], 'hidden': hidden}
             while stack and stack[-1][0] >= indent:
                 stack.pop()
             stack[-1][1].append(node)
@@ -579,6 +597,8 @@ def nav_data(nodes, titles, top=False):
     '''把 nav.md 解析出的树转成前端用的精简结构：l 标签，p 页面 id，c 子节点。'''
     out = []
     for node in nodes:
+        if node.get('hidden'):
+            continue
         target = os.path.normpath(node['href']).replace(os.sep, '/') if node['href'] else None
         label = titles.get(target, node['label']) if node['label'] == '*' else node['label']
         item = {'l': label, 'p': target[:-3] if target else None, 'c': nav_data(node['children'], titles)}
@@ -686,6 +706,8 @@ def build(check_only=False, single=False):
             walk(node['children'])
     walk(nav)
     for rel in pages:
+        if rel.startswith('systems/props/items/') and rel.endswith('.md'):
+            continue
         if rel not in nav_targets:
             problems.append('%s 未出现在 nav.md' % rel)
     for t in sorted(nav_targets):
