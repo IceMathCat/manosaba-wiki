@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "match":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "custom_data": "{match:1b}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_skadi:effection/common/match/match_used"
+    }
+}

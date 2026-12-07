@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "props": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "components": {
+            "minecraft:custom_data": "{g4Flashbang:1b,g4props:1b}"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "minigames:mini4/interaction_props/flashbang_use"
+  }
+}

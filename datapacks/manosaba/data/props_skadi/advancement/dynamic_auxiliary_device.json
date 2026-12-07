@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "dynamic_auxiliary_device":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "custom_data": "{dynamic_auxiliary_device:1b}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_skadi:effection/common/dynamic_auxiliary_device/dynamic_auxiliary_device_used"
+    }
+}

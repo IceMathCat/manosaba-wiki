@@ -1,0 +1,2 @@
+##观看教程道具
+item replace entity @s hotbar.7 with book[custom_name={text:"观看教程",color:"#FFEA00",bold:true,italic:false},lore=[[{text:"右键使用以观看 ",color:white,italic:false,bold:false},{text:"『囚庭演定』",color:"#ED777F",italic:false,bold:false},{text:" 教程",color:white,italic:false,bold:false}]],consumable={sound:intentionally_empty,consume_seconds:0},custom_data={tutorial1:1b},use_cooldown={cooldown_group:"manosaba:tutorial",seconds:3s},item_name="noDrop",item_model="minecraft:enchanted_book"]

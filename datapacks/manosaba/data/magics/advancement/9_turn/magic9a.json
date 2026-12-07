@@ -1,0 +1,16 @@
+{
+    "criteria": {"magic_9a":{
+        "trigger":"consume_item",
+        "conditions": {
+            "item": {
+                "items": "coal",
+                "components": {
+                    "item_model": "magics:magic_9a"
+                }}
+            }
+        }
+    },
+    "rewards": {
+        "function": "magics:use/9_turn/magic_9a_ask"
+    }
+}

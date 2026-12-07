@@ -1,0 +1,12 @@
+{
+    "criteria": {
+        "maago":{
+            "trigger":"player_hurt_entity",
+            "conditions": {
+            }
+        }
+    },
+    "rewards": {
+        "function": "plugins:asks/maago/maago_attack_check"
+    }
+}

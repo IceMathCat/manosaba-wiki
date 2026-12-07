@@ -1,0 +1,39 @@
+{
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": [
+  {"text": "钝拙近战\n", "color": "#40436b"},
+  {"text": "3.0", "bold": true, "italic": false, "color": "white"},
+  {"text": " 🗡", "color": "#ff2e2e", "italic": false},
+  {"text": " | ", "italic": false, "color": "gray"},
+  {"text": "2.0", "bold": true, "italic": false, "color": "green"},
+  {"text": " ⌚", "italic": false, "color": "#ffd438"},
+  {"text": " | ", "italic": false, "color": "gray"},
+  {"text": "3.0", "bold": true, "italic": false, "color": "white"},
+  {"text": " 📏\n", "bold": true, "italic": false, "color": "#90ecfe"},
+  {"text": "⊱  ", "italic": false, "color": "yellow"},
+  {"text": "一根结实的粗树枝，也许能用来防身", "italic": false, "color": "gray"}
+],
+    "icon": {
+      "count": 1,
+      "id": "minecraft:shield",
+      "components": {
+        "item_model": "manosaba:branch"
+      }
+    },
+    "show_toast": false,
+    "title": {
+      "text": "粗树枝",
+      "color": "gray"
+    }
+  },
+  "parent": "guide:prop/gray/weapon",
+  "sends_telemetry_event": false
+}

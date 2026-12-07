@@ -1,0 +1,18 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "items": "iron_ingot",
+                    "components": {
+                        "item_model": "manosaba:revolver"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_myc:asks/unique/realgun"
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "criteria": {
+        "kurobe":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "item_model": "plugin:kurobe"
+                    },
+                    "items": "minecraft:popped_chorus_fruit"
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "plugins:asks/kurobe/kurobe_give_hairband"
+    }
+}

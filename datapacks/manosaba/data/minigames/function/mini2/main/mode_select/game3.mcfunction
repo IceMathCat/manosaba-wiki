@@ -1,0 +1,11 @@
+#神风大战
+execute as @a[scores={Playing=2}] at @s run tp @s ~ ~2 ~
+clone 306 -1 991 355 2 1079 206 -9 991
+title @a[scores={Playing=2}] title [{"text":"模式：","color":"gray"},{"text":"神风","bold":true,"color":"#ff7ace"},{"text":"大战","bold":true,"color":"#d60000"}]
+title @a[scores={Playing=2}] subtitle [{"text":"你拥有","color":"white"},{"text":"苦","color":"dark_green"},{"text":"力","color":"green"},{"text":"怕","color":"dark_green"},{"text":"刷","color":"green"},{"text":"怪","color":"dark_green"},{"text":"蛋","color":"green"},{"text":"和","color":"white"},{"text":"力度","color":"yellow"},{"text":"不同的","color":"white"},{"text":"击退铲","color":"gold"},{"text":"，把所有人","color":"white"},{"text":"炸下去","color":"red"},{"text":"！","color":"white"}]
+give @a[scores={Playing=2}] wooden_shovel[custom_name=[{"sprite":"block/stone","italic":false,"color":"white"}],enchantment_glint_override=false,enchantments={knockback:1},unbreakable={},item_model="minecraft:stone_shovel",attribute_modifiers=[{type:attack_speed,amount:-1,operation:add_value,id:"1776430407906"}]]
+give @a[scores={Playing=2}] wooden_shovel[custom_name=[{"sprite":"block/raw_iron_block","italic":false,"color":"white"}],enchantment_glint_override=false,enchantments={knockback:2},unbreakable={},item_model="minecraft:iron_shovel",attribute_modifiers=[{type:attack_speed,amount:-2,operation:add_value,id:"1776430407906"}]]
+give @a[scores={Playing=2}] wooden_shovel[custom_name=[{"sprite":"block/netherite_block","italic":false,"color":"white"}],enchantment_glint_override=false,enchantments={knockback:4},unbreakable={},item_model="minecraft:netherite_shovel",attribute_modifiers=[{type:attack_speed,amount:-3,operation:add_value,id:"1776430407906"}]]
+#give @a[scores={Playing=2}] wooden_shovel[custom_name=[{"sprite":"block/bedrock","italic":false,"color":"white"}],enchantment_glint_override=false,enchantments={knockback:6},unbreakable={},item_model="minecraft:mace",attribute_modifiers=[{type:attack_speed,amount:-3.5,operation:add_value,id:"1776430407906"}]]
+
+schedule function minigames:mini2/main/mode_select/game3_bedrock_shovel 60s

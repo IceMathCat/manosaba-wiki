@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "incorporeity_damage": {
+      "trigger": "entity_hurt_player",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "minecraft:player",
+                "advancements": {
+                  "props_skadi:mirror_shard_status": true
+                }
+              }
+            }
+          }
+        ],
+        "damage": {
+          "source_entity": {
+            "type": "minecraft:player"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "props_skadi:effection/common/mirror_shard/mirror_shard_damage_check"
+  }
+}

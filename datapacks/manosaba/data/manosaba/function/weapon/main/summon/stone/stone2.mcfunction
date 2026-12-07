@@ -1,0 +1,2 @@
+
+$summon minecraft:item_display 479.5 17.216248262542987 445.5 {Rotation: [90.0f, 0.0f], item:$(stone), transformation: {left_rotation: [0.0f, -0.26723838f, 0.0f, 0.96363044f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [0.4375f, 0.43750018f, 0.4375f], translation: [0.0f, 0.0f, 0.0f]},Tags:["weapon_display","stone"],data:{"cost":1}}

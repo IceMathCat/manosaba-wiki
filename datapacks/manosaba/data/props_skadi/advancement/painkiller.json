@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "painkiller":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "custom_data": "{painkiller:1b}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_skadi:effection/common/painkiller/painkiller_used"
+    }
+}

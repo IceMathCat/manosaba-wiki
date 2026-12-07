@@ -1,0 +1,39 @@
+{
+  "criteria": {
+    "2": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat":false,
+    "hidden":false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+"description": [
+  {"text": "材料\n", "color": "#69ff24"},
+  {"text": "可合成：\n", "bold": true, "italic": false, "color": "yellow"},
+  {"text": "⊱  ", "italic": false, "color": "green"},
+  {"text": "雨伞(1/3)\n", "italic": false, "color": "dark_green"},
+  {"text": "⊱  ", "italic": false, "color": "green"},
+  {"text": "假人(1/4)（需要3个本道具以合成）\n", "italic": false, "color": "dark_green"},
+  {"text": "⊱  ", "italic": false, "color": "green"},
+  {"text": "简易莫洛托夫(1/3)\n", "italic": false, "color": "dark_green"},
+  {"text": "⊱  ", "italic": false, "color": "yellow"},
+  {"text": "一个被磨得有些发亮的小布包，像是用碎布头一点点拼凑缝制而成的。\n", "italic": false, "color": "gray"},
+  {"text": "     ", "italic": false, "color": "yellow"},
+  {"text": "只穿一次就扔掉也太浪费了desuwa", "color": "light_purple"}
+],
+    "icon": {
+      "count": 1,
+      "id": "minecraft:shield",
+      "components": {
+        "item_model": "manosaba:sewing_kit"
+      }
+    },
+    "show_toast": false,
+    "title": {
+      "text":"针线包","color":"green"
+    }
+  },
+  "parent":"guide:prop/green/sundry",
+  "sends_telemetry_event": false
+}

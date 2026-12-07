@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "custom_data": "{syringe_shrink:1b}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_myc:effection/common/syringe_shrink/shrink_ask"
+    }
+}

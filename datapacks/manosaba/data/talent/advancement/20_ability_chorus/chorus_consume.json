@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "consume": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "#minecraft:food"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "talent:effection/20_ability_chorus/chorus_consume"
+  }
+}

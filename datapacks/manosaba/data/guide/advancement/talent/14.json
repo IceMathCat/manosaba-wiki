@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "talent": {
+      "trigger": "impossible"
+    }
+  },
+  "display": {
+    "hidden":false,
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "每天一次，受伤后若生命值≤5则最大生命值-4，获得2秒无敌并恢复4点生命值","color": "#ff4329"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:iron_door"
+    },
+    "show_toast":false,
+    "title": {
+      "text": "不渝不屈","color": "#ff4329"
+    }
+  },
+  "parent":"guide:talent/13",
+  "sends_telemetry_event": false
+}

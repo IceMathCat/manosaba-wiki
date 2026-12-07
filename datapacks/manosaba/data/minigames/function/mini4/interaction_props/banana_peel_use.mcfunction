@@ -1,0 +1,3 @@
+playsound minecraft:entity.cod.flop player @a ~ ~ ~ 3 0
+summon minecraft:item_display ~ ~0.4125 ~ {Tags:["g4_item_display","g4_banana_peel"],billboard: "vertical", item: {count: 1, id: "minecraft:yellow_dye"}, transformation: {left_rotation: [-0.7071068f, -1.204196E-8f, -1.204196E-8f, 0.7071068f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [1.7499998f, 1.7499999f, 1.75f], translation: [0.0f, 0.0f, 0.0f]}}
+advancement revoke @s only minigames:g4/banana_peel

@@ -1,0 +1,18 @@
+{
+    "criteria": {
+        "magent":{
+            "trigger": "inventory_changed",
+            "conditions": {
+                "items":[
+                    {
+                        "components": {
+                              "item_model":"magent_bomb"
+                            }
+                        }
+                ]
+            }
+        }
+    },
+
+    "rewards": {"function":"props_mtiao:effection/magent_bomb/attain"}
+}

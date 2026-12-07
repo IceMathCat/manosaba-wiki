@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "simple_explosive":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "custom_data": "{simple_explosive:1b}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_skadi:effection/common/simple_explosive/simple_explosive_used"
+    }
+}

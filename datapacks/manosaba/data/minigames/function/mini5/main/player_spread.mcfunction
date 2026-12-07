@@ -1,0 +1,2 @@
+execute as @a[scores={Playing=2}] run tp @s @e[type=armor_stand,tag=g5_spawnpoint,limit=1,sort=random]
+item replace entity @a[scores={Playing=2}] armor.feet with netherite_boots[enchantment_glint_override=false,enchantments={blast_protection:2},max_damage=2000]

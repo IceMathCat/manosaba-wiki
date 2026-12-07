@@ -1,0 +1,2 @@
+execute as @e[type=marker,tag=apiGas] at @s if score @s apiGasExpandTimer matches 1.. run scoreboard players remove @s apiGasExpandTimer 1
+execute as @e[type=marker,tag=apiGas] at @s unless score @s apiGasExpandTimer matches 1.. if score @s apiGasAge matches

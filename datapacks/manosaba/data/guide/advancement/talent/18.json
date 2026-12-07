@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "talent": {
+      "trigger": "impossible"
+    }
+  },
+  "display": {
+    "hidden":false,
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "奔跑时额外消耗饱食度，但速度会不断加快；停止奔跑后回复少量饱食度","color": "#9bcdff"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:iron_boots"
+    },
+    "show_toast":false,
+    "title": {
+      "text": "循梭微步","color": "#9bcdff"
+    }
+  },
+  "parent":"guide:talent/17",
+  "sends_telemetry_event": false
+}

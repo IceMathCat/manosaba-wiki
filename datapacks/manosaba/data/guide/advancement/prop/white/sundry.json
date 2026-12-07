@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "1": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat":false,
+    "hidden":false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+"description": [
+  {"text": "包括杂物、用于合成的材料的道具分类", "color": "red"}
+],
+    "icon": {
+      "count": 1,
+      "id": "minecraft:shield",
+      "components": {
+        "item_model": "feather"
+      }
+    },
+    "show_toast": false,
+    "title": {
+      "text":"杂项","color":"white"
+    }
+  },
+  "parent":"guide:prop/white/1_white",
+  "sends_telemetry_event": false
+}

@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "talent": {
+      "trigger": "impossible"
+    }
+  },
+  "display": {
+    "hidden":false,
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "初始携带绘卷，副手使用可激活绘卷，使用激活的绘卷将转变回普通绘卷\n将激活的绘卷掷到地上可开启通往画中位面的通道","color": "#651676"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:painting",
+      "components": {
+        "item_model": "manosaba:activated_scroll"
+      }
+    },
+    "show_toast":false,
+    "title": {
+      "text": "墨隙遗痕","color": "#651676"
+    }
+  },
+  "parent":"guide:talent/start",
+  "sends_telemetry_event": false
+}

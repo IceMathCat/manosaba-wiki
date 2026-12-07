@@ -1,0 +1,4 @@
+execute as @a[scores={ready=1,dead=0,role=1}] at @s run particle dust{color:[0.0,0.0,1.0],scale:1} ~ ~3.5 ~ 0 0 0 1.0 2 force @a[gamemode=creative,scores={isAdmin=1}]
+execute as @a[scores={ready=1,dead=0,role=2}] at @s run particle dust{color:[1.0,0.75,0.0],scale:1} ~ ~3.5 ~ 0 0 0 1.0 2 force @a[gamemode=creative,scores={isAdmin=1}]
+execute as @a[scores={ready=1,dead=0,role=3}] at @s run particle dust{color:[1.0,0.8,0.8],scale:1} ~ ~3.5 ~ 0 0 0 1.0 2 force @a[gamemode=creative,scores={isAdmin=1}]
+execute as @a[scores={ready=1,dead=0,role=4}] at @s run particle dust{color:[1.0,0.0,0.0],scale:1} ~ ~3.5 ~ 0 0 0 1.0 2 force @a[gamemode=creative,scores={isAdmin=1}]

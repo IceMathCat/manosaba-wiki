@@ -1,0 +1,39 @@
+[
+  {
+    "function": "minecraft:set_count",
+    "count": -1,
+    "add": true,
+    "conditions": [
+      {
+        "condition": "minecraft:entity_properties",
+        "entity": "this",
+        "predicate": {
+          "slots": {
+            "weapon.mainhand": {
+              "count": {
+                "min": 2
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "function": "minecraft:set_item",
+    "item": "minecraft:gunpowder",
+    "conditions": [
+      {
+        "condition": "minecraft:entity_properties",
+        "entity": "this",
+        "predicate": {
+          "slots": {
+            "weapon.mainhand": {
+              "count": 1
+            }
+          }
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+#item
+item replace entity @a[tag=1b2] hotbar.7 with coal[custom_name=[{text:"❆",color:white,bold:false,italic:false},{text:"凝剑",color:aqua,bold:true,italic:false},{text:"❆",color:white,bold:false,italic:false}],lore=[{text:""},{text:"凝聚出一把能够短时间存在的冰晶剑",color:white,bold:false,italic:true},{text:"魔力消耗:  100 MP",color:aqua,bold:false,italic:false},{text:"基础冷却*:  180 s",color:gold,bold:false,italic:false},{text:"持续时间:  10 s",color:green,bold:false,italic:false}],item_model="magics:magic_1b",consumable={consume_seconds:0,animation:bow,has_consume_particles:false,sound:intentionally_empty},custom_data={"noDrop":1b}]
+
+#sound
+execute as @a[tag=1b2] at @s run playsound block.glass.break ambient @s ~ ~ ~ 0.5 1.2
+execute as @a[tag=1b2] at @s run playsound block.beacon.deactivate ambient @a[distance=..10] ~ ~ ~ 0.5 0.7
+
+#tag-
+tag @a[tag=1b2] remove 1b2

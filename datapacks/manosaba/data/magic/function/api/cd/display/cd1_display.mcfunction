@@ -1,0 +1,7 @@
+advancement revoke @s only magic:title/magic_a
+
+execute if score @s actionbar_block matches 1.. run return fail
+
+execute unless score @s cd1d matches -1 run return run title @s actionbar [{text:"⌚  ",color:gold,bold:false,italic:false},{text:"[ ",color:yellow,bold:true,italic:false},{score:{name:"@s",objective:"cd1"},color:white,bold:false,italic:false},{text:".",color:white,bold:false,italic:false},{score:{name:"@s",objective:"cd1d"},color:white,bold:false,italic:false},{text:" ]",color:yellow,bold:true,italic:false},"        ",{text:"🔮  ",color:"#d573ff",bold:false,italic:false},{text:"[ ",color:yellow,bold:true,italic:false},{score:{name:"@s",objective:"MP"},color:aqua,bold:false,italic:false},{text:" ]",color:yellow,bold:true,italic:false}]
+
+title @s actionbar [{text:"⌚  ",color:gold,bold:false,italic:false},{text:"[ ",color:yellow,bold:true,italic:false},{text:"✔",color:green,bold:true,italic:false},{text:" ]",color:yellow,bold:true,italic:false},"        ",{text:"🔮  ",color:"#d573ff",bold:false,italic:false},{text:"[ ",color:yellow,bold:true,italic:false},{score:{name:"@s",objective:"MP"},color:aqua,bold:false,italic:false},{text:" ]",color:yellow,bold:true,italic:false}]

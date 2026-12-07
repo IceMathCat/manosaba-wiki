@@ -1,0 +1,30 @@
+{
+  "criteria": {
+    "1": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat":false,
+    "hidden":false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+"description": [
+  {"text": "杂项\n", "color": "#69ff24"},
+  {"text": " ⊱   ", "italic": false, "color": "yellow"},
+  {"text": "随身携带，用于随时记录的笔记本，可以作为十分有价值的证物...？\n", "italic": false, "color": "gray"}
+],
+    "icon": {
+      "count": 1,
+      "id": "minecraft:shield",
+      "components": {
+        "item_model": "writable_book"
+      }
+    },
+    "show_toast": false,
+    "title": {
+      "text":"笔记本","color":"white"
+    }
+  },
+  "parent":"guide:prop/white/sundry",
+  "sends_telemetry_event": false
+}

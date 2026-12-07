@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "talent": {
+      "trigger": "impossible"
+    }
+  },
+  "display": {
+    "hidden":false,
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "初始携带道具「癫狂之触」，服用后进入「癫狂」状态，提升80％移速与15％伤害，并伴随严重的副作用","color": "#4B0082"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:sculk_vein"
+    },
+    "show_toast":false,
+    "title": {
+      "text": "狂嗜无度","color": "#4B0082"
+    }
+  },
+  "parent":"guide:talent/19",
+  "sends_telemetry_event": false
+}

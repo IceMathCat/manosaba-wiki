@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "talent": {
+      "trigger": "impossible"
+    }
+  },
+  "display": {
+    "hidden":false,
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "初始获得特殊道具“染血的铃铛”，在尸体附近使用以能够获知凶手的大致距离","color": "#b79bc0"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:bell"
+    },
+    "show_toast":false,
+    "title": {
+      "text": "通灵残响","color": "#b79bc0"
+    }
+  },
+  "parent":"guide:talent/18",
+  "sends_telemetry_event": false
+}

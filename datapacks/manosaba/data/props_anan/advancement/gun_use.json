@@ -1,0 +1,18 @@
+{
+  "criteria": {
+    "shot": {
+      "trigger": "minecraft:shot_crossbow",
+      "conditions": {
+        "item": {
+          "items": "minecraft:crossbow",
+          "components": {
+            "minecraft:custom_data": "{\"stun_gun\":1}"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "props_anan:asks/common/gun_use"
+  }
+}

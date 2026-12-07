@@ -1,0 +1,32 @@
+
+{
+  "condition": "any_of",
+  "terms": [
+    {
+  "condition": "minecraft:entity_properties",
+  "entity": "this",
+  "predicate": {
+        "slots": {
+            "hotbar.*": {
+                "components": {
+                    "item_name":"weapon"
+                }
+            }
+        }
+    }
+  },
+  {
+  "condition": "minecraft:entity_properties",
+  "entity": "this",
+  "predicate": {
+        "equipment": {
+            "offhand": {
+                "components": {
+                    "item_name": "weapon"
+                }
+            }
+        }
+    }
+  }
+]
+}

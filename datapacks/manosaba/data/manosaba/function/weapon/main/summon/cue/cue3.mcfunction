@@ -1,0 +1,1 @@
+$summon minecraft:item_display 524.375 18.68627538730291 476.25 {item:$(cue),Tags:["weapon_display","cue"],data:{"cost":2}}

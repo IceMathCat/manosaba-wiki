@@ -1,0 +1,30 @@
+give @s minecraft:redstone[\
+    item_model="minecraft:soul_lantern",\
+    custom_name={\
+        text:"灯笼",\
+        color:"green",\
+        bold:true,italic:false\
+    },\
+    lore=[\
+        {text:""},\
+        {text:"造型别致的灯笼",color:white,bold:false,italic:true},\
+        {text:"可以照亮黑暗",color:white,bold:false,italic:true},\
+        "",\
+        {text:"开启时手持消耗耐久",color:gray,bold:false,italic:true},\
+        {text:"光照效果需要动态光源",color:gray,bold:false,italic:true},\
+        {text:"tool",color:red,bold:true,italic:true}\
+    ],\
+    max_stack_size=1,\
+    max_damage=90,\
+    damage=0,\
+    consumable={\
+        animation:"none",\
+        has_consume_particles:false,\
+        consume_seconds:0.2,\
+        sound:"minecraft:block.lantern.hit"\
+    },\
+    use_cooldown={\
+        cooldown_group:"lantern",\
+        seconds:1\
+    }\
+]

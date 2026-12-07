@@ -1,0 +1,11 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"inventory_changed",
+            "conditions": {
+            }
+        }
+    },
+    "rewards": {
+    }
+}

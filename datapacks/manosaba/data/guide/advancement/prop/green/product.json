@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "1": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat":false,
+    "hidden":false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+"description": [
+  {"text": "囊就各式各样的具有神奇功能的道具分类", "color": "red"}
+],
+    "icon": {
+      "count": 1,
+      "id": "minecraft:shield",
+      "components": {
+        "item_model": "echo_shard"
+      }
+    },
+    "show_toast": false,
+    "title": {
+      "text":"成品","color":"white"
+    }
+  },
+  "parent":"guide:prop/green/2_green",
+  "sends_telemetry_event": false
+}

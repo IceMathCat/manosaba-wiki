@@ -1,0 +1,1 @@
+$schedule function minigames:mini2/main/mode_select/game$(num) 5s

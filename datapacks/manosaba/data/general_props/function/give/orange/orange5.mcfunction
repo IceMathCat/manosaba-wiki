@@ -1,0 +1,35 @@
+give @s minecraft:bell[\
+    item_model="manosaba:katana",\
+    custom_name={\
+        text:"妖刀",\
+        color:"gold",\
+        bold:true,italic:false\
+    },\
+    lore=[\
+        {text:""},\
+        {text:"",color:white,bold:false,italic:true},\
+        {text:"一位魔法少女曾许下心愿",color:white,bold:false,italic:true},\
+        {text:"愿望实现了，以她自身化为利刃为代价",color:white,bold:false,italic:true},\
+        "",\
+        {text:"这柄利剑中",color:gray,bold:false,italic:true},\
+        {text:"蕴含着无尽的憎恶",color:gray,bold:false,italic:true},\
+        {text:"magical weapon",color:red,bold:true,italic:true}\
+    ],\
+    max_stack_size=1,\
+    attribute_modifiers=[\
+        {\
+            type:"minecraft:attack_damage",\
+            operation:"add_value",\
+            amount:6,\
+            slot:"mainhand",\
+            id:"minecraft:base_attack_damage"\
+        },\
+        {\
+            type:"minecraft:attack_speed",\
+            operation:"add_value",\
+            amount:-2.4,\
+            slot:"mainhand",\
+            id:"minecraft:base_attack_speed"\
+        }\
+    ]\
+]

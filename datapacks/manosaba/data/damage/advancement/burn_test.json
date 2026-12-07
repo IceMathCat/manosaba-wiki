@@ -1,0 +1,26 @@
+{
+    "criteria": {"magnify":{
+        "trigger":"entity_hurt_player",
+        "conditions": {
+             "damage": {
+                "blocked": false,
+                "type": {
+                    "tags":[
+                        {
+                            "id":"minecraft:is_fire",
+                            "expected": true
+                        },
+                        {
+                            "id":"minecraft:is_projectile",
+                            "expected": false
+                        }
+                    ]
+                }
+            }
+        }
+        }
+    },
+    "rewards": {
+        "function": "damage:damages/burn_damage/burn_test"
+    }
+}

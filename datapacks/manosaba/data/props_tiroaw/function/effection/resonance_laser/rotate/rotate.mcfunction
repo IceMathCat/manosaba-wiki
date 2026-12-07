@@ -1,0 +1,1 @@
+$execute at @s positioned ~$(posX) ~$(posY) ~$(posZ) run rotate @s facing ~ ~ ~

@@ -1,0 +1,1 @@
+function manosaba:framework/players/role/majo/majo_assign with storage role:data

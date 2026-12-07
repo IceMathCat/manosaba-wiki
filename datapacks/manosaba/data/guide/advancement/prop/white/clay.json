@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "1": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat":false,
+    "hidden":false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+"description": [
+  {"text": "材料\n", "color": "#69ff24"},
+  {"text": "可合成：\n", "bold": true, "italic": false, "color": "yellow"},
+  {"text": "⊱  ", "italic": false, "color": "green"},
+  {"text": "螺纹钢(1/4)\n", "italic": false, "color": "dark_green"},
+  {"text": "⊱  ", "italic": false, "color": "yellow"},
+  {"text": "喷泉旁的黏土，它怀着理想,静静地等待着机会,一个“卷土重来”的机会", "italic": false, "color": "gray"}
+],
+    "icon": {
+      "count": 1,
+      "id": "minecraft:shield",
+      "components": {
+        "item_model": "clay_ball"
+      }
+    },
+    "show_toast": false,
+    "title": {
+      "text":"一捧黏土","color":"white"
+    }
+  },
+  "parent":"guide:prop/white/sundry",
+  "sends_telemetry_event": false
+}

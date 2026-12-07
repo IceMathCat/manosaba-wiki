@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "props": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "components": {
+            "minecraft:custom_data": "{g2m2_props:1b,g2m2_meteorite:1b}"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "minigames:mini2/interaction_props/m2_meteorite_use"
+  }
+}

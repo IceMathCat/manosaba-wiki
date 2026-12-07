@@ -1,0 +1,19 @@
+[
+  {
+    "function": "minecraft:set_item",
+    "item": "minecraft:ender_eye",
+    "conditions": [
+      {
+        "condition": "minecraft:entity_properties",
+        "entity": "this",
+        "predicate": {}
+      }
+    ]
+  },
+  {
+    "function": "minecraft:set_count",
+    "count": 20,
+    "add": false,
+    "conditions": []
+  }
+]

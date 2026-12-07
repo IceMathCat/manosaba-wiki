@@ -1,0 +1,1 @@
+$execute align x align y align z positioned ~0.5 ~0.5 ~0.5 run function api:gas/gas_marker_spawn {gas_marker_tag:$(gas_marker_tag)}

@@ -1,0 +1,14 @@
+{
+    "criteria": {"magnify":{
+        "trigger":"entity_hurt_player",
+        "conditions": {
+             "damage": {
+                "blocked": false
+            }
+        }
+        }
+    },
+    "rewards": {
+        "function": "damage:damages/total_test/total_test"
+    }
+}

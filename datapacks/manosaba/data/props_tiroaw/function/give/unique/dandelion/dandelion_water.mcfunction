@@ -1,0 +1,26 @@
+give @s minecraft:dandelion[\
+    item_model="manosaba:dandelion_water",\
+    custom_name={\
+        text:"蒲公英溶液",\
+        color:"gold",\
+        bold:true,italic:false\
+    },\
+    lore=[\
+        {text:""},\
+        {text:"由13药与那株特殊的蒲公英混合而成的液体",color:white,bold:false,italic:true},\
+        "",\
+        {text:"蒲公英的茎秆被捣碎放入后似乎...凝结出了一颗虚幻的种子?",color:gray,bold:false,italic:true},\
+        {text:"可以与武器食物等在物品栏合成",color:gray,bold:false,italic:true},\
+        {text:"medicine",color:red,bold:true,italic:true}\
+    ],\
+    consumable={\
+        animation:drink,\
+        has_consume_particles:false,\
+        consume_seconds:2,\
+        sound:"minecraft:entity.witch.drink"\
+    },\
+    max_stack_size=1,\
+    custom_data={\
+        potion:13\
+    }\
+]

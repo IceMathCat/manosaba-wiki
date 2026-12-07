@@ -1,0 +1,22 @@
+{
+    "criteria": {"magnify":{
+        "trigger":"entity_hurt_player",
+        "conditions": {
+             "damage": {
+                "blocked": false,
+                "type": {
+                    "tags":[
+                        {
+                            "id":"minecraft:is_explosion",
+                            "expected": true
+                        }
+                    ]
+                }
+            }
+        }
+        }
+    },
+    "rewards": {
+        "function": "damage:damages/explode_damage/explode_test"
+    }
+}

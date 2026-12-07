@@ -1,0 +1,15 @@
+{
+    "criteria": {
+        "interacted": {
+            "trigger": "player_interacted_with_entity",
+            "conditions":{
+                "entity":{
+                    "nbt": {"Tags":["settings","reset_button"]}
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "manosaba:interaction/settings/type/reset_game"
+    }
+}

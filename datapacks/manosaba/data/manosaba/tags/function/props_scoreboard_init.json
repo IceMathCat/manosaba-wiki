@@ -1,0 +1,11 @@
+{
+    "values": [
+        "props:scoreboard/scoreboard_init",
+        "props_myc:scoreboard/scoreboard_init",
+        "props_tiroaw:scoreboard/scoreboard_init",
+        "props_anan:scoreboard/scoreboard_init",
+        "props_mtiao:scoreboard/scoreboard_init",
+        "props_songbing:scoreboard/scoreboard_init",
+        "props_skadi:scoreboard/scoreboard_init"
+    ]
+}

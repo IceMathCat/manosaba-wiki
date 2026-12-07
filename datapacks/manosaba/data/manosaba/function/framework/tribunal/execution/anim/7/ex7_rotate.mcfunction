@@ -1,0 +1,2 @@
+$execute as @e[tag=ex7_centrifuge,type=block_display] at @s run tp @s ~ ~ ~ ~$(angular_speed) ~
+execute as @e[tag=ex7_centrifuge,type=block_display] at @s run tp @a[scores={ready=1,dead=0},tag=isExecuting] ^ ^ ^-5.5

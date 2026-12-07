@@ -1,0 +1,1 @@
+$summon minecraft:item_display 438.375 18.125 500.25 {Rotation: [-90.0f, 0.0f], item:$(cue), transformation: {left_rotation: [0.671151f, -0.66998076f, 0.22456396f, -0.22417238f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [1.0000002f, 1.0f, 0.99999976f], translation: [0.0f, 0.0f, 0.0f]},Tags:["weapon_display","cue"],data:{"cost":2}}

@@ -1,0 +1,15 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "items":"glowstone"
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_tiroaw:asks/common/energy_crystal/using"
+    }
+}

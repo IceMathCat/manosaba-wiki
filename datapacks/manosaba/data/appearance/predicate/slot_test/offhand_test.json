@@ -1,0 +1,13 @@
+{
+    "condition": "entity_properties",
+    "entity": "this",
+    "predicate": {
+        "slots": {
+            "weapon.offhand": {
+                "components": {
+                    "custom_data":{"appearance":1}
+                }
+            }
+        }
+    }
+}

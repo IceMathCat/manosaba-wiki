@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "talent": {
+      "trigger": "impossible"
+    }
+  },
+  "display": {
+    "hidden":false,
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "初始携带道具「摄魂角弓」，每次挽弓搭箭都会以血量上限增强威力，最后一箭将透支射手生命","color": "#d9a7ff"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:bow",
+      "components": {
+        "item_model": "manosaba:chivalrous"
+      }
+    },
+    "show_toast": false,
+    "title": {
+      "text": "注魂夷羿","color": "#d9a7ff"
+    }
+  },
+  "parent":"guide:talent/2",
+  "sends_telemetry_event": false
+}

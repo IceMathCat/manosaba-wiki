@@ -1,0 +1,2 @@
+##准备道具
+item replace entity @s hotbar.8 with book[custom_name={text:"开始演定",color:green,bold:true,italic:false},lore=[[{text:"右键使用以开启本场 ",color:white,italic:false,bold:false},{text:"『囚庭演定』",color:"#ED777F",italic:false,bold:false}]],consumable={sound:intentionally_empty,consume_seconds:0},custom_data={start:1b},use_cooldown={cooldown_group:"manosaba:start",seconds:3s},item_model="lime_candle",item_name="noDrop"]

@@ -1,0 +1,14 @@
+{
+  "condition": "minecraft:entity_properties",
+  "entity": "this",
+  "predicate": {
+    "movement": {
+      "speed": {
+        "min":0.01
+      }
+    },
+    "flags": {
+      "is_on_ground": true
+    }
+  }
+}

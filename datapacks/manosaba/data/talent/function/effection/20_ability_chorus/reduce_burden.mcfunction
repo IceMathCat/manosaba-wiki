@@ -1,0 +1,2 @@
+execute as @a[tag=chorus_talent] if score @s chorus_burden matches 1.. run scoreboard players remove @s chorus_burden 1
+execute if entity @a[tag=chorus_talent,scores={chorus_burden=1..}] run schedule function talent:effection/20_ability_chorus/reduce_burden 60s replace

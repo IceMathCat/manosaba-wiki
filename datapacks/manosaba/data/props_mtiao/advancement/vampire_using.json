@@ -1,0 +1,16 @@
+{
+    "criteria":{
+        "beauty":{
+            "trigger": "using_item",
+            "conditions": {
+                "item":{
+                    "components":{
+                        "minecraft:custom_data":"{\"vampire\":1,sharp:1b}"
+                    }
+                }
+            }
+        }          
+    },
+    "rewards": {
+        "function":"props_mtiao:effection/vampire/hurt"}
+}

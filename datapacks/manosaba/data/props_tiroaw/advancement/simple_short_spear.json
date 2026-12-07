@@ -1,0 +1,25 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"player_hurt_entity",
+            "conditions": {
+                "damage": {
+                    "type": {
+                        "source_entity": {
+                            "equipment": {
+                                "mainhand": {
+                                    "components": {
+                                        "item_model": "manosaba:simple_short_spear"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_tiroaw:effection/additional_damage/simple_short_spear"
+    }
+}

@@ -1,0 +1,28 @@
+give @s minecraft:quartz[\
+    item_model="manosaba:mirror",\
+    custom_name={\
+        text:"镜子",\
+        color:"dark_purple",\
+        bold:true,italic:false\
+    },\
+    lore=[\
+        {text:""},\
+        {text:"十分精致的镜子",color:white,bold:false,italic:true},\
+        {text:"其中仿佛可以窥见死亡",color:white,bold:false,italic:true},\
+        "",\
+        {text:"使用后可以隐身",color:gray,bold:false,italic:true},\
+        {text:"那么代价是什么呢？",color:gray,bold:false,italic:true},\
+        {text:"tool",color:red,bold:true,italic:true}\
+    ],\
+    max_stack_size=1,\
+    consumable={\
+        animation:"none",\
+        has_consume_particles:false,\
+        consume_seconds:1,\
+        sound:"minecraft:block.amethyst_cluster.step"\
+    },\
+    use_cooldown={\
+        cooldown_group:"mirror",\
+        seconds:1\
+    }\
+]

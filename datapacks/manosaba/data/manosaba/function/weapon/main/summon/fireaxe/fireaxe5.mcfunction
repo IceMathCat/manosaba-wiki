@@ -1,0 +1,1 @@
+$summon minecraft:item_display 507.21550965138476 17.409423828125 463.0625 {item:$(fireaxe), transformation: {left_rotation: [0.81480324f, 0.36729106f, 0.4398429f, -0.087926745f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [1.0000007f, 0.9999998f, 0.99999934f], translation: [0.0f, 0.0f, 0.0f]},Tags:["weapon_display","fireaxe"],data:{"cost":3}}

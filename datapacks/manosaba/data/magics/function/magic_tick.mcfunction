@@ -1,0 +1,1 @@
+execute as @a[scores={MagicSort=5,dead=0,ready=1}] run function magics:effection/5_reflect/magic5a_tick

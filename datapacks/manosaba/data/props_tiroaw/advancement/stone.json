@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"using_item",
+            "conditions": {
+                "item": {
+                    "components":{
+                        "item_model": "minecraft:stone"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_tiroaw:effection/stone/stone"
+    }
+}

@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "custom_data": "{syringe_lkn1r:1b}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_myc:effection/common/syringe_lkn1r/lkn1r_ask"
+    }
+}

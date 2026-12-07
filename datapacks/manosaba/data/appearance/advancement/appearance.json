@@ -1,0 +1,13 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"inventory_changed",
+            "conditions": {
+                "player": {"nbt":{"Tags":["appearance"]}}
+            }
+        }
+    },
+    "rewards": {
+        "function": "appearance:appearance_frame/appearance_detect"
+    }
+}

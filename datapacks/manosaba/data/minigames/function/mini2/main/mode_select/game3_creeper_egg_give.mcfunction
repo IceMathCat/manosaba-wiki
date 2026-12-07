@@ -1,0 +1,4 @@
+execute unless score @s g2checkCreeperEgg matches ..-1 store result score @s g2checkCreeperEgg run clear @s creeper_spawn_egg 0
+execute if score @s g2checkCreeperEgg matches ..0 run scoreboard players remove @s g2checkCreeperEgg 1
+execute if score @s g2checkCreeperEgg matches ..-20 run item replace entity @s weapon.offhand with creeper_spawn_egg[entity_data={id:creeper,Fuse:6000,ignited:1b,PersistenceRequired:1b,Tags:[g2m3_creeper]},can_place_on=[{blocks:red_concrete},{blocks:red_wool},{blocks:red_terracotta},{blocks:light_gray_concrete},{blocks:light_gray_wool}]] 1
+execute if score @s g2checkCreeperEgg matches ..-20 run scoreboard players set @s g2checkCreeperEgg 1

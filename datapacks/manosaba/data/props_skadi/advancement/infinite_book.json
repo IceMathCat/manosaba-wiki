@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "infinite_book":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "custom_data": "{infinite_book:1b}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_skadi:effection/common/infinite_book/infinite_book_used"
+    }
+}

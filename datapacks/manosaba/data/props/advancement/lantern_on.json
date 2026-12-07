@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "item_model": "minecraft:soul_lantern"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props:asks/common/lantern_on"
+    }
+}

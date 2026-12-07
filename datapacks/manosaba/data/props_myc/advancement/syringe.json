@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "custom_data": "{syringe:1b}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_myc:break_give/syringe_use"
+    }
+}

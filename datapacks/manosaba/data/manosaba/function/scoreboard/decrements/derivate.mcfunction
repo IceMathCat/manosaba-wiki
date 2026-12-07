@@ -1,0 +1,1 @@
+scoreboard players remove manosaba:data derivateT 1

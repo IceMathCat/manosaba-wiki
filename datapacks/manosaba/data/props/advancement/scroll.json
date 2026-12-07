@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "scroll":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "item_model": "manosaba:scroll"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props:asks/common/scroll"
+    }
+}

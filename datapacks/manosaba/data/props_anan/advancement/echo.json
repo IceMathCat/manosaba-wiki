@@ -1,0 +1,18 @@
+{
+  "criteria": {
+    "use": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:netherite_ingot",
+          "components": {
+            "minecraft:custom_data": "{\"echo\":1}"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "props_anan:asks/common/echo_use"
+  }
+}

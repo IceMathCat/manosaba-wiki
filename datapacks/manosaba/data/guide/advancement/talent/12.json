@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "talent": {
+      "trigger": "impossible"
+    }
+  },
+  "display": {
+    "hidden":false,
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "根据所持有的饰品数量，获取不同的增益效果","color": "#fff20b"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:diamond"
+    },
+    "show_toast":false,
+    "title": {
+      "text": "藏珍纳奇","color": "#fff20b"
+    }
+  },
+  "parent":"guide:talent/11",
+  "sends_telemetry_event": false
+}

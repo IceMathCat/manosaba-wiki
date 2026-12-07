@@ -1,0 +1,19 @@
+{
+    "criteria":{
+        "chivalrous":{
+            "trigger": "item_durability_changed",
+            "conditions": {
+                "delta":-1,
+                "item":{
+                    "items": "bow",
+                    "components": {
+                        "custom_data": "{chivalrous:1b}"
+                    }
+                    }
+                }
+            }          
+        },
+
+    "rewards": {
+        "function":"talent:effection/3_addition_chivalrous/effect"}
+}

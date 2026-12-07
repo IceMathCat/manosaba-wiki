@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "talent": {
+      "trigger": "impossible"
+    }
+  },
+  "display": {
+    "hidden":false,
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "站定7s后进入隐身状态，但有概率产生不太明显的粒子","color": "#b79bc0"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:glass"
+    },
+    "show_toast":false,
+    "title": {
+      "text": "澈圭难觅","color": "#b79bc0"
+    }
+  },
+  "parent":"guide:talent/16",
+  "sends_telemetry_event": false
+}

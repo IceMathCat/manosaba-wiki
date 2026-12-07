@@ -1,0 +1,17 @@
+{
+    "criteria": {"magnify":{
+        "trigger":"consume_item",
+        "conditions": {
+            "item": {
+                "items": "coal",
+                "components": {
+                    "item_model": "manosaba:speech"
+                }
+            }
+        }
+        }
+    },
+    "rewards": {
+        "function": "manosaba:framework/tribunal/debate/acts/speech/speech_msg"
+    }
+}

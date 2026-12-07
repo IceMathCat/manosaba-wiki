@@ -1,0 +1,7 @@
+#player tele
+#entity clear
+function manosaba:framework/tribunal/execution/anim/display_entity_clear
+#build
+execute positioned 1060 0 1200 run clone ~ ~ ~ ~20 ~35 ~20 -124 18 459 strict
+#entity
+summon minecraft:block_display -110.5 32.5625 472.5 {Passengers: [{Rotation: [-180.0f, 0.0f], block_state: {Name: "minecraft:red_stained_glass_pane", Properties: {east: "true", north: "false", south: "false", waterlogged: "false", west: "true"}}, brightness: {block: 15, sky: 15}, id: "minecraft:block_display", transformation: {left_rotation: [0.0f, 0.0f, 0.0f, 1.0f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [4.0f, 0.25f, 8.0f], translation: [-3.0f, -1.125f, -1.0625f]}}, {Rotation: [-180.0f, 0.0f], block_state: {Name: "minecraft:red_stained_glass_pane", Properties: {east: "true", north: "false", south: "false", waterlogged: "false", west: "true"}}, brightness: {block: 15, sky: 15}, id: "minecraft:block_display", transformation: {left_rotation: [0.0f, 0.0f, 0.0f, 1.0f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [4.0f, 0.25f, 8.0f], translation: [5.0f, -1.125f, -1.0625f]}}], Rotation: [-180.0f, 0.0f], block_state: {Name: "minecraft:red_stained_glass_pane", Properties: {east: "false", north: "false", south: "false", waterlogged: "false", west: "false"}}, brightness: {block: 0, sky: 15}, transformation: {left_rotation: [0.0f, 0.0f, 0.0f, 1.0f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [6.0f, 2.3125f, 6.0f], translation: [0.0f, 0.0f, 0.0f]}}

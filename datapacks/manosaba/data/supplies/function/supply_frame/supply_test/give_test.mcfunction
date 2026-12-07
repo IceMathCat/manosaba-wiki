@@ -1,0 +1,1 @@
+function supplies:supply_frame/supply_give {"item_num":"2","posZ":"1000"}

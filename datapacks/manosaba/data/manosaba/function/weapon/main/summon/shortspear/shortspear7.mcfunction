@@ -1,0 +1,2 @@
+
+$summon minecraft:item_display 459.9375 -0.9657042211488412 484.5 {Rotation: [-90.0f, 0.0f], item:$(shortspear), transformation: {left_rotation: [-0.44499674f, 0.5495252f, 0.5495252f, 0.44499674f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [1.5000008f, 1.5000004f, 1.5000001f], translation: [0.0f, 0.0f, 0.0f]},Tags:["weapon_display","shortspear"],data:{"cost":2}}

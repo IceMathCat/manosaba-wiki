@@ -1,0 +1,28 @@
+tag @s add rebrith
+tellraw @s [\
+    {text:"你所行之事，所为",bold:true,color:dark_green,italic:true},\
+    {text:"为谁",bold:true,color:"dark_green",bold:true,italic:true,underlined:true},\
+    {text:"？",bold:true,color:dark_green,underlined:false,italic:true}\
+]
+scoreboard players enable @a rebrith
+execute as @a[scores={dead=1,num=1}] run tellraw @a[tag=rebrith] [{text:"* ",bold:true,color:white},{selector:"@s",color:gold,bold:true},"    ",{text:"［复活］",color:green,bold:true,underlined:true,click_event:{action:"run_command",command:"/trigger rebrith set 1"}}]
+execute as @a[scores={dead=1,num=2}] run tellraw @a[tag=rebrith] [{text:"* ",bold:true,color:white},{selector:"@s",color:gold,bold:true},"    ",{text:"［复活］",color:green,bold:true,underlined:true,click_event:{action:"run_command",command:"/trigger rebrith set 2"}}]
+execute as @a[scores={dead=1,num=3}] run tellraw @a[tag=rebrith] [{text:"* ",bold:true,color:white},{selector:"@s",color:gold,bold:true},"    ",{text:"［复活］",color:green,bold:true,underlined:true,click_event:{action:"run_command",command:"/trigger rebrith set 3"}}]
+execute as @a[scores={dead=1,num=4}] run tellraw @a[tag=rebrith] [{text:"* ",bold:true,color:white},{selector:"@s",color:gold,bold:true},"    ",{text:"［复活］",color:green,bold:true,underlined:true,click_event:{action:"run_command",command:"/trigger rebrith set 4"}}]
+execute as @a[scores={dead=1,num=5}] run tellraw @a[tag=rebrith] [{text:"* ",bold:true,color:white},{selector:"@s",color:gold,bold:true},"    ",{text:"［复活］",color:green,bold:true,underlined:true,click_event:{action:"run_command",command:"/trigger rebrith set 5"}}]
+execute as @a[scores={dead=1,num=6}] run tellraw @a[tag=rebrith] [{text:"* ",bold:true,color:white},{selector:"@s",color:gold,bold:true},"    ",{text:"［复活］",color:green,bold:true,underlined:true,click_event:{action:"run_command",command:"/trigger rebrith set 6"}}]
+execute as @a[scores={dead=1,num=7}] run tellraw @a[tag=rebrith] [{text:"* ",bold:true,color:white},{selector:"@s",color:gold,bold:true},"    ",{text:"［复活］",color:green,bold:true,underlined:true,click_event:{action:"run_command",command:"/trigger rebrith set 7"}}]
+execute as @a[scores={dead=1,num=8}] run tellraw @a[tag=rebrith] [{text:"* ",bold:true,color:white},{selector:"@s",color:gold,bold:true},"    ",{text:"［复活］",color:green,bold:true,underlined:true,click_event:{action:"run_command",command:"/trigger rebrith set 8"}}]
+execute as @a[scores={dead=1,num=9}] run tellraw @a[tag=rebrith] [{text:"* ",bold:true,color:white},{selector:"@s",color:gold,bold:true},"    ",{text:"［复活］",color:green,bold:true,underlined:true,click_event:{action:"run_command",command:"/trigger rebrith set 9"}}]
+execute as @a[scores={dead=1,num=10}] run tellraw @a[tag=rebrith] [{text:"* ",bold:true,color:white},{selector:"@s",color:gold,bold:true},"    ",{text:"［复活］",color:green,bold:true,underlined:true,click_event:{action:"run_command",command:"/trigger rebrith set 10"}}]
+execute as @a[scores={dead=1,num=11}] run tellraw @a[tag=rebrith] [{text:"* ",bold:true,color:white},{selector:"@s",color:gold,bold:true},"    ",{text:"［复活］",color:green,bold:true,underlined:true,click_event:{action:"run_command",command:"/trigger rebrith set 11"}}]
+execute as @a[scores={dead=1,num=12}] run tellraw @a[tag=rebrith] [{text:"* ",bold:true,color:white},{selector:"@s",color:gold,bold:true},"    ",{text:"［复活］",color:green,bold:true,underlined:true,click_event:{action:"run_command",command:"/trigger rebrith set 12"}}]
+execute as @a[scores={dead=1,num=13}] run tellraw @a[tag=rebrith] [{text:"* ",bold:true,color:white},{selector:"@s",color:gold,bold:true},"    ",{text:"［复活］",color:green,bold:true,underlined:true,click_event:{action:"run_command",command:"/trigger rebrith set 13"}}]
+execute as @a[scores={dead=1,num=14}] run tellraw @a[tag=rebrith] [{text:"* ",bold:true,color:white},{selector:"@s",color:gold,bold:true},"    ",{text:"［复活］",color:green,bold:true,underlined:true,click_event:{action:"run_command",command:"/trigger rebrith set 14"}}]
+execute as @a[scores={dead=1,num=15}] run tellraw @a[tag=rebrith] [{text:"* ",bold:true,color:white},{selector:"@s",color:gold,bold:true},"    ",{text:"［复活］",color:green,bold:true,underlined:true,click_event:{action:"run_command",command:"/trigger rebrith set 15"}}]
+execute as @a[scores={dead=1,num=16}] run tellraw @a[tag=rebrith] [{text:"* ",bold:true,color:white},{selector:"@s",color:gold,bold:true},"    ",{text:"［复活］",color:green,bold:true,underlined:true,click_event:{action:"run_command",command:"/trigger rebrith set 16"}}]
+execute as @a[scores={dead=1,num=17}] run tellraw @a[tag=rebrith] [{text:"* ",bold:true,color:white},{selector:"@s",color:gold,bold:true},"    ",{text:"［复活］",color:green,bold:true,underlined:true,click_event:{action:"run_command",command:"/trigger rebrith set 17"}}]
+execute as @a[scores={dead=1,num=18}] run tellraw @a[tag=rebrith] [{text:"* ",bold:true,color:white},{selector:"@s",color:gold,bold:true},"    ",{text:"［复活］",color:green,bold:true,underlined:true,click_event:{action:"run_command",command:"/trigger rebrith set 18"}}]
+execute as @a[scores={dead=1,num=19}] run tellraw @a[tag=rebrith] [{text:"* ",bold:true,color:white},{selector:"@s",color:gold,bold:true},"    ",{text:"［复活］",color:green,bold:true,underlined:true,click_event:{action:"run_command",command:"/trigger rebrith set 19"}}]
+execute as @a[scores={dead=1,num=20}] run tellraw @a[tag=rebrith] [{text:"* ",bold:true,color:white},{selector:"@s",color:gold,bold:true},"    ",{text:"［复活］",color:green,bold:true,underlined:true,click_event:{action:"run_command",command:"/trigger rebrith set 20"}}]
+tag @s remove rebrith

@@ -1,0 +1,15 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "items":"copper_bulb"
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_tiroaw:asks/unique/electric_baton/on"
+    }
+}

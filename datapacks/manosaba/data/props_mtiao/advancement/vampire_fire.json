@@ -1,0 +1,31 @@
+{
+    "criteria": {
+        "vampire": {
+            "trigger": "minecraft:entity_hurt_player",
+            "conditions": {
+                "damage": {
+                    "blocked": false,
+                    "type": {
+                        "tags":[
+                            {
+                                "id":"minecraft:is_fire",
+                                "expected": true
+                            },
+                            {
+                                "id":"minecraft:is_projectile",
+                                "expected": false
+                            }
+                        ]
+                    }
+                },
+                "player": {
+                    "nbt": {
+                        "Tags":["vampire"]
+                    }
+                }
+            }
+        }
+    },
+    "rewards":{
+        "function": "props_mtiao:effection/vampire/fire"}
+}

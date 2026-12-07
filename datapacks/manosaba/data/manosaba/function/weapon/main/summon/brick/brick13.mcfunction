@@ -1,0 +1,1 @@
+$summon minecraft:item_display 505.5 -11.473647462073114 414.5 {Rotation: [90.0f, 0.0f], item:$(brick), transformation: {left_rotation: [-0.68610275f, -0.17106465f, -0.17106465f, 0.68610275f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [0.99999976f, 0.9999997f, 0.99999976f], translation: [0.0f, 0.0f, 0.0f]},Tags:["weapon_display","brick"],data:{"cost":2}}

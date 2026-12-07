@@ -1,0 +1,396 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:command_block",
+          "conditions": [],
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "minecraft:ice",
+                "minecraft:food": {
+                  "nutrition": 0,
+                  "saturation": 0,
+                  "can_always_eat": true
+                },
+                "minecraft:lore": [
+                  {
+                    "text": " "
+                  },
+                  {
+                    "color": "white",
+                    "text": "请不要模仿，除非你想要进去",
+                    "italic": true
+                  },
+                  {
+                    "text": " "
+                  }
+                ],
+                "minecraft:consumable": {
+                  "on_consume_effects": [
+                    {
+                      "type": "minecraft:apply_effects",
+                      "effects": [
+                        {
+                          "duration": 100,
+                          "show_particles": true,
+                          "show_icon": true,
+                          "id": "minecraft:speed",
+                          "amplifier": 8
+                        }
+                      ]
+                    }
+                  ],
+                  "consume_seconds": 0,
+                  "sound": "minecraft:block.glass.break"
+                },
+                "minecraft:custom_name": {
+                  "text": "瘾与爱麻",
+                  "color": "#A8EEFF",
+                  "italic": false
+                },
+                "minecraft:custom_data": {
+                  "g2m2_props": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:wooden_sword",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "minecraft:mace",
+                "minecraft:max_damage": 1,
+                "minecraft:lore": [
+                  {
+                    "text": " "
+                  },
+                  {
+                    "color": "white",
+                    "text": "哼，想逃！？",
+                    "italic": true
+                  },
+                  {
+                    "italic": true,
+                    "text": "一次性",
+                    "bold": true,
+                    "color": "red"
+                  }
+                ],
+                "minecraft:enchantment_glint_override": false,
+                "minecraft:enchantments": {
+                  "minecraft:knockback": 6
+                },
+                "minecraft:custom_name": {
+                  "extra": [
+                    {
+                      "text": "电",
+                      "color": "blue"
+                    },
+                    {
+                      "text": "旋",
+                      "color": "aqua"
+                    },
+                    {
+                      "text": "风",
+                      "color": "blue"
+                    },
+                    {
+                      "text": "劈",
+                      "color": "aqua"
+                    }
+                  ],
+                  "text": "闪",
+                  "color": "aqua"
+                },
+                "minecraft:custom_data": {
+                  "g2m2_props": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:command_block",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "minecraft:golden_pickaxe",
+                "minecraft:can_break": [
+                  {
+                    "blocks": "minecraft:sandstone"
+                  },
+                  {
+                    "blocks": "minecraft:red_sandstone"
+                  }
+                ],
+                "minecraft:max_stack_size": 1,
+                "minecraft:lore": [
+                  {
+                    "text": " "
+                  },
+                  {
+                    "color": "white",
+                    "text": "等会，这里不是模式2吗？",
+                    "italic": true
+                  },
+                  {
+                    "text": " "
+                  }
+                ],
+                "minecraft:max_damage": 64,
+                "minecraft:custom_name": {
+                  "italic": false,
+                  "text": "掘一死战",
+                  "color": "blue"
+                },
+                "minecraft:custom_data": {
+                  "g2m2_props": 1
+                },
+                "minecraft:damage_resistant": {
+                  "types": "#minecraft:out_of_world"
+                },
+                "minecraft:damage": 0,
+                "minecraft:tool": {
+                  "rules": [
+                    {
+                      "blocks": "minecraft:sandstone",
+                      "speed": 1000
+                    },
+                    {
+                      "blocks": "minecraft:red_sandstone",
+                      "speed": 1000
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:command_block",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "minecraft:feather",
+                "minecraft:food": {
+                  "nutrition": 0,
+                  "saturation": 0,
+                  "can_always_eat": true
+                },
+                "minecraft:lore": [
+                  {
+                    "text": " "
+                  },
+                  {
+                    "color": "white",
+                    "text": "我让你飞起来",
+                    "italic": true
+                  },
+                  {
+                    "text": " "
+                  }
+                ],
+                "minecraft:consumable": {
+                  "on_consume_effects": [
+                    {
+                      "type": "minecraft:apply_effects",
+                      "effects": [
+                        {
+                          "duration": 4,
+                          "show_particles": true,
+                          "show_icon": true,
+                          "id": "minecraft:levitation",
+                          "amplifier": 50
+                        }
+                      ]
+                    }
+                  ],
+                  "consume_seconds": 0,
+                  "sound": "minecraft:block.wool.break"
+                },
+                "minecraft:custom_name": {
+                  "italic": false,
+                  "text": "装逼，",
+                  "color": "red"
+                },
+                "minecraft:custom_data": {
+                  "g2m2_props": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:command_block",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:consumable": {
+                  "consume_seconds": 0,
+                  "sound": "minecraft:intentionally_empty",
+                  "has_consume_particles": false,
+                  "animation": "bow"
+                },
+                "minecraft:item_model": "minecraft:wind_charge",
+                "minecraft:lore": [
+                  {
+                    "text": " "
+                  },
+                  {
+                    "color": "white",
+                    "text": "别对自己用..我警告过你了",
+                    "italic": true
+                  },
+                  {
+                    "text": " "
+                  }
+                ],
+                "minecraft:custom_name": {
+                  "italic": false,
+                  "text": "超级风弹",
+                  "color": "dark_aqua"
+                },
+                "minecraft:custom_data": {
+                  "g2m2_props": 1,
+                  "g2m2_mega_wind_charge": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:command_block",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:consumable": {
+                  "consume_seconds": 0,
+                  "sound": "minecraft:intentionally_empty",
+                  "has_consume_particles": false,
+                  "animation": "bow"
+                },
+                "minecraft:item_model": "minecraft:magma_block",
+                "minecraft:lore": [
+                  {
+                    "text": " "
+                  },
+                  {
+                    "color": "white",
+                    "text": "meteor client",
+                    "italic": true
+                  },
+                  {
+                    "text": " "
+                  }
+                ],
+                "minecraft:custom_name": {
+                  "italic": false,
+                  "text": "陨石",
+                  "color": "gold"
+                },
+                "minecraft:custom_data": {
+                  "g2m2_props": 1,
+                  "g2m2_meteorite": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_boots",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_name": [
+                  {
+                    "text": "沉稳之靴",
+                    "italic": false,
+                    "color": "blue"
+                  }
+                ],
+                "minecraft:lore": [
+                  {
+                    "text": ""
+                  },
+                  {
+                    "text": "我不胖，我那是胃袋大",
+                    "color": "white"
+                  }
+                ],
+                "minecraft:attribute_modifiers": [
+                  {
+                    "type": "knockback_resistance",
+                    "amount": 11451.4,
+                    "slot": "feet",
+                    "operation": "add_value",
+                    "id": "1778262909816"
+                  },
+                  {
+                    "type": "explosion_knockback_resistance",
+                    "amount": 114514,
+                    "slot": "feet",
+                    "operation": "add_value",
+                    "id": "1778262909817"
+                  }
+                ],
+                "minecraft:max_damage": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:fishing_rod",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": " "
+                  },
+                  {
+                    "color": "white",
+                    "text": "勾爪命中 面对我吧 【被击倒】饿啊",
+                    "italic": true
+                  },
+                  {
+                    "text": " "
+                  }
+                ],
+                "minecraft:max_damage": 12,
+                "minecraft:custom_name": {
+                  "italic": false,
+                  "text": "勾子",
+                  "color": "gray"
+                },
+                "minecraft:custom_data": {
+                  "g2m2_props": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

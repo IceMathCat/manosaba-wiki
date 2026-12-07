@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "rapier":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "item_model": "manosaba:rapier"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_skadi:effection/common/rapier/rapier_used"
+    }
+}

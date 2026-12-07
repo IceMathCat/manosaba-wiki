@@ -1,0 +1,494 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "weight": 200,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": ""
+                  },
+                  {
+                    "color": "white",
+                    "text": "对半径3格内的敌人造成4点伤害",
+                    "italic": true
+                  }
+                ],
+                "minecraft:potion_contents": {
+                  "custom_color": 4673362,
+                  "custom_effects": [
+                    {
+                      "id": "minecraft:instant_health",
+                      "show_icon": false,
+                      "duration": 1
+                    }
+                  ]
+                },
+                "minecraft:custom_name": {
+                  "italic": false,
+                  "text": "破片箭",
+                  "bold": true,
+                  "color": "green"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "weight": 20,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": ""
+                  },
+                  {
+                    "color": "white",
+                    "text": "生成一个半径4格，持续一段时间的火焰地带，每秒造成6点伤害",
+                    "italic": true
+                  }
+                ],
+                "minecraft:potion_contents": {
+                  "custom_color": 16351261,
+                  "custom_effects": [
+                    {
+                      "duration": 1,
+                      "show_icon": false,
+                      "id": "minecraft:instant_health",
+                      "amplifier": 5
+                    }
+                  ]
+                },
+                "minecraft:custom_name": {
+                  "italic": false,
+                  "text": "燃烧箭",
+                  "bold": true,
+                  "color": "blue"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "weight": 20,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": ""
+                  },
+                  {
+                    "color": "white",
+                    "text": "对半径3格内的敌人造成7点伤害",
+                    "italic": true
+                  }
+                ],
+                "minecraft:potion_contents": {
+                  "custom_color": 1908001,
+                  "custom_effects": [
+                    {
+                      "duration": 1,
+                      "show_icon": false,
+                      "id": "minecraft:instant_health",
+                      "amplifier": 5
+                    }
+                  ]
+                },
+                "minecraft:custom_name": {
+                  "italic": false,
+                  "text": "强化破片箭",
+                  "bold": true,
+                  "color": "blue"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "weight": 20,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": ""
+                  },
+                  {
+                    "color": "white",
+                    "text": "生成一个半径5格的缓慢IV药水云，不造成伤害",
+                    "italic": true
+                  }
+                ],
+                "minecraft:potion_contents": {
+                  "custom_color": 8606770,
+                  "custom_effects": [
+                    {
+                      "duration": 1,
+                      "show_icon": false,
+                      "id": "minecraft:instant_health",
+                      "amplifier": 5
+                    }
+                  ]
+                },
+                "minecraft:custom_name": {
+                  "italic": false,
+                  "text": "裂地箭",
+                  "bold": true,
+                  "color": "blue"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "weight": 20,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": ""
+                  },
+                  {
+                    "color": "white",
+                    "text": "生成一个半径6格的区域，区域内无法跳跃，不造成伤害",
+                    "italic": true
+                  }
+                ],
+                "minecraft:potion_contents": {
+                  "custom_color": 16767396,
+                  "custom_effects": [
+                    {
+                      "duration": 1,
+                      "show_icon": false,
+                      "id": "minecraft:instant_health",
+                      "amplifier": 5
+                    }
+                  ]
+                },
+                "minecraft:custom_name": {
+                  "italic": false,
+                  "text": "震撼箭",
+                  "bold": true,
+                  "color": "blue"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "weight": 20,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": ""
+                  },
+                  {
+                    "color": "white",
+                    "text": "生成一个半径8格的药水云，区域内敌人体型变小75%",
+                    "italic": true
+                  }
+                ],
+                "minecraft:potion_contents": {
+                  "custom_color": 15970518,
+                  "custom_effects": [
+                    {
+                      "duration": 1,
+                      "show_icon": false,
+                      "id": "minecraft:instant_health",
+                      "amplifier": 5
+                    }
+                  ]
+                },
+                "minecraft:custom_name": {
+                  "italic": false,
+                  "text": "缩小箭",
+                  "bold": true,
+                  "color": "blue"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": ""
+                  },
+                  {
+                    "color": "white",
+                    "text": "若未射中将生成一个半径3格的治疗效果云",
+                    "italic": true
+                  }
+                ],
+                "minecraft:potion_contents": {
+                  "custom_color": 396110,
+                  "custom_effects": [
+                    {
+                      "duration": 1,
+                      "show_icon": false,
+                      "id": "minecraft:instant_damage",
+                      "amplifier": 1
+                    }
+                  ]
+                },
+                "minecraft:custom_name": {
+                  "italic": false,
+                  "text": "钨芯穿甲箭",
+                  "bold": true,
+                  "color": "dark_purple"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": ""
+                  },
+                  {
+                    "color": "white",
+                    "text": "对半径2格内的敌人造成16点伤害",
+                    "italic": true
+                  }
+                ],
+                "minecraft:potion_contents": {
+                  "custom_color": 4983611,
+                  "custom_effects": [
+                    {
+                      "duration": 1,
+                      "show_icon": false,
+                      "id": "minecraft:instant_health",
+                      "amplifier": 5
+                    },
+                    {
+                      "duration": 4000,
+                      "show_icon": false,
+                      "id": "minecraft:health_boost",
+                      "amplifier": 1
+                    }
+                  ]
+                },
+                "minecraft:custom_name": {
+                  "italic": false,
+                  "text": "湮灭箭",
+                  "bold": true,
+                  "color": "dark_purple"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": ""
+                  },
+                  {
+                    "color": "white",
+                    "text": "落点处生成闪电，使半径4格内玩家无法移动，可以进一步提升苦力怕的威力",
+                    "italic": true
+                  }
+                ],
+                "minecraft:potion_contents": {
+                  "custom_color": 11009018,
+                  "custom_effects": [
+                    {
+                      "duration": 1,
+                      "show_icon": false,
+                      "id": "minecraft:instant_health",
+                      "amplifier": 5
+                    },
+                    {
+                      "duration": 4000,
+                      "show_icon": false,
+                      "id": "minecraft:health_boost",
+                      "amplifier": 1
+                    }
+                  ]
+                },
+                "minecraft:custom_name": {
+                  "italic": false,
+                  "text": "电击箭",
+                  "bold": true,
+                  "color": "dark_purple"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": ""
+                  },
+                  {
+                    "color": "white",
+                    "text": "落点处生成3s后引爆的苦力怕，威力为5",
+                    "italic": true
+                  }
+                ],
+                "minecraft:potion_contents": {
+                  "custom_color": 44288,
+                  "custom_effects": [
+                    {
+                      "duration": 1,
+                      "show_icon": false,
+                      "id": "minecraft:instant_health",
+                      "amplifier": 5
+                    },
+                    {
+                      "duration": 4000,
+                      "show_icon": false,
+                      "id": "minecraft:health_boost",
+                      "amplifier": 1
+                    }
+                  ]
+                },
+                "minecraft:custom_name": {
+                  "italic": false,
+                  "text": "蠕变箭",
+                  "bold": true,
+                  "color": "dark_purple"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:lore": [
+                  {
+                    "text": ""
+                  },
+                  {
+                    "color": "white",
+                    "text": "落点处生成0.5s后引爆的TNT",
+                    "italic": true
+                  }
+                ],
+                "minecraft:potion_contents": {
+                  "custom_color": 9897479,
+                  "custom_effects": [
+                    {
+                      "duration": 1,
+                      "show_icon": false,
+                      "id": "minecraft:instant_health",
+                      "amplifier": 5
+                    },
+                    {
+                      "duration": 4000,
+                      "show_icon": false,
+                      "id": "minecraft:health_boost",
+                      "amplifier": 1
+                    }
+                  ]
+                },
+                "minecraft:custom_name": {
+                  "italic": false,
+                  "text": "高爆箭",
+                  "bold": true,
+                  "color": "dark_purple"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "minecraft:spectral_arrow",
+                "minecraft:lore": [
+                  {
+                    "text": ""
+                  },
+                  {
+                    "color": "white",
+                    "text": "初速约720km/h，若没有射中射手的最大生命值将降低到4",
+                    "italic": true
+                  }
+                ],
+                "minecraft:potion_contents": {
+                  "custom_color": 16383998
+                },
+                "minecraft:custom_name": {
+                  "italic": false,
+                  "text": "光粒",
+                  "bold": true,
+                  "color": "gold"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "functions": []
+    }
+  ]
+}

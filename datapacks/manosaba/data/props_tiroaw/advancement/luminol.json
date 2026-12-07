@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components":{
+                        "minecraft:custom_data":"{\"luminol\":1}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function":"props_tiroaw:asks/common/luminol/using"
+    }
+}

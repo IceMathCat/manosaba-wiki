@@ -1,0 +1,17 @@
+{
+    "criteria":{
+        "tablet":{
+            "trigger": "consume_item",
+            "conditions": {
+                "item":{
+                    "components":{
+                        "minecraft:custom_data":"{\"tablet\":1}"
+                       }
+                    }
+                }
+            }          
+        },
+
+    "rewards": {
+        "function":"props_mtiao:effection/tablet/consume"}
+}

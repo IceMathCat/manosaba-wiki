@@ -1,0 +1,1 @@
+execute if score @s red_dye_count matches 0 run return run tellraw @s {text:"没有颜料可无从落笔啊……",color:red,bold:true}

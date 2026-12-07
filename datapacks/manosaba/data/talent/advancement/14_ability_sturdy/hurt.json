@@ -1,0 +1,11 @@
+{
+  "criteria": {
+    "sturdy": {
+      "trigger": "minecraft:entity_hurt_player"
+    }
+  },
+  "parent":"talent:14_ability_ward/ready",
+  "rewards": {
+    "function": "talent:effection/14_ability_sturdy/check"
+  }
+}

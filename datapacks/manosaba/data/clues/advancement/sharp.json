@@ -1,0 +1,38 @@
+{
+  "criteria": {
+    "magnify": {
+      "trigger": "entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "blocked": false,
+          "type": {
+            "tags": [
+              {
+                "id": "minecraft:is_player_attack",
+                "expected": true
+              }
+            ]
+          },
+          "source_entity": {
+            "type_specific": {
+              "type": "minecraft:player",
+              "advancements": {
+                "props_skadi:mirror_shard_status": false
+              }
+            },
+            "equipment": {
+              "mainhand": {
+                "components": {
+                  "custom_data": "{sharp:1b}"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "clues:advance/sharp"
+  }
+}

@@ -1,0 +1,28 @@
+{
+    "criteria":{
+        "compass":{
+            "trigger": "consume_item",
+            "conditions": {
+                "item":{
+                    "components":{
+                        "minecraft:custom_data":"{\"compass\":1}"
+                       }
+                    },
+                     "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "flags": {
+                "is_sneaking": false
+              }
+            }
+          }
+        ]
+                }
+            }          
+        },
+
+    "rewards": {
+        "function":"props_rain:effection/compass/compass"}
+}

@@ -1,0 +1,21 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"using_item",
+            "conditions": {
+                "item": {
+                    "components":{
+                        "custom_name": {
+                            "text":"巫毒娃娃",
+                            "color":"dark_purple",
+                            "bold":true,"italic":false
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props:asks/common/doll"
+    }
+}

@@ -1,0 +1,1 @@
+$summon minecraft:item_display 466.5 5.515031246592885 520.5 {Rotation: [180.0f, 0.0f], item:$(revolver), transformation: {left_rotation: [0.30441734f, 0.6382242f, 0.6382242f, -0.30441734f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [0.9999995f, 0.99999934f, 0.9999996f], translation: [0.0f, 0.0f, 0.0f]},Tags:["weapon_display","revolver"],data:{"cost":4}}

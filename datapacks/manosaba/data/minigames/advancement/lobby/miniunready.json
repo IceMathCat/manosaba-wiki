@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "content":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components":{
+                        "custom_data": "{miniunready:1b}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "minigames:lobby_inv/trigger_items/effection/miniunready"
+    }
+}

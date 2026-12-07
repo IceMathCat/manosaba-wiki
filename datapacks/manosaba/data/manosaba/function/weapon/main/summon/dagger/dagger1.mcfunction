@@ -1,0 +1,1 @@
+$summon minecraft:item_display 475.375 18.03022198981101 500.625 {item:$(dagger), transformation: {left_rotation: [-0.50865006f, 0.4911977f, 0.4911977f, 0.50865006f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [0.9999996f, 0.9999996f, 0.9999994f], translation: [0.0f, 0.0f, 0.0f]},Tags:["weapon_display","dagger"],data:{"cost":4}}

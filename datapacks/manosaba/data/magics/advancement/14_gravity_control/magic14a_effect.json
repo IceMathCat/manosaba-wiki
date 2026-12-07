@@ -1,0 +1,20 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"entity_hurt_player",
+            "conditions": {
+                "damage": {
+                    "type": {
+                        "source_entity": {
+                            "nbt":{"Tags":["magic14_act"]},
+                            "type": "player"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "magics:effection/14_gravity_control/magic14a_check/duration_get"
+    }
+}

@@ -1,0 +1,1 @@
+tag @a[tag=spell_shooter] remove spell_shooter

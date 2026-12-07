@@ -1,0 +1,17 @@
+{
+    "criteria":{
+        "crystallization":{
+            "trigger": "consume_item",
+            "conditions": {
+                "item":{
+                    "components":{
+                        "minecraft:custom_data":"{\"blood_crystallization\":1}"
+                       }
+                    }
+                }
+            }          
+        },
+
+    "rewards": {
+        "function":"props_mtiao:effection/vampire/crystallization"}
+}

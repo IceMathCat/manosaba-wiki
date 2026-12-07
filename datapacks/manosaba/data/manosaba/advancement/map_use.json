@@ -1,0 +1,17 @@
+{
+    "criteria": {"magnify":{
+        "trigger":"consume_item",
+        "conditions": {
+            "item": {
+                "items": "iron_ingot",
+                "components": {
+                    "item_model": "minecraft:filled_map"
+                }
+            }
+        }
+        }
+    },
+    "rewards": {
+        "function": "manosaba:interactive_props/effection/map_change"
+    }
+}

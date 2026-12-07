@@ -1,0 +1,13 @@
+{
+    "function": "set_lore",
+    "lore":[
+        {"text":""},
+        {"text":"造型奇怪的娃娃","color":"white","bold":false,"italic":true},
+        {"text":"散发着邪恶的气息","color":"white","bold":false,"italic":true},
+        "",
+        {"selector":"@s","color":"dark_purple","bold":false,"italic":true},
+        {"text":"玩家编号:$(num)","color":"dark_purple","bold":false,"italic":true},
+        {"text":"magical props","color":"red","bold":true,"italic":true}
+    ],
+    "mode": "replace_all"
+}

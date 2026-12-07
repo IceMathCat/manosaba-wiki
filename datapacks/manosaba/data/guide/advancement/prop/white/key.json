@@ -1,0 +1,34 @@
+{
+  "criteria": {
+    "1": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat":false,
+    "hidden":false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": [
+     {"text": "可以打开与之对应的上锁的空间\n", "italic": false, "color": "gold"},
+     {"text": "⊱  ", "italic": false, "color": "yellow"},
+     {"text": "这是一份独属于你的空间\n", "italic": false, "color": "gray"},
+     {"text": "医务室，杂物间，\n", "italic": false, "color": "green"},
+     {"text": "焚烧室，娱乐室，\n", "italic": false, "color": "green"},
+     {"text": "诺亚画室，楼梯隔间\n", "italic": false, "color": "green"},
+     {"text": "均存在上锁地点", "italic": false, "color": "green"}
+],
+    "icon": {
+      "count": 1,
+      "id": "minecraft:shield",
+      "components": {
+        "item_model": "trial_key"
+      }
+    },
+    "show_toast": false,
+    "title": {
+      "text":"钥匙","color":"white"
+    }
+  },
+  "parent":"guide:prop/white/sundry",
+  "sends_telemetry_event": false
+}

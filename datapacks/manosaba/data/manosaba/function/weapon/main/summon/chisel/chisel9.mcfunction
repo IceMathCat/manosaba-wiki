@@ -1,0 +1,2 @@
+
+$summon minecraft:item_display 499.5 8.016859209442142 518.5 {Rotation: [180.0f, 0.0f], item:$(chisel), transformation: {left_rotation: [0.51714516f, -0.48224562f, 0.48224562f, 0.51714516f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [0.99999994f, 1.0f, 0.9999999f], translation: [0.0f, 0.0f, 0.0f]},Tags:["weapon_display","chisel"],data:{"cost":1}}

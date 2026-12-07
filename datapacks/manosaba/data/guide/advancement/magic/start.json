@@ -1,0 +1,23 @@
+{
+  "criteria": {
+    "talent": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat":false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "这里是魔法图鉴呀"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:amethyst_shard"
+    },
+    "show_toast": false,
+    "title": {
+      "text": "魔法"
+    }
+  },
+  "sends_telemetry_event": false
+}

@@ -1,0 +1,2 @@
+
+$summon minecraft:item_display 495.25 6.625 507.4375 {Rotation: [-90.0f, 0.0f], item:$(trainsword), transformation: {left_rotation: [0.84838635f, 0.26024064f, 0.3090927f, 0.34201926f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [1.0000005f, 1.0000001f, 0.9999999f], translation: [0.0f, 0.0f, 0.0f]},Tags:["weapon_display","trainsword"],data:{"cost":2}}

@@ -1,0 +1,18 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "items": "minecraft:copper_nugget",
+                    "components": {
+                        "item_model": "manosaba:357magnum"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_myc:asks/common/357magnum"
+    }
+}

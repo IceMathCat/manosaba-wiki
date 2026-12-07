@@ -1,0 +1,23 @@
+
+bossbar set task1 color green
+bossbar set task2 color green 
+bossbar set task3 color green
+bossbar set task4 color green
+bossbar set task5 color green
+bossbar set task6 color green
+bossbar set task7 color green
+bossbar set task8 color green
+bossbar set task9 color green
+bossbar set task10 color green
+bossbar set task11 color green
+bossbar set task12 color green
+bossbar set task13 color green
+bossbar set task14 color green
+bossbar set task15 color green
+bossbar set task16 color green
+bossbar set task17 color green
+bossbar set task18 color green
+bossbar set task19 color green
+bossbar set task20 color green
+bossbar set taskgroup color green
+bossbar set task_special color green

@@ -1,0 +1,17 @@
+{
+    "criteria": {"magic_7_unlock":{
+        "trigger":"consume_item",
+        "conditions": {
+            "item": {
+                "items": "coal",
+                "components": {
+                    "item_model": "magics:magicb_unlock",
+                    "custom_data":"{\"MagicSort\":7,\"noDrop\":1b}"
+                }}
+            }
+        }
+    },
+    "rewards": {
+        "function": "magics:use/7_fire_control/magic7b_unlock"
+    }
+}

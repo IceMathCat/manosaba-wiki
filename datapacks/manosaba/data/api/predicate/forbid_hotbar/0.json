@@ -1,0 +1,11 @@
+{
+    "condition":"entity_properties",
+    "entity":"this",
+    "predicate":{
+        "slots":{
+            "inventory.0":{
+                "components": {"minecraft:item_name":"\"\""}
+            }
+        }
+    }
+}

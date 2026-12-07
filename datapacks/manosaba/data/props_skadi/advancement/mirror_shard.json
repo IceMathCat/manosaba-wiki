@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "painkiller":{
+            "trigger":"minecraft:used_totem",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "custom_data": "{mirror_shard:1b}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_skadi:effection/common/mirror_shard/mirror_shard_used"
+    }
+}

@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "custom_data": "{electric_grenade:0b}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_myc:effection/common/electric_grenade/grenade_warm"
+    }
+}

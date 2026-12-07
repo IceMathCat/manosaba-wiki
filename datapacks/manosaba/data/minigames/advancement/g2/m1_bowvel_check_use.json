@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "check_use_g2_bowvel": {
+      "trigger": "minecraft:item_durability_changed",
+      "conditions": {
+        "delta": -1,
+        "item": {
+          "items": "minecraft:bow",
+          "components": {
+            "minecraft:custom_data": {
+              "g2_bowvel": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "minigames:mini2/interaction_props/m1_bowvel_launch",
+    "recipes": []
+  }
+}

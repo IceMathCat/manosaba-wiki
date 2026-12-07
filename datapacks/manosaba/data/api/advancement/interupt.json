@@ -1,0 +1,16 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"player_hurt_entity",
+            "conditions": {
+                "entity":{
+                    "type":"minecraft:mannequin",
+                    "nbt":{"Tags":["body_mark"]}
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function":"api:oob/interupt/be_attacked"
+    }
+}

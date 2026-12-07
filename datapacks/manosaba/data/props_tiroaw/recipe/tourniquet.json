@@ -1,0 +1,47 @@
+{
+    "type": "crafting_shapeless",
+    "ingredients":[
+        "minecraft:white_shulker_box",
+        "minecraft:white_shulker_box",
+        "minecraft:white_shulker_box",
+        "minecraft:cactus_flower"
+    ],
+    "result":{
+        "id":"minecraft:black_shulker_box",
+        "components": {
+            "item_model":"manosaba:tourniquet",
+            "custom_name":{
+                "text":"加压止血带",
+                "color":"dark_purple",
+                "bold":true,"italic":false
+            },
+            "lore":[
+                {"text":""},
+                {"text":"一卷粗制的加压止血带","color":"white","bold":false,"italic":true},
+                "",
+                {"text":"在危急时刻，这是唯一能拯救你的东西","color":"dark_green","bold":false,"italic":true},
+                {"text":"medicine","color":"red","bold":true,"italic":true}
+            ],
+            "max_stack_size":2,
+            "consumable":{
+                "animation":"block",
+                "has_consume_particles":false,
+                "consume_seconds":1,
+                "on_consume_effects":[
+                    {
+                        "type":"apply_effects",
+                        "effects":[{
+                            "id":"resistance",
+                            "show_particles":false,
+                            "show_icon":true,
+                            "duration":600,
+                            "amplifier":1
+                        }]
+                    }
+                ],
+                "sound":{"sound_id":"minecraft:item.armor.equip_leather"}
+            },
+            "custom_data":"{\"medicine\":3}"
+        }
+    }
+}

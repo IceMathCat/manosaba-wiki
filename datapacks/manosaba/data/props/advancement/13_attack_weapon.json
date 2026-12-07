@@ -1,0 +1,23 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"entity_hurt_player",
+            "conditions": {
+                "damage": {
+                    "source_entity": {
+                        "equipment": {
+                            "mainhand": {
+                                "components": {
+                                    "custom_data": "{\"potion\":13}"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props:asks/unique/13"
+    }
+}

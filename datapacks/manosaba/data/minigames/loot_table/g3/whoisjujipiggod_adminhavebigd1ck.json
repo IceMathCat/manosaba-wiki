@@ -1,0 +1,42 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tipped_arrow",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "minecraft:spectral_arrow",
+                "minecraft:lore": [
+                  {
+                    "text": ""
+                  },
+                  {
+                    "color": "white",
+                    "text": "你是   还是dev1ce还是冰上载物物还是桥上乌鲁鲁",
+                    "italic": true
+                  }
+                ],
+                "minecraft:potion_contents": {
+                  "custom_color": 16383998
+                },
+                "minecraft:custom_name": {
+                  "italic": false,
+                  "text": ".338 LAP MAG AP",
+                  "bold": true,
+                  "color": "gold"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "functions": []
+    }
+  ]
+}

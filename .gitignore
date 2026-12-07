@@ -1,0 +1,30 @@
+# Minecraft world data (large, not source)
+/region/
+/entities/
+/poi/
+/DIM-1/
+/DIM1/
+/playerdata/
+/stats/
+/advancements/
+/generated/
+/voxy/
+/syncmatica/
+/level.dat
+/level.dat_old
+/session.lock
+/uid.dat
+/datapacks.zip
+
+# Third-party datapack binaries
+/datapacks/*.zip
+
+# Generated wiki output and temporary previews
+/wiki/site/
+/wiki/.preview/
+/wiki/__pycache__/
+**/__pycache__/
+
+# OS/editor files
+.DS_Store
+Thumbs.db

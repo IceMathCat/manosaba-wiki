@@ -1,0 +1,17 @@
+{
+    "criteria": {"magic_14_unlock":{
+        "trigger":"consume_item",
+        "conditions": {
+            "item": {
+                "items": "coal",
+                "components": {
+                    "item_model": "magics:magicb_unlock",
+                    "custom_data":"{\"MagicSort\":14,\"noDrop\":1b}"
+                }}
+            }
+        }
+    },
+    "rewards": {
+        "function": "magics:use/14_gravity_control/magic14_unlock"
+    }
+}

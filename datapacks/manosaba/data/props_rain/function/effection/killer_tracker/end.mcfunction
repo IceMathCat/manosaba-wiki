@@ -1,0 +1,1 @@
+tag @a[tag=killer_tracker] remove killer_tracker

@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components":{
+                        "minecraft:custom_data":"{\"twitch\":0}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_tiroaw:regive/common/twitch/twitch_1"
+    }
+}

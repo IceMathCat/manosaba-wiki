@@ -1,0 +1,37 @@
+{
+  "criteria": {
+    "2": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat":false,
+    "hidden":false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+"description": [
+  {"text": "材料\n", "color": "#69ff24"},
+  {"text": "可合成：\n", "bold": true, "italic": false, "color": "yellow"},
+  {"text": "⊱  ", "italic": false, "color": "green"},
+  {"text": "传送锚(1/2)\n", "italic": false, "color": "dark_green"},
+  {"text": "⊱  ", "italic": false, "color": "green"},
+  {"text": "防御矩阵(1/2)\n", "italic": false, "color": "dark_green"},
+  {"text": "⊱  ", "italic": false, "color": "yellow"},
+  {"text": "一块散发着黄色光芒的晶体。\n", "italic": false, "color": "gray"},
+  {"text": "     ", "italic": false, "color": "yellow"},
+  {"text": "魔法能量，震撼人心", "color": "light_purple"}
+],
+    "icon": {
+      "count": 1,
+      "id": "minecraft:shield",
+      "components": {
+        "item_model": "glowstone"
+      }
+    },
+    "show_toast": false,
+    "title": {
+      "text":"能量水晶","color":"green"
+    }
+  },
+  "parent":"guide:prop/green/sundry",
+  "sends_telemetry_event": false
+}

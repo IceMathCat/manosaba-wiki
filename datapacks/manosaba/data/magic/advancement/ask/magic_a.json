@@ -1,0 +1,15 @@
+{
+    "criteria": {"magic":{
+        "trigger":"consume_item",
+        "conditions": {
+            "item": {
+                "components": {
+                    "item_name": "magic_a"
+                }}
+            }
+        }
+    },
+    "rewards": {
+        "function": "magic:api/ask/magic_a/magic_a"
+    }
+}

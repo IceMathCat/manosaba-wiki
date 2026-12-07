@@ -1,0 +1,50 @@
+give @s minecraft:feather[\
+    item_model="feather",\
+    custom_name={text:"「审 判」",color:"red",bold:true},\
+    lore=[\
+        {text:""},\
+        {text:"典则",color:"gold",bold:true},\
+        {text:"Annann_OVO的随身之物。形制不明",color:"aqua",italic:true},\
+        {text:"据说握住它的人会产生一种错觉——世界变得井然有序",color:"yellow",italic:true},\
+        {text:"那不是错觉",color:"red",italic:true},\
+        {text:""},\
+        {text:"落槌",color:"red",bold:true},\
+        {text:"你听到了判决的声音吗？",color:"white",italic:true},\
+        {text:"没有听到也没关系，判决不需要被听到就能生效",color:"gold",italic:true},\
+        {text:"——橙红色是最后通牒的颜色。之后就没有颜色了",color:"#FF8C00",italic:true},\
+        {text:""},\
+        {text:"升审",color:"blue",bold:true},\
+        {text:"蓝色的光从脚下升起，你的重力被没收了",color:"white",italic:true},\
+        {text:"在你弄清楚发生了什么之前，雷已经替你回答了",color:"light_purple",italic:true},\
+        {text:"——祂不需要解释理由。但至少给了你一个抬头看天的机会",color:"dark_purple",italic:true},\
+        {text:""},\
+        {text:"weapon/magical props",color:"red",bold:true,italic:true}\
+    ],\
+    !max_stack_size,\
+    enchantments={sharpness:10,sweeping_edge:5,unbreaking:10},\
+    unbreakable={},\
+    custom_data={"judge":1},\
+        consumable={\
+        has_consume_particles:false,\
+        consume_seconds:0.05,\
+        sound:intentionally_empty,\
+        animation:block\
+    },\
+    use_cooldown={seconds:3,cooldown_group:"judge_skill"},\
+    attribute_modifiers=[\
+        {\
+            type:"minecraft:attack_damage",\
+            operation:"add_value",\
+            amount:708,\
+            slot:"mainhand",\
+            id:"minecraft:base_attack_damage"\
+        },\
+        {\
+            type:"minecraft:attack_speed",\
+            operation:"add_value",\
+            amount:-1,\
+            slot:"mainhand",\
+            id:"minecraft:base_attack_speed"\
+        }\
+    ]\
+]

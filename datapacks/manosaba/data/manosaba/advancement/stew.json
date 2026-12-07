@@ -1,0 +1,16 @@
+{
+    "criteria": {"magnify":{
+        "trigger":"consume_item",
+        "conditions": {
+            "item": {
+                "components": {
+                    "custom_data": "{stew:1b}"
+                }
+            }
+        }
+        }
+    },
+    "rewards": {
+        "function": "manosaba:interaction/food/stew_effect"
+    }
+}

@@ -1,0 +1,1 @@
+execute as @e[type=!item,tag=fr_target,limit=1] at @s run attribute @s minecraft:jump_strength base set 0.42

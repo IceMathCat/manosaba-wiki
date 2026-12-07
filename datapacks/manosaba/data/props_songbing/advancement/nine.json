@@ -1,0 +1,17 @@
+{
+    "criteria":{
+        "ice":{
+            "trigger": "consume_item",
+            "conditions": {
+                "item":{
+                    "components":{
+                        "minecraft:custom_data":"{\"nine\":1}"
+                       }
+                    }
+                }
+            }          
+        },
+
+    "rewards": {
+        "function":"props_songbing:effection/nine/nine"}
+}

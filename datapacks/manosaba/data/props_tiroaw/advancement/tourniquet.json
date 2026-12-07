@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components":{
+                        "minecraft:custom_data":"{\"medicine\":3}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_tiroaw:effection/medical_props/tourniquet"
+    }
+}

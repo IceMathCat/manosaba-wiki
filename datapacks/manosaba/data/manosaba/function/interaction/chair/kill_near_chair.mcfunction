@@ -1,0 +1,1 @@
+execute at @s run kill @n[type=minecraft:interaction,tag=chair]

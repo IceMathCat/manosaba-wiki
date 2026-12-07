@@ -1,0 +1,2 @@
+##参与道具
+item replace entity @s hotbar.7 with book[custom_name={text:"参与间憩",color:green,bold:true,italic:false},lore=[[{text:"右键使用以参与本场 ",color:white,italic:false,bold:false},{text:"『悖演间憩』",color:"#FFCC00",italic:false,bold:false}]],consumable={sound:intentionally_empty,consume_seconds:0},custom_data={miniready:1b},use_cooldown={cooldown_group:"minigame:ready",seconds:3s},item_name="noDrop"]

@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "talent": {
+      "trigger": "impossible"
+    }
+  },
+  "display": {
+    "hidden":false,
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "当副手持有未知药水时可获取其详细信息","color": "#8a2be2"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:potion"
+    },
+    "show_toast":false,
+    "title": {
+      "text": "药构感铸","color": "#8a2be2"
+    }
+  },
+  "parent":"guide:talent/8",
+  "sends_telemetry_event": false
+}

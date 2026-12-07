@@ -1,0 +1,14 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"inventory_changed",
+            "conditions": {
+                "player": {
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "manosaba:framework/players/inventory/inv_ask"
+    }
+}

@@ -1,0 +1,44 @@
+give @s minecraft:copper_sword[\
+    item_model="manosaba:twitch",\
+    custom_name={\
+        text:"推一推",\
+        color:"white",\
+        bold:true,italic:false\
+    },\
+    lore=[\
+        {text:""},\
+        {text:"轻轻推一下你的朋友",color:white,bold:false,italic:true},\
+        "",\
+        {text:"友善交流专用,右键切换挡位",color:gray,bold:false,italic:true},\
+        {text:"magical weapon",color:red,bold:true,italic:true}\
+    ],\
+    max_stack_size=1,\
+    attribute_modifiers=[\
+        {\
+            type:"minecraft:attack_damage",\
+            operation:"add_value",\
+            amount:-0.99,\
+            slot:"mainhand",\
+            id:"minecraft:base_attack_damage"\
+        },\
+        {\
+            type:"minecraft:attack_knockback",\
+            operation:"add_value",\
+            amount:-0.99,\
+            slot:"mainhand",\
+            id:"minecraft:base_attack_damage"\
+        },\
+    ],\
+    consumable={\
+        animation:"block",\
+        has_consume_particles:false,\
+        consume_seconds:1,\
+        sound:{\
+            sound_id:"minecraft:block.amethyst_block.hit",\
+            range:0,\
+        }\
+    },\
+    custom_data={\
+        twitch:0\
+    }\
+]

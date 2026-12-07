@@ -1,0 +1,16 @@
+{
+    "criteria": {
+        "interacted": {
+            "trigger": "player_interacted_with_entity",
+            "conditions":{
+                "entity":{
+                    "type":"chest_minecart",
+                    "nbt": {"Tags": ["unfinish"]}
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "supplies:supply_frame/searching_chest/monitor/click/start"
+    }
+}

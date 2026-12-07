@@ -1,0 +1,6 @@
+{
+    "function": "set_name",
+    "name": {"selector": "@s"},
+    "target": "item_name",
+    "entity": "this"
+}

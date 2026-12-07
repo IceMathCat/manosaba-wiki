@@ -1,0 +1,1 @@
+$summon mannequin -113.0 35.8 469.5 {profile:{id:$(UUID)},Tags:["Execution","summon"],NoGravity:1b,Invulnerable:true,attributes:[{id:scale,base:1.5f}],Rotation:[90.0d,50.0d],Silent:true,hide_description:true,CustomNameVisible:false}

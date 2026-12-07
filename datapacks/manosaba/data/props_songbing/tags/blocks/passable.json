@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:air",
+    "#minecraft:carpets",
+    "#minecraft:flower_pots",
+    "#minecraft:fences",
+    "#minecraft:walls",
+    "#minecraft:trapdoors",
+    "#minecraft:slabs",
+    "#minecraft:stairs",
+    "#minecraft:bars",
+    "minecraft:end_rod"
+  ]
+}

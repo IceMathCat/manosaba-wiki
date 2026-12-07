@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "talent": {
+      "trigger": "impossible"
+    }
+  },
+  "display": {
+    "hidden":false,
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "在受到他人长时间的注视时将会收到提示，并短暂地获得强力的机动性提升","color": "#b95151"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:wooden_sword",
+      "components": {
+        
+      }
+    },
+    "show_toast": false,
+    "title": {
+      "text": "杀意感知","color": "#b95151"
+    }
+  },
+  "parent":"guide:talent/1",
+  "sends_telemetry_event": false
+}

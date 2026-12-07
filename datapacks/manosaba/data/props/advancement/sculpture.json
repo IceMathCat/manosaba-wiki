@@ -1,0 +1,21 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "custom_name": {
+                            "text":"肖像玩偶",
+                            "color":"gold",
+                            "bold":true,"italic":false
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props:asks/common/sculpture"
+    }
+}

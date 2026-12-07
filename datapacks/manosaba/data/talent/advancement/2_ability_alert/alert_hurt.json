@@ -1,0 +1,22 @@
+{
+    "criteria":{
+        "alert_hurt":{
+            "trigger": "entity_hurt_player",
+            "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "nbt": "{Tags:[\"talent_alert\"]}"
+            }
+          }
+        ]
+      }
+            }          
+        },
+
+    "rewards": {
+        "function":"talent:effection/2_ability_alert/damage"
+}
+}

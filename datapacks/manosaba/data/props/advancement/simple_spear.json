@@ -1,0 +1,10 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"player_hurt_entity"
+        }
+    },
+    "rewards": {
+        "function": "props:asks/unique/simple_spear"
+    }
+}

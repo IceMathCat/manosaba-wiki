@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "talent": {
+      "trigger": "impossible"
+    }
+  },
+  "display": {
+    "hidden":false,
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "开局携带道具吸血鬼之牙\n使用诡血结晶后开始转变过程，期间获得伤害吸收，并散发猩红粒子，极度害怕火焰","color": "#de0000"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:carrot"
+    },
+    "show_toast": false,
+    "title": {
+      "text": "血族亲信","color": "#de0000"
+    }
+  },
+  "parent":"guide:talent/3",
+  "sends_telemetry_event": false
+}

@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "6": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat":false,
+    "hidden":false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "流芳百世的......孑遗？","color":"red"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:shield",
+      "components": {
+        "item_model": "minecraft:red_dye"
+      }
+    },
+    "show_toast": false,
+    "title": {
+      "text":"传世之作","color":"red"
+    }
+  },
+  "parent":"guide:prop/start",
+  "sends_telemetry_event": false
+}

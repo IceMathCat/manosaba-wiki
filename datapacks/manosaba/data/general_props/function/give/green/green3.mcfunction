@@ -1,0 +1,23 @@
+give @s minecraft:candle[\
+    custom_name={\
+        text:"蜡烛",\
+        color:"green",\
+        bold:true,italic:false\
+    },\
+    lore=[\
+        {text:""},\
+        {text:"使用时小心烫伤别人",color:white,bold:false,italic:true},\
+        "",\
+        {text:"蜡烛的蜡油可是很烫很烫的哦……♡",color:dark_purple,bold:false,italic:true},\
+        {text:"tool",color:red,bold:true,italic:true}\
+    ],\
+    consumable={\
+        animation:"block",\
+        consume_seconds:0.8,\
+        has_consume_particles:false,\
+        sound:intentionally_empty\
+    },\
+    max_stack_size=1,\
+    max_damage=20,\
+    damage=0\
+]

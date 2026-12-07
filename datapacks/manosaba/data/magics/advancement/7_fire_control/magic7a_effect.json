@@ -1,0 +1,19 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"player_hurt_entity",
+            "conditions": {
+                "damage": {
+                    "type": {
+                        "source_entity": {
+                            "nbt":{"Tags":["magic7_act"]}
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "magics:effection/7_fire_control/effect/damage_get"
+    }
+}

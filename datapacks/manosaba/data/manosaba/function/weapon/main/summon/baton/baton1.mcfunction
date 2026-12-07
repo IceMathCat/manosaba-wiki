@@ -1,0 +1,1 @@
+$summon minecraft:item_display 458.5 5.512939453125 519.4729561825808 {item:$(baton), transformation: {left_rotation: [0.56098557f, 0.4304593f, -0.4304593f, 0.56098557f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [1.0000001f, 0.99999976f, 0.9999996f], translation: [0.0f, 0.0f, 0.0f]},Tags:["weapon_display","baton"],data:{"cost":4}}

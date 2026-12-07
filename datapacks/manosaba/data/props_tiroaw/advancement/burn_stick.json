@@ -1,0 +1,25 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"player_hurt_entity",
+            "conditions": {
+                "damage": {
+                    "type": {
+                        "source_entity": {
+                            "equipment": {
+                                "mainhand": {
+                                    "components": {
+                                        "custom_data":"{\"additional_damage\":1}"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_tiroaw:effection/additional_damage/burn_stick"
+    }
+}

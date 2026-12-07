@@ -1,0 +1,2 @@
+#macro
+$execute as @a[scores={ready=1,dead=0,num=$(i),votedC=1..}] run tellraw @a [{text:"* ",color:white,bold:true,italic:false},{selector:"@a[scores={vote=$(i)}]",color:gold,bold:true,italic:false},{text:"  --->   ",color:yellow,bold:true,italic:false},{selector:"@s",color:red,bold:true,italic:false}]

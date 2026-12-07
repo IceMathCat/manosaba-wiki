@@ -1,0 +1,26 @@
+{
+    "criteria": {"attack":{
+        "trigger":"player_hurt_entity",
+        "conditions": {
+             "entity":{
+                "type": "player"
+             },
+             "damage": {
+                "blocked": false,
+                "source_entity": {
+                    "equipment": {
+                        "mainhand": {
+                            "components": {
+                                "item_name": "weapon"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        }
+    },
+    "rewards": {
+        "function": "manosaba:weapon/main/use_limit/attack_test"
+    }
+}

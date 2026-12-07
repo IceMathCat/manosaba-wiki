@@ -1,0 +1,43 @@
+{
+  "criteria": {
+    "2": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat":false,
+    "hidden":false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+"description": [
+  {"text": "钝拙近战\n", "color": "#40436b"},
+  {"text": "1.0", "bold": true, "italic": false, "color": "white"},
+  {"text": " 🗡", "color": "#ff2e2e", "italic": false},
+  {"text": " | ", "italic": false, "color": "gray"},
+  {"text": "3.0", "bold": true, "italic": false, "color": "green"},
+  {"text": " ⌚", "italic": false, "color": "#ffd438"},
+  {"text": " | ", "italic": false, "color": "gray"},
+  {"text": "1.0", "bold": true, "italic": false, "color": "red"},
+  {"text": " 📏\n", "bold": true, "italic": false, "color": "#90ecfe"},
+  {"text": "造成火焰伤害\n", "bold": true, "italic": false, "color": "gold"},
+  {"text": "⊱  ", "italic": false, "color": "gray"},
+  {"text": "[灼伤]：每次受伤都会额外附加伤害\n", "italic": false, "color": "dark_gray"},
+  {"text": "⊱  ", "italic": false, "color": "yellow"},
+  {"text": "看似是温柔的烛火，实则也有超过800℃的高温\n", "italic": false, "color": "gray"},
+  {"text": "     ", "italic": false, "color": "yellow"},
+  {"text": "烫烫...烫烫烫烫！", "color": "light_purple"}
+],
+    "icon": {
+      "count": 1,
+      "id": "minecraft:shield",
+      "components": {
+        "item_model": "yellow_candle"
+      }
+    },
+    "show_toast": false,
+    "title": {
+      "text":"点燃的蜡烛","color":"green"
+    }
+  },
+  "parent":"guide:prop/green/candle",
+  "sends_telemetry_event": false
+}

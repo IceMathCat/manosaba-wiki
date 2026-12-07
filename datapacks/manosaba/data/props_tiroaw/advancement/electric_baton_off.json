@@ -1,0 +1,15 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "items":"oxidized_copper_bulb"
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_tiroaw:asks/unique/electric_baton/off"
+    }
+}

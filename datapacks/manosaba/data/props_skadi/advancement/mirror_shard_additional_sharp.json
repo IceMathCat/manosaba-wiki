@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "mirror_shard": {
+      "trigger": "entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "blocked": false,
+          "type": {
+            "tags": [
+              {
+                "id": "minecraft:is_player_attack",
+                "expected": true
+              }
+            ],
+            "source_entity": {
+              "type_specific": {
+                "type": "minecraft:player",
+                "advancements": {
+                  "props_skadi:mirror_shard_status": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "props_skadi:effection/common/mirror_shard/mirror_shard_additional_sharp"
+  }
+}

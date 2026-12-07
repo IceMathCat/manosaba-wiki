@@ -1,0 +1,46 @@
+{
+    "criteria": {"magnify":{
+        "trigger":"entity_hurt_player",
+        "conditions": {
+             "damage": {
+                "blocked": false,
+                "type": {
+                    "tags":[
+                        {
+                            "id":"minecraft:bypasses_armor",
+                            "expected": true
+                        },
+                        {
+                            "id":"minecraft:bypasses_shield",
+                            "expected": true
+                        },
+                        {
+                            "id":"minecraft:bypasses_wolf_armor",
+                            "expected": true
+                        },
+                        {
+                            "id":"no_knockback",
+                            "expected": true
+                        },
+                        {
+                            "id":"minecraft:no_impact",
+                            "expected": false
+                        },
+                        {
+                            "id":"always_most_significant_fall",
+                            "expected": false
+                        },
+                        {
+                            "id":"panic_causes",
+                            "expected": false
+                        }
+                    ]
+                }
+            }
+        }
+        }
+    },
+    "rewards": {
+        "function": "damage:damages/inwall_damage/inwall_test"
+    }
+}

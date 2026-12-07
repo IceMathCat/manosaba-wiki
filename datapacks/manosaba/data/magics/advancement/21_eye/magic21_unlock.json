@@ -1,0 +1,17 @@
+{
+    "criteria": {"magic_21_unlock":{
+        "trigger":"consume_item",
+        "conditions": {
+            "item": {
+                "items": "coal",
+                "components": {
+                    "item_model": "magics:magicb_unlock",
+                    "custom_data":"{\"MagicSort\":21,\"noDrop\":1b}"
+                }}
+            }
+        }
+    },
+    "rewards": {
+        "function": "magics:use/21_eye/magic21_unlock"
+    }
+}

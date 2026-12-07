@@ -1,0 +1,9 @@
+{
+    "criteria":{
+        "beauty":{
+            "trigger": "impossible"          
+                }
+            },          
+    "rewards": {
+        "function":"props_mtiao:give/unique/lyza/check"}
+}

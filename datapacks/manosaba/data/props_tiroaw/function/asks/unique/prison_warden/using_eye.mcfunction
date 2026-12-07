@@ -1,0 +1,3 @@
+$execute if entity @s[tag=!using_monitor] as @n[type=item_display,tag=monitor,scores={num=$(num)},distance=..3] run return run function props_tiroaw:effection/prison_warden/remove_monitor with storage manosaba:monitor
+$execute as @n[type=item_display,tag=monitor,sort=random,scores={num=$(num)},distance=3..] run return run function props_tiroaw:effection/prison_warden/using_monitor with storage manosaba:monitor
+tellraw @s [{"text":"你没有部署过任何其他雕像","color":"red"}]

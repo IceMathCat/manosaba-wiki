@@ -1,0 +1,1 @@
+$function general_props:give/blue/potion/potion$(propnum)

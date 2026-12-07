@@ -1,0 +1,17 @@
+{
+    "criteria":{
+        "fear":{
+            "trigger": "entity_hurt_player",
+            "conditions":{
+            "damage":{
+            "source_entity": {
+                "type": "minecraft:arrow",
+                "nbt": "{Tags:[\"fear_carrier\"]}"
+                }
+            }
+        }
+    }
+},
+              
+    "rewards": {
+        "function":"props_mtiao:effection/dart/fear/target"}}

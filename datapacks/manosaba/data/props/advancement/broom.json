@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components":{
+                        "minecraft:item_model":"manosaba:broom"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props:asks/common/broom"
+    }
+}

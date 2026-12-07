@@ -1,0 +1,20 @@
+{
+    "criteria": {"magic":{
+        "trigger":"tick",
+        "conditions": {
+            "player": {
+                "equipment": {
+                    "mainhand": {
+                        "components": {
+                            "item_name": "magic_a"
+                        }
+                    }
+                }
+            }
+        }
+        }
+    },
+    "rewards": {
+        "function": "magic:api/cd/display/cd1_display"
+    }
+}

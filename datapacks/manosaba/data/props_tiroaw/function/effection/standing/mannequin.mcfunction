@@ -1,0 +1,1 @@
+$summon mannequin ~ ~1 ~ {profile:{id:$(UUID)},attributes:[{id:scale,base:1.5f},{id:max_health,base:4}],Rotation:$(Rotation),Silent:true}

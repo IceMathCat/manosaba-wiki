@@ -1,0 +1,2 @@
+##准备道具
+item replace entity @s hotbar.4 with book[custom_name={text:"退出演定",color:red,bold:true,italic:false},lore=[[{text:"右键使用以取消参与本场 ",color:white,italic:false,bold:false},{text:"『囚庭演定』",color:"#ED777F",italic:false,bold:false}]],consumable={sound:intentionally_empty,consume_seconds:0},custom_data={ready:0b},use_cooldown={cooldown_group:"manosaba:ready",seconds:3s},item_model="knowledge_book",enchantment_glint_override=true,item_name="noDrop"]

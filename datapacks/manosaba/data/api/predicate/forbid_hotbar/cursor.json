@@ -1,0 +1,13 @@
+{
+    "condition":"entity_properties",
+    "entity":"this",
+    "predicate":{
+        "slots":{
+            "player.cursor":{
+                "components": {
+                    "item_name": [{"text":"allow_in_hotbar","color":"red"}]
+                }
+            }
+        }
+    }
+}

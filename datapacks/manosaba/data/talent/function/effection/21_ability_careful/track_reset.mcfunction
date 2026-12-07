@@ -1,0 +1,1 @@
+execute as @a[scores={TalentSort=21}] run scoreboard players set @s tracker_cd 7

@@ -1,0 +1,10 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"entity_hurt_player"
+        }
+    },
+    "rewards": {
+        "function":"api:oob/sound/hurt_detect"
+    }
+}

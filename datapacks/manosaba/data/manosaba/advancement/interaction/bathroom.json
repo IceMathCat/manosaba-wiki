@@ -1,0 +1,15 @@
+{
+    "criteria": {
+        "interacted": {
+            "trigger": "player_interacted_with_entity",
+            "conditions":{
+                "entity": {
+                    "nbt": "{data:{\"manosaba:door_num\":2}}"
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "manosaba:interaction/door/bathroom/interaction"
+    }
+}

@@ -1,0 +1,26 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"player_hurt_entity",
+            "conditions": {
+                "damage": {
+                    "type": {
+                        "source_entity": {
+                            "equipment": {
+                                "mainhand": {
+                                    "items":"oxidized_copper_bulb",
+                                    "components": {
+                                        "custom_data":"{\"additional_damage\":2}"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_tiroaw:effection/additional_damage/electric_baton"
+    }
+}

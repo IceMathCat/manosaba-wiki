@@ -1,0 +1,8 @@
+{
+    "criteria": {
+        "nine": {
+            "trigger": "minecraft:player_hurt_entity"}},
+    "rewards": {
+        "function": "props_songbing:effection/three/three_check"
+    }
+}

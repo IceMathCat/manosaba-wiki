@@ -1,0 +1,1 @@
+$function general_props:give/green/green$(propnum)

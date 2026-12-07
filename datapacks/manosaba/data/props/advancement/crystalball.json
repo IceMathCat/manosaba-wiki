@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "item_model": "manosaba:crystalball"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props:asks/common/crystalball"
+    }
+}

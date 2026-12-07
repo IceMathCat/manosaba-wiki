@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "talent": {
+      "trigger": "impossible"
+    }
+  },
+  "display": {
+    "hidden":false,
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "潜行状态下持续吸收周围五格内玩家的魔力，并根据吸收的魔力值获取增益效果\n当任意玩家魔力值被减至20或吸收足量魔力（非单次累积）后将进入冷却60s","color": "#a57ec3"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:furnace"
+    },
+    "show_toast":false,
+    "title": {
+      "text": "魔能熔炉","color": "#a57ec3"
+    }
+  },
+  "parent":"guide:talent/6",
+  "sends_telemetry_event": false
+}

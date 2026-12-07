@@ -1,0 +1,241 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "minecraft:yellow_dye",
+                "minecraft:lore": [
+                  {
+                    "text": ""
+                  },
+                  {
+                    "color": "white",
+                    "text": "对经过船造成5点伤害并施加3秒失控",
+                    "italic": true
+                  }
+                ],
+                "minecraft:consumable": {
+                  "consume_seconds": 0,
+                  "sound": "minecraft:intentionally_empty",
+                  "has_consume_particles": false,
+                  "animation": "bow"
+                },
+                "minecraft:custom_name": {
+                  "italic": false,
+                  "text": "香蕉皮",
+                  "bold": true,
+                  "color": "blue"
+                },
+                "minecraft:custom_data": {
+                  "g4BananaPeel": 1,
+                  "g4props": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "minecraft:tnt",
+                "minecraft:lore": [
+                  {
+                    "text": ""
+                  },
+                  {
+                    "color": "white",
+                    "text": "对4格范围内的船造成30点伤害并施加短暂的失控",
+                    "italic": true
+                  }
+                ],
+                "minecraft:consumable": {
+                  "consume_seconds": 0,
+                  "sound": "minecraft:intentionally_empty",
+                  "has_consume_particles": false,
+                  "animation": "bow"
+                },
+                "minecraft:custom_name": {
+                  "italic": false,
+                  "text": "微型地雷",
+                  "bold": true,
+                  "color": "blue"
+                },
+                "minecraft:custom_data": {
+                  "g4Landmine": 1,
+                  "g4props": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 1
+              }
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "minecraft:netherite_hoe",
+                "minecraft:lore": [
+                  {
+                    "text": ""
+                  },
+                  {
+                    "color": "white",
+                    "text": "修复你的船，回复20点生命值",
+                    "italic": true
+                  }
+                ],
+                "minecraft:consumable": {
+                  "consume_seconds": 0,
+                  "sound": "minecraft:intentionally_empty",
+                  "has_consume_particles": false,
+                  "animation": "bow"
+                },
+                "minecraft:custom_name": {
+                  "italic": false,
+                  "text": "乌鲁鲁的焊枪",
+                  "bold": true,
+                  "color": "blue"
+                },
+                "minecraft:custom_data": {
+                  "g4WeldingGun": 1,
+                  "g4props": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "minecraft:firework_star",
+                "minecraft:lore": [
+                  {
+                    "text": ""
+                  },
+                  {
+                    "color": "white",
+                    "text": "对15格范围内的玩家生效",
+                    "italic": true
+                  }
+                ],
+                "minecraft:consumable": {
+                  "consume_seconds": 0,
+                  "sound": "minecraft:intentionally_empty",
+                  "has_consume_particles": false,
+                  "animation": "bow"
+                },
+                "minecraft:custom_name": {
+                  "italic": false,
+                  "text": "闪光弹",
+                  "bold": true,
+                  "color": "blue"
+                },
+                "minecraft:custom_data": {
+                  "g4Flashbang": 1,
+                  "g4props": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "conditions": [],
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:item_model": "minecraft:breeze_rod",
+                "minecraft:lore": [
+                  {
+                    "text": ""
+                  },
+                  {
+                    "color": "white",
+                    "text": "立刻刷新你机炮的过热状态，并让它能多开火一会儿",
+                    "italic": true
+                  }
+                ],
+                "minecraft:consumable": {
+                  "consume_seconds": 0,
+                  "sound": "minecraft:intentionally_empty",
+                  "has_consume_particles": false,
+                  "animation": "bow"
+                },
+                "minecraft:custom_name": {
+                  "italic": false,
+                  "text": "可更换冷锻枪管",
+                  "bold": true,
+                  "color": "blue"
+                },
+                "minecraft:custom_data": {
+                  "g4gunbarrel": 1,
+                  "g4props": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "functions": []
+}

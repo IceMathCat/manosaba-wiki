@@ -1,0 +1,17 @@
+{
+    "criteria": {"magnify":{
+        "trigger":"consume_item",
+        "conditions": {
+            "item": {
+                "items": "coal",
+                "components": {
+                    "item_model": "manosaba:interrupt"
+                }
+            }
+        }
+        }
+    },
+    "rewards": {
+        "function": "manosaba:framework/tribunal/debate/acts/interrupt/interrupt_msg"
+    }
+}

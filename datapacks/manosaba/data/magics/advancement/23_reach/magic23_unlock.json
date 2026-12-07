@@ -1,0 +1,17 @@
+{
+    "criteria": {"magic_23_unlock":{
+        "trigger":"consume_item",
+        "conditions": {
+            "item": {
+                "items": "coal",
+                "components": {
+                    "item_model": "magics:magicb_unlock",
+                    "custom_data":"{\"MagicSort\":23,\"noDrop\":1b}"
+                }}
+            }
+        }
+    },
+    "rewards": {
+        "function": "magics:use/23_reach/magic23_unlock"
+    }
+}

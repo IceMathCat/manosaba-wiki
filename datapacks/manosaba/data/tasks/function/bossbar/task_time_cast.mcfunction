@@ -1,0 +1,23 @@
+##num1-20任务时间映射
+execute store result bossbar task1 value run scoreboard players get manosaba:data taskT
+execute store result bossbar task2 value run scoreboard players get manosaba:data taskT
+execute store result bossbar task3 value run scoreboard players get manosaba:data taskT
+execute store result bossbar task4 value run scoreboard players get manosaba:data taskT
+execute store result bossbar task5 value run scoreboard players get manosaba:data taskT
+execute store result bossbar task6 value run scoreboard players get manosaba:data taskT
+execute store result bossbar task7 value run scoreboard players get manosaba:data taskT
+execute store result bossbar task8 value run scoreboard players get manosaba:data taskT
+execute store result bossbar task9 value run scoreboard players get manosaba:data taskT
+execute store result bossbar task10 value run scoreboard players get manosaba:data taskT
+execute store result bossbar task11 value run scoreboard players get manosaba:data taskT
+execute store result bossbar task12 value run scoreboard players get manosaba:data taskT
+execute store result bossbar task13 value run scoreboard players get manosaba:data taskT
+execute store result bossbar task14 value run scoreboard players get manosaba:data taskT
+execute store result bossbar task15 value run scoreboard players get manosaba:data taskT
+execute store result bossbar task16 value run scoreboard players get manosaba:data taskT
+execute store result bossbar task17 value run scoreboard players get manosaba:data taskT
+execute store result bossbar task18 value run scoreboard players get manosaba:data taskT
+execute store result bossbar task19 value run scoreboard players get manosaba:data taskT
+execute store result bossbar task20 value run scoreboard players get manosaba:data taskT
+execute store result bossbar taskgroup value run scoreboard players get manosaba:data taskT
+execute store result bossbar task_special value run scoreboard players get manosaba:data stage_taskT

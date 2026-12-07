@@ -1,0 +1,2 @@
+$execute store result storage props_rain:killer_tracker killer_num int 1 run scoreboard players get @n[scores={num=$(dead_num)}] beKilledBy
+function props_rain:effection/killer_tracker/killer_locate with storage props_rain:killer_tracker

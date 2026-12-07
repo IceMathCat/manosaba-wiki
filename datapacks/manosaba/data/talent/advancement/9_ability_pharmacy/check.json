@@ -1,0 +1,16 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"inventory_changed",
+            "conditions": {
+                "player": {
+                    "nbt": {"Tags":["talent_pharmacy"]},
+                    "equipment": {"offhand": {"items": "iron_ingot"}}
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "talent:effection/9_ability_pharmacy/check"
+    }
+}

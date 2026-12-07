@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "custom_data": "{detector:1b}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_myc:asks/common/detector"
+    }
+}

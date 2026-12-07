@@ -1,0 +1,38 @@
+{
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat":false,
+    "hidden":false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": [
+  {"text": "锐利近战\n", "color": "#ff301a"},
+  {"text": "1.7", "bold": true, "italic": false, "color": "white"},
+  {"text": " 🗡", "italic": false, "color": "#ff2e2e"},
+  {"text": " | ", "italic": false, "color": "gray"},
+  {"text": "3.0", "bold": true, "italic": false, "color": "green"},
+  {"text": " ⌚", "italic": false, "color": "#ffd438"},
+  {"text": " | ", "italic": false, "color": "gray"},
+  {"text": "3.0", "bold": true, "italic": false, "color": "white"},
+  {"text": " 📏\n", "bold": true, "italic": false, "color": "#90ecfe"},
+  {"text": "⊱  ", "italic": false, "color": "yellow"},
+  {"text": "边缘较为锋利的石子，像是被人刻意打磨过", "italic": false, "color": "gray"}
+],
+    "icon": {
+      "count": 1,
+      "id": "minecraft:shield",
+      "components": {
+        "item_model": "minecraft:flint"
+      }
+    },
+    "show_toast": false,
+    "title": {
+      "text":"锐利石子","color":"gray"
+    }
+  },
+  "parent":"guide:prop/gray/weapon",
+  "sends_telemetry_event": false
+}

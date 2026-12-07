@@ -1,0 +1,1 @@
+summon minecraft:wither_skeleton ~ ~ ~ {attributes:[{id:"minecraft:scale",base:1.2},{id:attack_damage,base:1}],equipment:{mainhand:{id:"acacia_boat",components:{item_model:"manosaba:ceremonial_sword"}},offhand:{id:"acacia_boat",components:{item_model:"manosaba:ceremonial_sword"}}},Invulnerable:1b,NoAI:1b,Silent:1b,Tags:["cmyfs"]}

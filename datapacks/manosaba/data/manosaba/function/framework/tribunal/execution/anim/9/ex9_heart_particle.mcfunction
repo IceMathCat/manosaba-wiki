@@ -1,0 +1,2 @@
+execute if score manosaba:data executingT matches 1.. run particle item{item:{id:nether_wart_block}} -113.3125 37.0 469.625 0 0 0 0.03 10
+execute if score manosaba:data executingT matches 1.. run schedule function manosaba:framework/tribunal/execution/anim/9/ex9_heart_particle 1t

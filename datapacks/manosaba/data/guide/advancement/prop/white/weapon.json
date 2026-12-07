@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "1": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat":false,
+    "hidden":false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+"description": [
+  {"text": "涵盖利器、钝器以及任何具有严重威胁的分类", "color": "red"}
+],
+    "icon": {
+      "count": 1,
+      "id": "minecraft:shield",
+      "components": {
+        "item_model": "iron_sword"
+      }
+    },
+    "show_toast": false,
+    "title": {
+      "text":"武器","color":"white"
+    }
+  },
+  "parent":"guide:prop/white/1_white",
+  "sends_telemetry_event": false
+}

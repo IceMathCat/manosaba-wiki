@@ -1,0 +1,21 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"entity_hurt_player",
+            "conditions": {
+                "damage": {
+                    "type": {
+                        "direct_entity": {
+                            "components": {
+                                "custom_data": "{\"potion\":13}"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props:asks/unique/13"
+    }
+}

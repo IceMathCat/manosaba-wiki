@@ -1,0 +1,350 @@
+(function () {
+  'use strict';
+  var idx = window.WIKI_INDEX || [];
+  var nav = window.WIKI_NAV || [];
+  var page = window.WIKI_PAGE || '';
+  var q = document.getElementById('q');
+  var box = document.getElementById('results');
+  var menu = document.getElementById('menu');
+  var side = document.getElementById('side');
+  var base = '';
+  var cs = document.currentScript;
+  if (cs && cs.src) base = cs.src.replace(/assets\/app\.js.*$/, '');
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  /* 侧栏展开状态：记在 localStorage；不可用时退到 window.name（同一标签页内跨页面保留） */
+  var SKEY = 'manosaba-wiki-nav';
+  var store = null;
+  try {
+    window.localStorage.setItem(SKEY + '-probe', '1');
+    window.localStorage.removeItem(SKEY + '-probe');
+    store = window.localStorage;
+  } catch (e) { store = null; }
+  var state = {};
+  try {
+    var raw = store ? store.getItem(SKEY)
+      : (String(window.name).indexOf(SKEY + '=') === 0 ? String(window.name).slice(SKEY.length + 1) : '');
+    if (raw) state = JSON.parse(raw) || {};
+  } catch (e) { state = {}; }
+  function saveState() {
+    var s = JSON.stringify(state);
+    try {
+      if (store) store.setItem(SKEY, s);
+      else window.name = SKEY + '=' + s;
+    } catch (e) {}
+  }
+
+  /* 侧栏目录：数据来自 assets/nav.js */
+  var single = page === '';
+  var prefix = '';
+  for (var d = 0; d < (page.match(/\//g) || []).length; d++) prefix += '../';
+
+  function href(id) {
+    return single ? '#p-' + id.replace(/\//g, '-') : prefix + id + '.html';
+  }
+
+  function contains(nodes, cur) {
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].p === cur || contains(nodes[i].c || [], cur)) return true;
+    }
+    return false;
+  }
+
+  function renderNav(nodes, cur, out) {
+    nodes.forEach(function (n) {
+      var active = !!n.p && n.p === cur;
+      if (n.c && n.c.length) {
+        var key = n.p || n.l;
+        var open = Object.prototype.hasOwnProperty.call(state, key) ? !!state[key] : (active || contains(n.c, cur));
+        var label = n.p ? '<a href="' + href(n.p) + '">' + esc(n.l) + '</a>' : esc(n.l);
+        var tag = n.d ? '<span class="aud aud-dev">开发者向</span>' : '';
+        out.push('<details data-k="' + esc(key) + '"' + (open ? ' open' : '') + '><summary' + (active ? ' class="active"' : '') + '>' + label + tag + '</summary><ul>');
+        renderNav(n.c, cur, out);
+        out.push('</ul></details>');
+      } else if (n.p) {
+        out.push('<li' + (active ? ' class="active"' : '') + '><a href="' + href(n.p) + '">' + esc(n.l) + '</a></li>');
+      } else {
+        out.push('<li class="sec">' + esc(n.l) + '</li>');
+      }
+    });
+  }
+
+  if (side) {
+    var navOut = [];
+    renderNav(nav, page, navOut);
+    side.innerHTML = '<ul>' + navOut.join('') + '</ul>';
+    var groups = side.querySelectorAll('details');
+    for (var g = 0; g < groups.length; g++) {
+      (function (el) {
+        el.addEventListener('toggle', function () {
+          state[el.getAttribute('data-k')] = el.open;
+          saveState();
+        });
+      })(groups[g]);
+    }
+  }
+  if (menu && side) {
+    menu.addEventListener('click', function () { side.classList.toggle('open'); });
+  }
+
+  /* 可筛选表格：<div class="ftable" data-filter="列名,列名"> */
+  var RARITY_ORDER = ['灰', '白', '绿', '蓝', '紫', '橙', '红'];
+  var FILTER_ORDER = { '档次': ['低', '中', '高'] };
+  var ftables = document.querySelectorAll('.ftable');
+  for (var f = 0; f < ftables.length; f++) (function (wrap) {
+    var table = wrap.querySelector('table');
+    if (!table) return;
+    var heads = table.querySelectorAll('thead th');
+    var rows = table.querySelectorAll('tbody tr');
+    var names = (wrap.getAttribute('data-filter') || '').split(',');
+    var ctl = document.createElement('div');
+    ctl.className = 'fctl';
+    var selects = [];
+    names.forEach(function (name) {
+      name = name.trim();
+      var col = -1;
+      for (var c = 0; c < heads.length; c++) {
+        if (heads[c].textContent.trim() === name) { col = c; break; }
+      }
+      if (col < 0) return;
+      var vals = [];
+      for (var r = 0; r < rows.length; r++) {
+        var cell = rows[r].cells[col];
+        var v = cell ? cell.textContent.trim() : '';
+        if (v && vals.indexOf(v) < 0) vals.push(v);
+      }
+      vals.sort(function (a, b) {
+        var ia = RARITY_ORDER.indexOf(a), ib = RARITY_ORDER.indexOf(b);
+        if (ia >= 0 || ib >= 0) return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+        var ord = FILTER_ORDER[name];
+        if (ord) {
+          var oa = ord.indexOf(a), ob = ord.indexOf(b);
+          if (oa >= 0 || ob >= 0) return (oa < 0 ? 99 : oa) - (ob < 0 ? 99 : ob);
+        }
+        return a.localeCompare(b, 'zh-Hans-CN', { numeric: true });
+      });
+      var label = document.createElement('label');
+      label.appendChild(document.createTextNode(name + ' '));
+      var sel = document.createElement('select');
+      var all = document.createElement('option');
+      all.textContent = '全部';
+      sel.appendChild(all);
+      vals.forEach(function (v) {
+        var o = document.createElement('option');
+        o.textContent = v;
+        sel.appendChild(o);
+      });
+      label.appendChild(sel);
+      ctl.appendChild(label);
+      selects.push({ col: col, el: sel });
+    });
+    if (!selects.length) return;
+    var reset = document.createElement('button');
+    reset.type = 'button';
+    reset.textContent = '重置';
+    var count = document.createElement('span');
+    count.className = 'fcnt';
+    ctl.appendChild(reset);
+    ctl.appendChild(count);
+    wrap.insertBefore(ctl, table);
+    function apply() {
+      var shown = 0;
+      for (var r = 0; r < rows.length; r++) {
+        var ok = true;
+        for (var k = 0; k < selects.length; k++) {
+          var want = selects[k].el.value;
+          if (want !== '全部' && rows[r].cells[selects[k].col].textContent.trim() !== want) { ok = false; break; }
+        }
+        rows[r].className = ok ? '' : 'off';
+        if (ok) shown++;
+      }
+      count.textContent = '显示 ' + shown + ' / ' + rows.length + ' 项';
+    }
+    selects.forEach(function (s) { s.el.addEventListener('change', apply); });
+    reset.addEventListener('click', function () {
+      selects.forEach(function (s) { s.el.value = '全部'; });
+      apply();
+    });
+    apply();
+  })(ftables[f]);
+
+  /* 合成表：数据写在页面的 #recipes-data 里，这里按数据画出九宫格。 */
+  var rdata = document.getElementById('recipes-data');
+  var rbox = document.getElementById('recipes');
+  if (rdata && rbox) {
+    var data = {};
+    try { data = JSON.parse(rdata.textContent); } catch (e) { data = {}; }
+    var icons = data.icons || {}, links = data.links || {}, types = data.types || {};
+    var recipes = data.recipes || [];
+
+    function itemHtml(name) {
+      var src = icons[name];
+      var inner = src ? '<img src="' + esc(src) + '" alt="' + esc(name) + '">' : '<span class="ci-missing"></span>';
+      if (links[name]) return '<a class="ci" href="' + esc(links[name]) + '" title="' + esc(name) + '">' + inner + '</a>';
+      return '<span class="ci" title="' + esc(name) + '">' + inner + '</span>';
+    }
+    function nameHtml(name) {
+      return links[name] ? '<a href="' + esc(links[name]) + '">' + esc(name) + '</a>' : esc(name);
+    }
+    function namesOf(it) {
+      return it.filter(function (x) { return typeof x === 'string'; });
+    }
+    /* 一格材料：names 的第一项是默认显示，其余是可替换项。 */
+    function bgStyle() {
+      return ' style="background-image:url(' + esc(data.gui || '') + ')"';
+    }
+    function slotHtml(names) {
+      if (!names || !names.length) return '<span class="slot"' + bgStyle() + '></span>';
+      var alt = names.length > 1;
+      return '<span class="slot' + (alt ? ' alt' : '') + '"' + bgStyle() + (alt ? ' data-names="' + esc(JSON.stringify(names)) + '"' : '') + '>' + itemHtml(names[0]) + '</span>';
+    }
+    function matsHtml(list) {
+      return list.map(function (m) {
+        var s = nameHtml(m.names[0]) + (m.count > 1 ? ' ×' + m.count : '');
+        if (m.names.length > 1) s += '（可换成 ' + m.names.slice(1).map(nameHtml).join('、') + '）';
+        return s;
+      }).join('、');
+    }
+
+    var out = '';
+    recipes.forEach(function (r) {
+      var type = r.type || 'shapeless';
+      var list = [];
+      var cells = [null, null, null, null, null, null, null, null, null];
+      if (type === 'shaped') {
+        (r.grid || []).forEach(function (row, ri) {
+          row.forEach(function (cell, ci) {
+            if (cell && cell.length) { cells[ri * 3 + ci] = cell; list.push({ names: cell, count: 1 }); }
+          });
+        });
+      } else if (type === 'campfire') {
+        (r.items || []).forEach(function (it) { list.push({ names: namesOf(it), count: 1 }); });
+      } else {
+        var flat = [];
+        (r.items || []).forEach(function (it) {
+          var names = namesOf(it), cnt = typeof it[1] === 'number' ? it[1] : 1;
+          list.push({ names: names, count: cnt });
+          for (var k = 0; k < cnt; k++) flat.push(names);
+        });
+        /* 无序配方不超过 4 个材料时排在左下 2×2，与 MC wiki 的写法一致。 */
+        var order = flat.length <= 4 ? [4, 5, 7, 8] : [0, 1, 2, 3, 4, 5, 6, 7, 8];
+        flat.forEach(function (names, i) { if (i < order.length) cells[order[i]] = names; });
+      }
+      out += '<figure class="recipe"><div class="craft' + (type === 'campfire' ? ' craft-campfire' : '') + '" role="img" aria-label="' + esc(r.result) + '的合成摆放">';
+      if (type === 'campfire') {
+        out += slotHtml((r.items || [])[0] ? namesOf(r.items[0]) : null);
+        if (icons['营火']) out += '<img class="campfire" src="' + esc(icons['营火']) + '" alt="营火">';
+      } else {
+        out += '<div class="craft-grid">';
+        cells.forEach(function (names) { out += slotHtml(names); });
+        out += '</div>';
+      }
+      out += '<span class="craft-arrow"' + bgStyle() + '></span>';
+      out += '<span class="slot slot-out"' + bgStyle() + '>' + itemHtml(r.result) + '</span></div>';
+      var cap = '';
+      if (r.rarity) cap += '<span class="rar rar-' + esc(r.rarity) + '">' + esc(r.rarity) + '</span>';
+      cap += '<strong>' + nameHtml(r.result) + '</strong>';
+      cap += '<span class="ctype">' + esc(types[type] || '') + '</span>';
+      cap += '<br>材料：' + matsHtml(list);
+      if (r.note) cap += '<br>' + esc(r.note);
+      out += '<figcaption>' + cap + '</figcaption></figure>';
+    });
+    rbox.innerHTML = out;
+
+    /* 可替换的材料：格子里按时间轮流显示各个替代项；鼠标停在配方上或页面不可见时暂停。 */
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var altSlots = rbox.querySelectorAll('.slot.alt');
+    if (!calm) {
+      for (var s = 0; s < altSlots.length; s++) (function (el, idx) {
+        var names = JSON.parse(el.getAttribute('data-names'));
+        var i = 0;
+        setTimeout(function loop() {
+          var fig = el.closest('.recipe');
+          if (!fig.matches(':hover') && document.visibilityState !== 'hidden') {
+            i = (i + 1) % names.length;
+            el.innerHTML = itemHtml(names[i]);
+          }
+          setTimeout(loop, 2600);
+        }, 1400 + (idx % 4) * 650);
+      })(altSlots[s], s);
+    }
+  }
+
+  if (!q || !box) return;
+
+  function mark(s, terms) {
+    var out = esc(s);
+    terms.forEach(function (t) {
+      if (!t) return;
+      var re = new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+      out = out.replace(re, function (m) { return '<mark>' + m + '</mark>'; });
+    });
+    return out;
+  }
+
+  function run() {
+    var term = q.value.trim().toLowerCase();
+    if (!term) { box.hidden = true; box.innerHTML = ''; return; }
+    var terms = term.split(/\s+/);
+    var res = [];
+    for (var i = 0; i < idx.length; i++) {
+      var p = idx[i];
+      var t = p.t.toLowerCase();
+      var h = p.h.join(' ').toLowerCase();
+      var x = p.x.toLowerCase();
+      var score = 0, pos = -1, ok = true;
+      for (var k = 0; k < terms.length; k++) {
+        var w = terms[k], found = false;
+        if (t.indexOf(w) >= 0) { score += 100; found = true; }
+        if (h.indexOf(w) >= 0) { score += 50; found = true; }
+        var pz = x.indexOf(w);
+        if (pz >= 0) { score += 10; found = true; if (pos < 0 || pz < pos) pos = pz; }
+        if (!found) { ok = false; break; }
+      }
+      if (ok) res.push({ p: p, score: score, pos: pos });
+    }
+    res.sort(function (a, b) { return b.score - a.score; });
+    if (!res.length) {
+      box.innerHTML = '<div class="none">无结果</div>';
+      box.hidden = false;
+      return;
+    }
+    var html = '';
+    res.slice(0, 12).forEach(function (r) {
+      var x = r.p.x, s;
+      if (r.pos >= 0) {
+        var a = Math.max(0, r.pos - 30), b = Math.min(x.length, r.pos + 60);
+        s = (a > 0 ? '…' : '') + x.slice(a, b) + (b < x.length ? '…' : '');
+      } else {
+        s = x.slice(0, 80) + (x.length > 80 ? '…' : '');
+      }
+      var u = r.p.u.charAt(0) === '#' ? r.p.u : base + r.p.u;
+      html += '<a href="' + esc(u) + '"><b>' + mark(r.p.t, terms) + '</b><span>' + mark(s, terms) + '</span></a>';
+    });
+    html += '<div class="note">大表格页只索引开头部分</div>';
+    box.innerHTML = html;
+    box.hidden = false;
+  }
+
+  var timer = null;
+  q.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(run, 120);
+  });
+  q.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { box.hidden = true; q.blur(); }
+    if (e.key === 'Enter') {
+      var a = box.querySelector('a');
+      if (a && !box.hidden) location.href = a.href;
+      e.preventDefault();
+    }
+  });
+  document.addEventListener('click', function (e) {
+    if (!box.contains(e.target) && e.target !== q) box.hidden = true;
+  });
+})();

@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "matchbox":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "custom_data": "{matchbox:1b}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_skadi:effection/common/matchbox/matchbox_used"
+    }
+}

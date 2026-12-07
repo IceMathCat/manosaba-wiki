@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components":{
+                        "item_model":"manosaba:dagger"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function":"props_tiroaw:asks/common/blood_sacrifice/detect"
+    }
+}

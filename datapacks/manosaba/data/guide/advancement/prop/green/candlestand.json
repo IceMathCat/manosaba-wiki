@@ -1,0 +1,40 @@
+{
+  "criteria": {
+    "2": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat":false,
+    "hidden":false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+"description": [
+  {"text": "钝拙近战\n", "color": "#40436b"},
+  {"text": "5.0", "bold": true, "italic": false, "color": "white"},
+  {"text": " 🗡", "color": "#ff2e2e", "italic": false},
+  {"text": " | ", "italic": false, "color": "gray"},
+  {"text": "0.8", "bold": true, "italic": false, "color": "red"},
+  {"text": " ⌚", "italic": false, "color": "#ffd438"},
+  {"text": " | ", "italic": false, "color": "gray"},
+  {"text": "3.0", "bold": true, "italic": false, "color": "white"},
+  {"text": " 📏\n", "bold": true, "italic": false, "color": "#90ecfe"},
+  {"text": "-16% ", "bold": true, "italic": false, "color": "red"},
+  {"text": "👟\n", "italic": false, "color": "white"},
+  {"text": "⊱  ", "italic": false, "color": "yellow"},
+  {"text": "宅邸中四处可见的老式烛台，分量很沉，似乎还比较趁手。", "italic": false, "color": "gray"}
+],
+    "icon": {
+      "count": 1,
+      "id": "minecraft:shield",
+      "components": {
+        "item_model": "manosaba:candlestand"
+      }
+    },
+    "show_toast": false,
+    "title": {
+      "text":"烛台","color":"green"
+    }
+  },
+  "parent":"guide:prop/green/weapon",
+  "sends_telemetry_event": false
+}

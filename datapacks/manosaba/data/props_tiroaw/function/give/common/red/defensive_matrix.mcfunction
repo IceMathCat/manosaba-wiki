@@ -1,0 +1,31 @@
+give @s minecraft:crying_obsidian[\
+    item_model="manosaba:defensive_matrix",\
+    custom_name={\
+        text:"防御矩阵",\
+        color:"red",\
+        bold:true,italic:false\
+    },\
+    lore=[\
+        {text:""},\
+        {text:"根据某种特殊魔法逆向而来的防御用具",color:white,bold:false,italic:true},\
+        {text:"可使用能量晶体充能",color:white,bold:false,italic:true},\
+        "",\
+        {text:"经调查局确认，该魔法已经彻底消失，原因未知",color:gray,bold:false,italic:true},\
+        {text:"magical props",color:red,bold:true,italic:true}\
+    ],\
+    max_stack_size=1,\
+    max_damage=600,\
+    damage=0,\
+    consumable={\
+        animation:"block",\
+        has_consume_particles:false,\
+        consume_seconds:32767s,\
+        sound:{\
+            sound_id:"",\
+            range:1,\
+        }\
+    },\
+    custom_data={\
+        defensive_matrix:1\
+    }\
+]

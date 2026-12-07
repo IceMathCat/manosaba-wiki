@@ -1,0 +1,3 @@
+item replace entity @a[scores={Playing=2}] weapon.offhand with arrow[custom_name=[{"text":"被你发现了！其实我是一根箭，可别把我撇了！","italic":false}],tooltip_display={hide_tooltip:true},item_model="minecraft:air"]
+give @a[scores={Playing=2}] bow[custom_name=[{"text":"弓产","italic":false,"color":"#b8f3ff"}],lore=["",[{"text":"可以射出铲子...?","color":"white"}]],enchantment_glint_override=false,enchantments={infinity:1,knockback:2,punch:1},can_break=[{blocks:snow_block}],tool={damage_per_block:0,rules:[{blocks:[snow_block],speed:1000f}]},max_damage=114514,item_model="minecraft:diamond_shovel",custom_data={"g2_bowvel": true}]
+title @a[scores={Playing=2}] actionbar [{"text":"开挖&开射！","color":"gold"}]

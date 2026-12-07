@@ -1,0 +1,36 @@
+{
+  "criteria": {
+    "2": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat":false,
+    "hidden":false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+"description": [
+  {"text": "主动药物\n", "color": "#ff24c8"},
+  {"text": "一次性\n", "color": "red", "italic": false, "bold": true},
+  {"text": "主动效果：\n", "bold": true, "italic": false, "color": "aqua"},
+  {"text": "⊱  ", "italic": false, "color": "dark_aqua"},
+  {"text": "立刻恢复2点生命值\n", "italic": false, "color": "blue"},
+  {"text": "⊱  ", "italic": false, "color": "yellow"},
+  {"text": "一个包装简单的医用绷带。\n", "italic": false, "color": "gray"},
+  {"text": "     ", "italic": false, "color": "yellow"},
+  {"text": "就像FPS游戏里的一样", "color": "light_purple"}
+],
+    "icon": {
+      "count": 1,
+      "id": "minecraft:shield",
+      "components": {
+        "item_model": "manosaba:bandage"
+      }
+    },
+    "show_toast": false,
+    "title": {
+      "text":"绷带","color":"green"
+    }
+  },
+  "parent":"guide:prop/green/product",
+  "sends_telemetry_event": false
+}

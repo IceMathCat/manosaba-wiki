@@ -1,0 +1,2 @@
+##观战
+item replace entity @s hotbar.4 with book[custom_name={text:"观看演定",color:yellow,bold:true,italic:false},lore=[[{text:"右键使用以观赏本场 ",color:white,italic:false,bold:false},{text:"『囚庭演定』",color:"#ED777F",italic:false,bold:false}]],consumable={sound:intentionally_empty,consume_seconds:0},custom_data={spect:1b},use_cooldown={cooldown_group:"manosaba:spect",seconds:3s},item_model="ender_eye",item_name="noDrop"]

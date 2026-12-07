@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "talent": {
+      "trigger": "impossible"
+    }
+  },
+  "display": {
+    "hidden":false,
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "初始携带一把全局唯一的佩剑，为合成「简易长矛」的必要道具","color": "#e9622c"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:diamond_sword",
+      "components": {
+        "item_model": "manosaba:foil"
+      }
+    },
+    "show_toast":false,
+    "title": {
+      "text": "踵武前贤","color": "#e9622c"
+    }
+  },
+  "parent":"guide:talent/12",
+  "sends_telemetry_event": false
+}

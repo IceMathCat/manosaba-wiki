@@ -1,0 +1,2 @@
+execute if items entity @a[tag=compass] weapon.mainhand minecraft:compass run function props_rain:effection/compass/mainhand_track with storage props_rain:compass
+execute if items entity @a[tag=compass] weapon.offhand minecraft:compass run function props_rain:effection/compass/offhand_track with storage props_rain:compass

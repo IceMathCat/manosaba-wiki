@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "1": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat":false,
+    "hidden":false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+"description": [
+  {"text": "材料\n", "color": "#69ff24"},
+  {"text": "可合成：\n", "bold": true, "italic": false, "color": "yellow"},
+  {"text": "⊱  ", "italic": false, "color": "green"},
+  {"text": "螺纹钢(1/4)\n", "italic": false, "color": "dark_green"},
+  {"text": "⊱  ", "italic": false, "color": "yellow"},
+  {"text": "不知为何,你发现思绪莫名地清晰,一张配方逐渐成型于脑海\n", "italic": false, "color": "gray"}
+],
+    "icon": {
+      "count": 1,
+      "id": "minecraft:shield",
+      "components": {
+        "item_model": "iron_bars"
+      }
+    },
+    "show_toast": false,
+    "title": {
+      "text":"铁篱笆","color":"white"
+    }
+  },
+  "parent":"guide:prop/white/sundry",
+  "sends_telemetry_event": false
+}

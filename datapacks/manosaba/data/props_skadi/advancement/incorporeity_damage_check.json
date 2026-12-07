@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "incorporeity_damage": {
+      "trigger": "entity_hurt_player",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_scores",
+            "entity": "this",
+            "scores": {
+              "incorporeityStatus": 1
+            }
+          }
+        ],
+        "damage": {
+          "source_entity": {
+            "type": "minecraft:player"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "props_skadi:effection/unique/incorporeity/incorporeity_damage"
+  }
+}

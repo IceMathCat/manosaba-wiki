@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "incorporeity":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "custom_data": "{incorporeity:1b}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_skadi:effection/unique/incorporeity/incorporeity_used"
+    }
+}

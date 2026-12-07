@@ -1,0 +1,18 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "items": "breeze_rod",
+                    "components": {
+                        "item_model": "manosaba:ceremonial_deactived"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_myc:asks/unique/ceremonial"
+    }
+}

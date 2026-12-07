@@ -1,0 +1,23 @@
+{
+  "criteria": {
+    "talent": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "这里是天赋图鉴喔"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:heart_of_the_sea"
+    },
+    "show_toast":false,
+    "title": {
+      "text": "天赋"
+    }
+  },
+  "sends_telemetry_event": false
+}

@@ -1,0 +1,10 @@
+{
+    "function": "set_components",
+    "components": {
+        "item_model": "manosaba:television",
+        "equippable": {
+            "slot": "head"
+        },
+        "custom_data":{"appearance":1}
+    }
+}

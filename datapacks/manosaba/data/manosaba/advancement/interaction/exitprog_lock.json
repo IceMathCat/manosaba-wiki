@@ -1,0 +1,15 @@
+{
+    "criteria": {
+        "interacted": {
+            "trigger": "player_interacted_with_entity",
+            "conditions":{
+                "entity":{
+                    "nbt": {"Tags":["settings","exitprog_lock"]}
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "manosaba:interaction/settings/type/exitprog/lock"
+    }
+}

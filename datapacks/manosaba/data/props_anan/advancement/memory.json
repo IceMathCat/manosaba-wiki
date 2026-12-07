@@ -1,0 +1,18 @@
+{
+  "criteria": {
+    "use": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:nether_star",
+          "components": {
+            "minecraft:custom_data": "{\"memory\":1}"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "props_anan:asks/common/mem_use"
+  }
+}

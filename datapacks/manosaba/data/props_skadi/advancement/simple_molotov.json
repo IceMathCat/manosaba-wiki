@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "simple_molotov":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "custom_data": "{simple_molotov:1b}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_skadi:effection/common/simple_molotov/simple_molotov_used"
+    }
+}

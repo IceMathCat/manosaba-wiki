@@ -1,0 +1,4 @@
+
+tellraw @s [{text:"* ",color:white,italic:false},{text:"[",color:white,italic:false},{text:"魔女",color:"#FFD2E9",italic:false},{text:"]  ",color:white,italic:false},{selector:"@a[scores={ready=1,role=3}]",color:red,italic:false}]
+tellraw @s [{text:"[",color:white,italic:false},{text:"共犯",color:"#EE9650",italic:false},{text:"]  ",color:white,italic:false},{selector:"@a[scores={ready=1,role=2}]",color:red,italic:false}]
+tellraw @s [{text:"[",color:white,italic:false},{text:"杀意",color:"dark_red",italic:false},{text:"]  ",color:white,italic:false},{selector:"@a[scores={ready=1,role=4}]",color:red,italic:false}]

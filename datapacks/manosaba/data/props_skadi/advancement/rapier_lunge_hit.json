@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "rapier_lunge_hit": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_scores",
+            "entity": "this",
+            "scores": {
+              "rapierBackStepTimer": {
+                "min": 8,
+                "max": 19
+              },
+              "rapierLungeSuccessBoolean": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "props_skadi:effection/common/rapier/rapier_lunge_hit"
+  }
+}

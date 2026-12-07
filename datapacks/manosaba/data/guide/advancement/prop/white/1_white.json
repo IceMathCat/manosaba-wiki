@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "1": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat":false,
+    "hidden":false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "无用、无效甚至无聊，似你似我一般——平庸","color":"white"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:shield",
+      "components": {
+        "item_model": "white_dye"
+      }
+    },
+    "show_toast": false,
+    "title": {
+      "text":"冗杂之物","color":"white"
+    }
+  },
+  "parent":"guide:prop/start",
+  "sends_telemetry_event": false
+}

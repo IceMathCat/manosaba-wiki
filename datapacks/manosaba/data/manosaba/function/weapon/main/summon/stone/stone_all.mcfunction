@@ -1,0 +1,12 @@
+
+data remove storage weapon:data save
+data modify storage weapon:data save.stone set value {components: {"minecraft:attribute_modifiers": [{amount: 4.0d, id: "props:base_attack_speed", operation: "add_value", slot: "mainhand", type: "minecraft:attack_damage"}, {amount: -3.0d, id: "props:base_attack_speed", operation: "add_value", slot: "mainhand", type: "minecraft:attack_speed"}, {amount: -0.02d, id: "props:base_movement_speed", operation: "add_value", slot: "mainhand", type: "minecraft:movement_speed"}], "minecraft:consumable": {animation: "spyglass", consume_seconds: 32767.0f, has_consume_particles: 0b, sound: {sound_id: "minecraft:"}}, "minecraft:custom_data": {blunt: 1b}, "minecraft:custom_name": {bold: 1b, color: "green", italic: 0b, text: "石料"}, "minecraft:item_name": "weapon", "minecraft:lore": [{color: "#40436B", text: "主动钝拙近战"}, {extra: [{bold: 1b, color: "white", italic: 0b, text: "5.0"}, {color: "#FF2E2E", italic: 0b, text: " 🗡"}, {color: "gray", italic: 0b, text: " | "}, {bold: 1b, color: "red", italic: 0b, text: "1.0"}, {color: "#FFD438", italic: 0b, text: " ⌚"}, {color: "gray", italic: 0b, text: " | "}, {bold: 1b, color: "white", italic: 0b, text: "3.0"}, {bold: 1b, color: "#90ECFE", italic: 0b, text: " 📏"}], text: ""}, {extra: [{bold: 1b, color: "red", italic: 0b, text: "-20% "}, {atlas: "minecraft:gui", color: "white", italic: 0b, sprite: "minecraft:mob_effect/speed"}], text: ""}, {bold: 1b, color: "aqua", italic: 0b, text: "主动效果："}, {extra: [{color: "dark_aqua", italic: 0b, text: "⊱  "}, {color: "blue", italic: 0b, text: "对前方1.8格的玩家造成12点钝器伤害，若重击成功该武器损毁"}], text: ""}, "", {extra: [{color: "yellow", italic: 0b, text: "⊱  "}, {color: "gray", italic: 0b, text: "一块未经处理的石材，很重。"}], text: ""}, {extra: [{color: "yellow", italic: 0b, text: "     "}, {color: "light_purple", text: "也许有一天，他会变成一尊精妙绝伦的雕塑"}], text: ""}], "minecraft:max_stack_size": 1, "minecraft:tooltip_display": {hidden_components: ["minecraft:attribute_modifiers"]}}, count: 1, id: "minecraft:stone"}
+
+function manosaba:weapon/main/summon/stone/stone1 with storage weapon:data save
+function manosaba:weapon/main/summon/stone/stone2 with storage weapon:data save
+function manosaba:weapon/main/summon/stone/stone3 with storage weapon:data save
+function manosaba:weapon/main/summon/stone/stone4 with storage weapon:data save
+function manosaba:weapon/main/summon/stone/stone5 with storage weapon:data save
+
+#particle tag add
+tag @e[type=item_display,tag=stone] add weaponCost2

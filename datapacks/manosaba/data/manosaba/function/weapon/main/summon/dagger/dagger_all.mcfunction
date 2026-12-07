@@ -1,0 +1,13 @@
+
+data remove storage weapon:data save
+data modify storage weapon:data save.dagger set value {components: {"minecraft:attribute_modifiers": [{amount: 3.0d, id: "props:base_attack_damage", operation: "add_value", slot: "mainhand", type: "minecraft:attack_damage"}, {amount: -0.5d, id: "props:base_attack_range", operation: "add_value", slot: "mainhand", type: "minecraft:entity_interaction_range"}, {amount: 1.0d, id: "props:base_attack_speed", operation: "add_value", slot: "mainhand", type: "minecraft:attack_speed"}, {amount: 0.02d, id: "props:base_attack_speed", operation: "add_value", slot: "offhand", type: "minecraft:movement_speed"}], "minecraft:consumable": {animation: "block", consume_seconds: 1.0f, has_consume_particles: 0b, sound: {range: 0.0f, sound_id: "minecraft:"}}, "minecraft:custom_data": {sharp: 1b}, "minecraft:custom_name": {bold: 1b, color: "gold", italic: 0b, text: "匕首"}, "minecraft:damage": 0, "minecraft:item_model": "manosaba:dagger", "minecraft:lore": [{color: "#FF301A", text: "锐利近战"}, {extra: [{bold: 1b, color: "white", italic: 0b, text: "4.0"}, {color: "#FF2E2E", italic: 0b, text: " 🗡"}, {color: "gray", italic: 0b, text: " | "}, {bold: 1b, color: "green", italic: 0b, text: "5.0"}, {color: "#FFD438", italic: 0b, text: " ⌚"}, {color: "gray", italic: 0b, text: " | "}, {bold: 1b, color: "red", italic: 0b, text: "2.5"}, {bold: 1b, color: "#90ECFE", italic: 0b, text: " 📏"}], text: ""}, {extra: [{bold: 1b, color: "green", italic: 0b, text: "+20% "}, {atlas: "minecraft:gui", color: "white", italic: 0b, sprite: "minecraft:mob_effect/speed"}, {bold: 1b, color: "gold", italic: 0b, text: "  （在副手时）"}], text: ""}, "", {extra: [{color: "yellow", italic: 0b, text: "⊱  "}, {color: "gray", italic: 0b, text: "一把普通的匕首? 做工较为精细。"}], text: ""}, {extra: [{color: "yellow", italic: 0b, text: "     "}, {color: "light_purple", text: "像是影视剧中会出现的道具"}], text: ""}], "minecraft:max_damage": 12, "minecraft:max_stack_size": 1, "minecraft:tooltip_display": {hidden_components: ["minecraft:attribute_modifiers"]}, "minecraft:weapon": {}}, count: 1, id: "minecraft:breeze_rod"}
+function manosaba:weapon/main/summon/dagger/dagger1 with storage weapon:data save
+function manosaba:weapon/main/summon/dagger/dagger2 with storage weapon:data save
+function manosaba:weapon/main/summon/dagger/dagger3 with storage weapon:data save
+function manosaba:weapon/main/summon/dagger/dagger4 with storage weapon:data save
+function manosaba:weapon/main/summon/dagger/dagger5 with storage weapon:data save
+function manosaba:weapon/main/summon/dagger/dagger6 with storage weapon:data save
+function manosaba:weapon/main/summon/dagger/dagger7 with storage weapon:data save
+
+#particle tag add
+tag @e[type=item_display,tag=dagger] add weaponCost5

@@ -1,0 +1,1 @@
+$execute if items entity @a[scores={ready=1,dead=0,num=$(num)}] container.* oxidized_copper_door[item_model="manosaba:decorated_umbrella"] run data modify storage manosaba:doll num set value 0

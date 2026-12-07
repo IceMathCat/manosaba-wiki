@@ -1,0 +1,1 @@
+$summon minecraft:item_display 474.0 -4.8125 446.8125 {item: $(rapier), transformation: {left_rotation: [0.28780803f, -0.08801027f, 0.44734874f, 0.8421994f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [1.5000004f, 1.5f, 1.5000002f], translation: [0.0f, 0.0f, 0.0f]},Tags:["weapon_display","rapier"],data:{"cost":5}}

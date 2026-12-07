@@ -1,0 +1,1 @@
+execute as @a run function props_songbing:regive/common/master/eastern_damage

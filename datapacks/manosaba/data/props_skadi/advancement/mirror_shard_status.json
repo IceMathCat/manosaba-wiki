@@ -1,0 +1,7 @@
+{
+  "criteria": {
+    "mirror_shard_status": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+item modify entity @s weapon.mainhand {function:"minecraft:set_enchantments",enchantments:{"enchantment_skadi:sharp":-1},add:1b,conditions:[{condition:"minecraft:entity_properties",entity:"this",predicate:{equipment:{mainhand:{predicates:{"minecraft:enchantments":[{enchantments:"enchantment_skadi:sharp",levels:{min:2}}]}}}}}]}

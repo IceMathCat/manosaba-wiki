@@ -1,0 +1,34 @@
+give @s minecraft:beacon[\
+    item_model="manosaba:katana",\
+    custom_name={\
+        text:"妖刀",\
+        color:"red",\
+        bold:true,italic:false\
+    },\
+    lore=[\
+        {text:""},\
+        {text:"你用鲜血写就承诺",color:white,bold:false,italic:true},\
+        {text:"以杀戮平息它的怒火",color:white,bold:false,italic:true},\
+        "",\
+        {text:"而代价，则是你的一切",color:gray,bold:false,italic:true},\
+        {text:"weapon/magical props",color:red,bold:true,italic:true}\
+    ],\
+    max_stack_size=1,\
+    enchantments={binding_curse:1},\
+    attribute_modifiers=[\
+        {\
+            type:"minecraft:attack_damage",\
+            operation:"add_value",\
+            amount:6,\
+            slot:"mainhand",\
+            id:"minecraft:base_attack_damage"\
+        },\
+        {\
+            type:"minecraft:attack_speed",\
+            operation:"add_value",\
+            amount:-2.4,\
+            slot:"mainhand",\
+            id:"minecraft:base_attack_speed"\
+        }\
+    ]\
+]

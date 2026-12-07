@@ -1,0 +1,1 @@
+$summon minecraft:item_display 432.875 17.5 510.8125 {item:$(burnstick), transformation: {left_rotation: [0.37036008f, -0.5102355f, 0.49171135f, 0.600594f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [1.0000011f, 1.0000002f, 1.0000007f], translation: [0.0f, 0.0f, 0.0f]},Tags:["weapon_display","burnstick"],data:{"cost":2}}

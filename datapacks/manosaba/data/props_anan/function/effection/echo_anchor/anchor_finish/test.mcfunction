@@ -1,0 +1,1 @@
+$say $(raw_names)

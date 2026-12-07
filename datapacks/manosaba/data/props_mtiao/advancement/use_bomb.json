@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "bomb": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "mainhand": {
+              "components": {
+                "custom_data": "{\"magent\":1}"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "props_mtiao:effection/magent_bomb/used"
+  }
+}

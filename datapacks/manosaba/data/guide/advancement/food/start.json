@@ -1,0 +1,23 @@
+{
+  "criteria": {
+    "talent": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat":false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "这里是食物图鉴哦"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:suspicious_stew"
+    },
+    "show_toast": false,
+    "title": {
+      "text": "食物"
+    }
+  },
+  "sends_telemetry_event": false
+}

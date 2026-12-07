@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "talent": {
+      "trigger": "impossible"
+    }
+  },
+  "display": {
+    "hidden":false,
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "初始解放技就是解锁状态，能够正常使用解放技","color": "#1ae352"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:iron_sword"
+    },
+    "show_toast":false,
+    "title": {
+      "text": "入乡随俗","color": "#1ae352"
+    }
+  },
+  "parent":"guide:talent/14",
+  "sends_telemetry_event": false
+}

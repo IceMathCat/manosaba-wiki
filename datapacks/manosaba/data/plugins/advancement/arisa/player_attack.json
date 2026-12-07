@@ -1,0 +1,12 @@
+{
+    "criteria": {
+        "arisa":{
+            "trigger":"player_hurt_entity",
+            "conditions": {
+            }
+        }
+    },
+    "rewards": {
+        "function": "plugins:asks/arisa/arisa_check_condition"
+    }
+}

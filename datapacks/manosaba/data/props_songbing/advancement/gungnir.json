@@ -1,0 +1,17 @@
+{
+    "criteria":{
+        "ice":{
+            "trigger": "consume_item",
+            "conditions": {
+                "item":{
+                    "components":{
+                        "item_model": "manosaba:gungnir"
+                       }
+                    }
+                }
+            }          
+        },
+
+    "rewards": {
+        "function":"props_songbing:effection/gungnir/gungnir_tp"}
+}

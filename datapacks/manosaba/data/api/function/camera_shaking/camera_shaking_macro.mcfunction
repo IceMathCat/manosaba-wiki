@@ -1,0 +1,1 @@
+$rotate @s ~$(x_yaw) ~$(y_yaw)

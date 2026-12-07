@@ -1,0 +1,15 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "items": "minecraft:candle"
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props:asks/common/candle"
+    }
+}

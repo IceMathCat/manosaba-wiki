@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "creative_ai":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "custom_data": "{creative_ai:1b}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_skadi:effection/common/creative_ai/creative_ai_used"
+    }
+}

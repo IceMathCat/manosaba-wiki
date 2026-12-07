@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "ethanol":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "custom_data": "{ethanol:1b}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_skadi:effection/common/ethanol/ethanol_used"
+    }
+}

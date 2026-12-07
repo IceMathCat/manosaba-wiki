@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "item_model": "manosaba:eastern_master_on"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_songbing:effection/eastern/eastern_clear"
+    }
+}

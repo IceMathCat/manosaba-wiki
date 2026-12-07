@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "content":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components":{
+                        "custom_data": "{spect:1b}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "lobby:trigger_items/effection/spectator"
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"using_item",
+            "conditions": {
+                "item": {
+                    "items": "minecraft:cactus_flower"
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props:asks/common/rope"
+    }
+}

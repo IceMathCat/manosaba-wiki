@@ -1,0 +1,25 @@
+{
+    "criteria": {
+        "gourmet":{
+            "trigger": "consume_item",
+            "conditions":{
+                "player": [
+                    {
+                        "condition": "entity_scores",
+                        "entity": "this",
+                        "scores": { "TalentSort": 5 }
+                    }
+                ],
+                "item": {
+                    "items": [
+                        "rotten_flesh",
+                        "suspicious_stew"
+                    ]
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "talent:effection/5_ability_gourmet/random_neg"
+    }
+}

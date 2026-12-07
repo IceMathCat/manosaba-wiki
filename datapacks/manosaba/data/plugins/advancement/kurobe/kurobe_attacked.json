@@ -1,0 +1,11 @@
+{
+    "criteria": {
+        "kurobe":{
+            "trigger":"entity_hurt_player",
+            "conditions": {}
+        }
+    },
+    "rewards": {
+        "function": "plugins:asks/kurobe/kurobe_attacked"
+    }
+}

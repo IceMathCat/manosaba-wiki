@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "crossbow": {
+      "trigger": "shot_crossbow",
+      "conditions": {
+        "player": {
+          "slots": {
+            "weapon.offhand": {
+              "components": {
+                "minecraft:item_model": "minecraft:crossbow"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "props:asks/unique/crossbow_shot"
+  }
+}

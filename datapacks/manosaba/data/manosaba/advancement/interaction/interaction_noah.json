@@ -1,0 +1,15 @@
+{
+    "criteria": {
+        "interacted": {
+            "trigger": "player_interacted_with_entity",
+            "conditions":{
+                "entity": {
+                    "nbt": "{data:{\"manosaba:door_num\":1}}"
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "manosaba:interaction/door/noah_studio/interaction"
+    }
+}

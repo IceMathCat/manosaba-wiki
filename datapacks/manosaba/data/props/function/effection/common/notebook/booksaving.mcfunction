@@ -1,0 +1,1 @@
+$data modify storage book:contents $(num) set from entity @s Item.components."minecraft:written_book_content"

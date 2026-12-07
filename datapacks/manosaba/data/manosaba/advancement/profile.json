@@ -1,0 +1,17 @@
+{
+    "criteria": {"magnify":{
+        "trigger":"consume_item",
+        "conditions": {
+            "item": {
+                "items": "coal",
+                "components": {
+                    "item_model": "manosaba:profile"
+                }
+            }
+        }
+        }
+    },
+    "rewards": {
+        "function": "manosaba:interactive_props/effection/profile/using"
+    }
+}

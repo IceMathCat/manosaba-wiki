@@ -1,0 +1,1 @@
+give @a[scores={Playing=2,miniFailed=0}] wooden_shovel[custom_name=[{"sprite":"block/bedrock","italic":false,"color":"white"}],enchantment_glint_override=false,enchantments={knockback:20},unbreakable={},item_model="minecraft:mace",attribute_modifiers=[{type:attack_speed,amount:-3.6,operation:add_value,id:"1776430407906"}]]

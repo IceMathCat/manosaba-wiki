@@ -1,0 +1,8 @@
+{
+    "values": [
+        "manosaba:framework/load_report",
+        "lobby:trigger_items/inv_test_progress",
+        "manosaba:always_run_5t",
+        "lobby:tutorials/offline_exit_test"
+    ]
+}

@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "props": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "player": {
+          "slots": {
+            "weapon.mainhand": {
+              "items": "minecraft:ender_eye",
+              "components": {
+                "minecraft:item_name": "g6_m1014"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "minigames:mini6/interaction_props/crossbow/m1014_use"
+  }
+}

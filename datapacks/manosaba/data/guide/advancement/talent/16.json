@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "talent": {
+      "trigger": "impossible"
+    }
+  },
+  "display": {
+    "hidden":false,
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "你能够精确看到某些进度的具体数值","color": "#87cefa"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:repeater"
+    },
+    "show_toast":false,
+    "title": {
+      "text": "运筹帷幄","color": "#87cefa"
+    }
+  },
+  "parent":"guide:talent/start",
+  "sends_telemetry_event": false
+}

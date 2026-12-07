@@ -1,0 +1,23 @@
+{
+  "criteria": {
+    "0": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat":false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "这里是道具图鉴呢"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:stick"
+    },
+    "show_toast": false,
+    "title": {
+      "text": "道具"
+    }
+  },
+  "sends_telemetry_event": false
+}

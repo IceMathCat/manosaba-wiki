@@ -1,0 +1,17 @@
+{
+    "criteria":{
+        "parry":{
+            "trigger": "consume_item",
+            "conditions": {
+                "item":{
+                    "components":{
+                        "minecraft:custom_data":"{\"parry\":1}"
+                       }
+                    }
+                }
+            }          
+        },
+
+    "rewards": {
+        "function":"props_rain:effection/parry/parry"}
+}

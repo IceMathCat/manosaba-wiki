@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "empty_matchbox":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "custom_data": "{empty_matchbox:1b}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_skadi:effection/common/empty_matchbox/empty_matchbox_used"
+    }
+}

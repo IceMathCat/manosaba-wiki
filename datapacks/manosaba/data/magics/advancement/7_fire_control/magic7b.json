@@ -1,0 +1,16 @@
+{
+    "criteria": {"magic_7b":{
+        "trigger":"consume_item",
+        "conditions": {
+            "item": {
+                "items": "coal",
+                "components": {
+                    "item_model": "magics:magic_7b"
+                }}
+            }
+        }
+    },
+    "rewards": {
+        "function": "magics:use/7_fire_control/magic_7b"
+    }
+}

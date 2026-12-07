@@ -1,0 +1,4 @@
+$execute as @s positioned ^0.25 ^0.8 ^1 run summon armor_stand ~ ~ ~ {DisabledSlots:16191,Invulnerable:true,NoGravity:true,NoBasePlate:true,Invisible:true,Tags:["$(num)","left1","matrix"],Silent:true,HasVisualFire:false}
+$execute as @s positioned ^-0.25 ^0.8 ^1 run summon armor_stand ~ ~ ~ {DisabledSlots:16191,Invulnerable:true,NoGravity:true,NoBasePlate:true,Invisible:true,Tags:["$(num)","right1","matrix"],Silent:true,HasVisualFire:false}
+$execute as @s positioned ^0.75 ^0.8 ^1 run summon armor_stand ~ ~ ~ {DisabledSlots:16191,Invulnerable:true,NoGravity:true,NoBasePlate:true,Invisible:true,Tags:["$(num)","left2","matrix"],Silent:true,HasVisualFire:false}
+$execute as @s positioned ^-0.75 ^0.8 ^1 run summon armor_stand ~ ~ ~ {DisabledSlots:16191,Invulnerable:true,NoGravity:true,NoBasePlate:true,Invisible:true,Tags:["$(num)","right2","matrix"],Silent:true,HasVisualFire:false}

@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "talent": {
+      "trigger": "impossible"
+    }
+  },
+  "display": {
+    "hidden":false,
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "初始携带特殊道具调色盘与画笔，可以使用画笔令魔法颜料类道具发挥出更强的效果","color": "#00ffd0"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:red_dye"
+    },
+    "show_toast":false,
+    "title": {
+      "text": "色彩大师","color": "#00ffd0"
+    }
+  },
+  "parent":"guide:talent/9",
+  "sends_telemetry_event": false
+}

@@ -1,0 +1,2 @@
+execute as @a[scores={dead=0,TalentSort=3}] if predicate {condition:"minecraft:entity_properties",entity:"this",predicate:{effects:{"minecraft:resistance":{amplifier:{min:4}}}}} run attribute @s max_health base set 1
+execute as @a[scores={dead=0,TalentSort=3}] unless predicate {condition:"minecraft:entity_properties",entity:"this",predicate:{effects:{"minecraft:resistance":{amplifier:{min:4}}}}} run kill @s

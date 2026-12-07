@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"inventory_changed",
+            "conditions": {
+                "player": {
+                    "nbt": {
+                        "Tags":["forbid_hotbar"]
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "api:forbid_hotbar/slot_detect/start"
+    }
+}

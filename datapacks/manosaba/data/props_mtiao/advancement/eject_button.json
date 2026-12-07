@@ -1,0 +1,40 @@
+{
+    "criteria": {
+        "mainhand": {
+            "trigger": "minecraft:entity_hurt_player",
+            "conditions": {
+                "player": {
+                    "equipment": {
+                        "mainhand": {
+                            "items": ["minecraft:resin_brick"],
+                            "components": {
+                                "custom_data": "{\"eject_button\":1}"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "offhand": {
+            "trigger": "minecraft:entity_hurt_player",
+            "conditions": {
+                "player": {
+                    "equipment": {
+                        "offhand": {
+                            "items": ["minecraft:resin_brick"],
+                            "components": {
+                                "custom_data": "{\"eject_button\":1}"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "requirements": [
+        ["mainhand", "offhand"]
+    ],
+    "rewards":{
+        "function": "props_mtiao:effection/eject_button/eject"
+    }
+}

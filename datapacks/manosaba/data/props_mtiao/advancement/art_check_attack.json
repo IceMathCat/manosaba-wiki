@@ -1,0 +1,8 @@
+{
+    "criteria": {
+        "art_of_the_war": {
+            "trigger": "minecraft:player_hurt_entity"}},
+    "rewards": {
+        "function": "props_mtiao:effection/art/art_check_attack"
+    }
+}

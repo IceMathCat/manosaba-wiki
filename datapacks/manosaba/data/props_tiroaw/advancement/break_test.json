@@ -1,0 +1,10 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"item_durability_changed"
+        }
+    },
+    "rewards": {
+        "function": "props_tiroaw:break_test"
+    }
+}

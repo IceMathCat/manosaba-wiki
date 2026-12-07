@@ -1,0 +1,1 @@
+execute as @a[scores={ready=1,dead=0,num=1..}] run function manosaba:game/logs/role_log/name_record/num_get

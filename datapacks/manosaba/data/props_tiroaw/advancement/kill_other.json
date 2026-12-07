@@ -1,0 +1,24 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"minecraft:player_killed_entity",
+            "conditions": {
+                "entity": {
+                    "type": "minecraft:player"
+                },
+                "player": {
+                    "slots":{
+                        "container.*":{
+                            "components":{
+                                "minecraft:custom_data":"{\"umbrella\":1}"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_tiroaw:effection/umbrella/loss_effect"
+    }
+}

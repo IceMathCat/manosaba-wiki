@@ -1,0 +1,1 @@
+scoreboard players remove @a[scores={TalentSort=2}] alert_cd 1

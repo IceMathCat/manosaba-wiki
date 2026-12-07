@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "talent": {
+      "trigger": "impossible"
+    }
+  },
+  "display": {
+    "hidden":false,
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "在某处停留时，若附近存在线索/尸体，能够获得提示信息","color": "#7579ff"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:skeleton_skull"
+    },
+    "show_toast":false,
+    "title": {
+      "text": "敏锐直觉","color": "#7579ff"
+    }
+  },
+  "parent":"guide:talent/start",
+  "sends_telemetry_event": false
+}

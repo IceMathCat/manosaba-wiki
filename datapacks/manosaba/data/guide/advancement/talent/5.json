@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "talent": {
+      "trigger": "impossible"
+    }
+  },
+  "display": {
+    "hidden":false,
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "食用美味的食物时，概率能够获得长久的增益效果，但对食用「非正常」食物的耐受度显著低于常人","color": "#ffd168"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:apple"
+    },
+    "show_toast": false,
+    "title": {
+      "text": "知味雅士","color": "#ffd168"
+    }
+  },
+  "parent":"guide:talent/4",
+  "sends_telemetry_event": false
+}

@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "3": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat":false,
+    "hidden":false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "值得取用的良品，但依旧难登大雅之堂","color":"blue"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:shield",
+      "components": {
+        "item_model": "minecraft:blue_dye"
+      }
+    },
+    "show_toast": false,
+    "title": {
+      "text":"差可之具","color":"blue"
+    }
+  },
+  "parent":"guide:prop/start",
+  "sends_telemetry_event": false
+}

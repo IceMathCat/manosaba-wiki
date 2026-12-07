@@ -1,0 +1,23 @@
+
+bossbar set task1 color yellow
+bossbar set task2 color yellow 
+bossbar set task3 color yellow
+bossbar set task4 color yellow
+bossbar set task5 color yellow
+bossbar set task6 color yellow
+bossbar set task7 color yellow
+bossbar set task8 color yellow
+bossbar set task9 color yellow
+bossbar set task10 color yellow
+bossbar set task11 color yellow
+bossbar set task12 color yellow
+bossbar set task13 color yellow
+bossbar set task14 color yellow
+bossbar set task15 color yellow
+bossbar set task16 color yellow
+bossbar set task17 color yellow
+bossbar set task18 color yellow
+bossbar set task19 color yellow
+bossbar set task20 color yellow
+bossbar set taskgroup color yellow
+bossbar set task_special color yellow

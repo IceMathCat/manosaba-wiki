@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "talent": {
+      "trigger": "impossible"
+    }
+  },
+  "display": {
+    "hidden":false,
+    "announce_to_chat": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "description": {
+      "text": "若周围没有人则获得机动性加成","color": "#c2eb28"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:leather_boots"
+    },
+    "show_toast":false,
+    "title": {
+      "text": "离群本能","color": "#c2eb28"
+    }
+  },
+  "parent":"guide:talent/7",
+  "sends_telemetry_event": false
+}

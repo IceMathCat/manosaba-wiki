@@ -1,0 +1,1 @@
+tag @a[tag=highlighter] remove highlighter

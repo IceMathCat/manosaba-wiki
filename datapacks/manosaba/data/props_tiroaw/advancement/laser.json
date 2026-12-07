@@ -1,0 +1,20 @@
+{
+    "criteria": {
+        "realgun":{
+            "trigger":"entity_hurt_player",
+            "conditions": {
+                "damage": {
+                    "type": {
+                        "source_entity": {
+                            "type": "arrow",
+                            "nbt": {"Tags": ["laser"]}
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_tiroaw:effection/resonance_laser/damage"
+    }
+}

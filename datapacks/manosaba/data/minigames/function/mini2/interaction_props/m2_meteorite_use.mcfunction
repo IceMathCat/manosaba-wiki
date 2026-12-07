@@ -1,0 +1,2 @@
+execute as @s at @s run function api:projection/projection_core {entity_type:fireball,entity_nbt:{Tags:["g2m2_entity"],ExplosionPower:6,CustomName:[{text:"陨石",bold:true,color:gold}],CustomNameVisible:1b,Item:{id:"minecraft:magma_block"}},entity_initial_velocity:0.004,entity_initial_displacement:0.5,entity_number:1,regular_dispersion:0}
+advancement revoke @s only minigames:g2/m2_meteorite

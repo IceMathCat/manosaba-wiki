@@ -1,0 +1,2 @@
+#真正的手枪弹药
+give @s minecraft:copper_nugget[item_model="manosaba:357magnum",custom_name={text:".357 Magnum (125gr) FMJ",color:gold,bold:true,italic:false},lore=[{text:""},{text:"由西格绍尔公司生产的.357口径左轮弹，125格令全金属被甲弹头有着较强侵彻力",color:white,bold:false,italic:true},{text:"ammo",color:red,bold:true,italic:true}],consumable={animation:bow,consume_seconds:0.5,has_consume_particles:false,sound:intentionally_empty},max_stack_size=6,use_cooldown={cooldown_group:"manosaba:357magnum",seconds:0.2}]

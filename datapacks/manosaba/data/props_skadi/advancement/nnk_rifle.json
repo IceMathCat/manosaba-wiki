@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "nnk_rifle":{
+            "trigger":"consume_item",
+            "conditions": {
+                "item": {
+                    "components": {
+                        "custom_data": "{nnk_rifle:1b}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "props_skadi:effection/unique/nnk_rifle/nnk_rifle_used"
+    }
+}

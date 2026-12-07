@@ -1,0 +1,1 @@
+execute as @e[type=block_display,tag=magic19b_circle] at @s run function magics:effection/19_lantern/magic19b_eat

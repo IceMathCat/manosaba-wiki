@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "props": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:gunpowder",    
+          "components": {
+            "item_name":"g6_ak_magazine",
+            "minecraft:custom_data": "{g6magazine:1b}"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "minigames:mini6/interaction_props/magazine/ak_use"
+  }
+}

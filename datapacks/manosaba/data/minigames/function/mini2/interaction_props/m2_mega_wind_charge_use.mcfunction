@@ -1,0 +1,2 @@
+execute as @s at @s run function api:projection/projection_core {entity_type:breeze_wind_charge,entity_nbt:{Tags:["g2m2_entity"]},entity_initial_velocity:0.002,entity_initial_displacement:0.5,entity_number:5,regular_dispersion:100}
+advancement revoke @s only minigames:g2/m2_mega_wind_charge
