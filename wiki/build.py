@@ -61,6 +61,7 @@ class Renderer:
     LIST = re.compile(r'^(\s*)([-*+]|\d+[.)])\s+(.*)$')
     SEP = re.compile(r'^\s*\|?\s*:?-{1,}:?\s*(?:\|\s*:?-{1,}:?\s*)*\|?\s*$')
     FILTER = re.compile(r'^<!--\s*filter:\s*(.+?)\s*-->\s*$')
+    COLOR = re.compile(r'\{\{(#[0-9a-fA-F]{6}):([^{}\n]+)\}\}')
 
     def __init__(self, src_rel):
         self.src_rel = src_rel.replace(os.sep, '/')
@@ -104,7 +105,8 @@ class Renderer:
         return rel, False
 
     def text(self, s):
-        '''写进搜索索引的纯文本：去掉链接语法。'''
+        '''写进搜索索引的纯文本：去掉颜色标记与链接语法。'''
+        s = self.COLOR.sub(r'\2', s)
         return re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', s)
 
     # 合成表：页面里用 recipes 块写死配方数据，前端按数据画出九宫格。
@@ -226,6 +228,14 @@ class Renderer:
             return '\x00%d\x00' % (len(codes) - 1)
 
         s = re.sub(r'`([^`]+)`', stash, s)
+
+        colors = []
+
+        def stash_color(m):
+            colors.append((m.group(1), m.group(2)))
+            return '\x02%d\x02' % (len(colors) - 1)
+
+        s = self.COLOR.sub(stash_color, s)
         s = html.escape(s, quote=False)
 
         def img(m):
@@ -252,6 +262,12 @@ class Renderer:
         def unstash(m):
             return '<code>' + html.escape(codes[int(m.group(1))], quote=False) + '</code>'
 
+        def unstash_color(m):
+            color, label = colors[int(m.group(1))]
+            return '<span class="plugin-name" style="color:%s">%s</span>' % (
+                color, html.escape(label, quote=False))
+
+        s = re.sub(r'\x02(\d+)\x02', unstash_color, s)
         return re.sub(r'\x00(\d+)\x00', unstash, s)
 
     def split_row(self, line):
@@ -315,7 +331,8 @@ class Renderer:
             m = self.HEAD.match(line)
             if m:
                 level, text = len(m.group(1)), m.group(2)
-                plain = re.sub(r'[`*]', '', text).strip()
+                plain = self.COLOR.sub(r'\2', text)
+                plain = re.sub(r'[`*]', '', plain).strip()
                 sid = self.slug(plain)
                 if plain in RARITY:
                     disp = '%s %s' % (plain, RARITY[plain])
@@ -324,8 +341,8 @@ class Renderer:
                     inner = '<span class="rar rar-%s">%s</span>%s' % (plain, plain, RARITY[plain])
                     out.append('<h%d id="%s" class="rar-h">%s</h%d>' % (level, html.escape(sid, quote=True), inner, level))
                 else:
-                    self.headings.append((level, text, sid))
-                    self.plain.append(text)
+                    self.headings.append((level, plain, sid))
+                    self.plain.append(plain)
                     out.append('<h%d id="%s">%s</h%d>' % (level, html.escape(sid, quote=True), self.inline(text), level))
                 i += 1; continue
             if self.HR.match(line):

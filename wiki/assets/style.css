@@ -219,6 +219,12 @@ article.single { border-bottom: 1px solid var(--border-light); margin-bottom: 32
 .rar-红 { color: #c0392b; }
 h2.rar-h .rar { margin-right: .5em; }
 
+/* 数据包原色的饰品名：只加描边，不铺底色 */
+.plugin-name {
+  -webkit-text-stroke: 0.5px rgba(0, 0, 0, .8);
+  paint-order: stroke fill;
+}
+
 /* 可筛选表格 */
 .fctl {
   display: flex;
