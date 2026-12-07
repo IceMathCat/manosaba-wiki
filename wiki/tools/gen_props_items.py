@@ -4,7 +4,7 @@
 用法：python wiki/tools/gen_props_items.py
 读取九个道具页的汇总表与详情段，生成：
   pages/systems/props/index.md
-  pages/systems/props/items/<base64 或英文名>.md
+  pages/systems/props/items/<道具名>.md
 
 物资点概率按 by-source.md 的房间/档次槽位数计算；任务奖励概率来自
 tools/data/ref_tasks.json（从 1.12 参考 Wiki 提取，按任务名映射）。
@@ -560,7 +560,10 @@ def name_slug(name):
         slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
         if slug:
             return slug
-    return base64.urlsafe_b64encode(name.encode("utf-8")).decode("ascii").rstrip("=")
+    slug = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "-", name)
+    slug = slug.replace(" ", "-")
+    slug = re.sub(r"-{2,}", "-", slug).strip(" .-")
+    return slug or "item"
 
 
 def main():
@@ -589,16 +592,19 @@ def main():
         it["body_main"] = body_main
         base = name_slug(it["name"])
         if counts[it["name"]] > 1:
-            base += "-" + source_slug(it["label"])
+            if it["name"].isascii():
+                base += "-" + source_slug(it["label"])
+            else:
+                base += "-" + it["label"]
         slug = base
-        if slug in used:
+        if slug.casefold() in used:
             slug += "-" + RARITY_SLUG.get(it["rarity"], "x")
         serial = 2
         candidate = slug
-        while slug in used:
+        while slug.casefold() in used:
             slug = candidate + "-" + str(serial)
             serial += 1
-        used[slug] = True
+        used[slug.casefold()] = True
         it["slug"] = slug
 
     anchor_slug = {}
