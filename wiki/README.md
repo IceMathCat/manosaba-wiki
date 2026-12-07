@@ -46,7 +46,7 @@ python wiki\build.py --single   # 另外生成单文件版 site/wiki-single.html
 
 玩家向页面的检查：`python wiki\tools\player_lint.py`（可跟文件或目录）。
 
-`pages/systems/props/index.md`（道具大全）和 `pages/systems/props/items/` 下的单件道具页由 `gen_props_items.py` 从九个道具页的汇总表与详情段生成，不要手改。改完道具页后运行 `python wiki\tools\gen_props_items.py`。物资点概率按 `by-source.md` 里各房间/档次的槽位数计算；任务奖励概率读 `tools/data/ref_tasks.json`（从 1.12 参考 Wiki 提取，按任务名映射），地图版本变化后需要核对。
+`pages/systems/props/index.md`（道具大全）和 `pages/systems/props/items/` 下的单件道具页由 `gen_props_items.py` 从九个道具页的汇总表与详情段生成，不要手改。改完道具页后运行 `python wiki\tools\gen_props_items.py`。子页文件名用名称的 URL-safe Base64（纯 ASCII 名称转成短横线英文），重名追加来源后缀，不再使用哈希。物资点概率按 `by-source.md` 里各房间/档次的槽位数计算；任务奖励概率读 `tools/data/ref_tasks.json`（从 1.12 参考 Wiki 提取，按任务名映射），地图版本变化后需要核对。
 
 `pages/systems/props/by-source.md`（按获取途径查道具）同样由脚本生成，不要手改。物资点与任务奖励两节直接读地图存档（默认是 wiki 的上一级目录，可用环境变量 `MANOSABA_WORLD` 指定；找不到存档时退回读 `supplies.md` 的物品池表与道具页文字，并在页面顶部注明），其余各节读各道具页的“获取途径”行、汇总表和合成表。运行时会把道具页写的物资点、任务奖励与存档对不上的地方打印出来。改了地图里的物品池或任务木桶后重新运行它。
 

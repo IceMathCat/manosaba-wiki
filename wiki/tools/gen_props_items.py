@@ -4,12 +4,12 @@
 用法：python wiki/tools/gen_props_items.py
 读取九个道具页的汇总表与详情段，生成：
   pages/systems/props/index.md
-  pages/systems/props/items/<hash>.md
+  pages/systems/props/items/<base64 或英文名>.md
 
 物资点概率按 by-source.md 的房间/档次槽位数计算；任务奖励概率来自
 tools/data/ref_tasks.json（从 1.12 参考 Wiki 提取，按任务名映射）。
 """
-import hashlib
+import base64
 import json
 import os
 import re
@@ -47,6 +47,11 @@ RARITY_NAME = {
     "灰": "厌恶之材", "白": "冗杂之物", "绿": "堪用之品", "蓝": "差可之具",
     "紫": "难遇之珍", "橙": "瑰稀之奇", "红": "传世之作",
 }
+RARITY_SLUG = {"灰": "gray", "白": "white", "绿": "green", "蓝": "blue",
+               "紫": "purple", "橙": "orange", "红": "red"}
+SOURCE_SLUG = {"通用道具": "common", "物资池道具": "general", "Tiroaw": "tiroaw",
+               "Skadi": "skadi", "Myc": "myc", "Mtiao": "mtiao",
+               "Songbing": "songbing", "Rain": "rain", "Anan": "anan"}
 HEADER = ["名称", "稀有度", "效果摘要"]
 LINK = re.compile(r"^\[((?:[^\[\]]|\[[^\[\]]*\])+)\]\((.+)\)$")
 HEAD = re.compile(r"^(#{1,3})\s+(.*?)\s*$")
@@ -542,6 +547,22 @@ def rewrite_links(lines, src_rel, anchor_slug):
     return out
 
 
+def source_slug(label):
+    slug = SOURCE_SLUG.get(label)
+    if slug:
+        return slug
+    slug = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
+    return slug or "source"
+
+
+def name_slug(name):
+    if name.isascii():
+        slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+        if slug:
+            return slug
+    return base64.urlsafe_b64encode(name.encode("utf-8")).decode("ascii").rstrip("=")
+
+
 def main():
     items = []
     sections = {}
@@ -555,6 +576,10 @@ def main():
     task_labels, task_by_item = parse_task_table()
     ref = load_ref()
 
+    counts = defaultdict(int)
+    for it in items:
+        counts[it["name"]] += 1
+    used = {}
     for it in items:
         body = sections.get(it["src"], {}).get(it["anchor"])
         if body is None:
@@ -562,9 +587,19 @@ def main():
         body_main, acq = extract_acq(body)
         it["acq"] = acq
         it["body_main"] = body_main
-        it["slug"] = hashlib.sha1(
-            ("%s|%s|%s|%s" % (it["name"], it["rarity"], it["src"], it["anchor"])).encode("utf-8")
-        ).hexdigest()[:10]
+        base = name_slug(it["name"])
+        if counts[it["name"]] > 1:
+            base += "-" + source_slug(it["label"])
+        slug = base
+        if slug in used:
+            slug += "-" + RARITY_SLUG.get(it["rarity"], "x")
+        serial = 2
+        candidate = slug
+        while slug in used:
+            slug = candidate + "-" + str(serial)
+            serial += 1
+        used[slug] = True
+        it["slug"] = slug
 
     anchor_slug = {}
     for it in items:
@@ -580,9 +615,6 @@ def main():
         it["acq_summary"] = summary_of_rows(rows)
 
     os.makedirs(ITEMS, exist_ok=True)
-    for fn in os.listdir(ITEMS):
-        if re.match(r"^[0-9a-f]{10}\.md$", fn):
-            os.remove(os.path.join(ITEMS, fn))
 
     missing = 0
     no_acq = 0
@@ -620,6 +652,11 @@ def main():
             missing += 1
         if not it["acq"]:
             no_acq += 1
+
+    valid = set(it["slug"] + ".md" for it in items)
+    for fn in os.listdir(ITEMS):
+        if fn.endswith(".md") and fn not in valid:
+            os.remove(os.path.join(ITEMS, fn))
 
     items.sort(key=lambda it: (RARITY.index(it["rarity"]) if it["rarity"] in RARITY else 99,
                                it["name"], it["order"]))
