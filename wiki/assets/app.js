@@ -92,9 +92,35 @@
     menu.addEventListener('click', function () { side.classList.toggle('open'); });
   }
 
-  /* 可筛选表格：<div class="ftable" data-filter="列名,列名"> */
+  /* 可筛选表格：<div class="ftable" data-filter="列名,列名">
+     同一栏可多选：命中该栏任一选中值即可（OR）；不同栏之间同时满足（AND）。
+     多值单元格用顿号、逗号或分号分隔（例如 获取方式：物资点、任务奖励）。
+     data-search 的文本查询同样支持 OR：用 | 或独立的 OR 连接多个候选条件。 */
   var RARITY_ORDER = ['灰', '白', '绿', '蓝', '紫', '橙', '红'];
-  var FILTER_ORDER = { '档次': ['低', '中', '高'] };
+  var FACET_SPLIT = /[、,，;；|｜]/;
+  function facetTokens(v) {
+    var parts = String(v).split(FACET_SPLIT), out = [];
+    for (var i = 0; i < parts.length; i++) {
+      var t = parts[i].trim();
+      if (t && out.indexOf(t) < 0) out.push(t);
+    }
+    return out;
+  }
+  function splitQuery(q) {
+    var parts = String(q).split(/\||｜|\bOR\b/i), out = [];
+    for (var i = 0; i < parts.length; i++) {
+      var t = parts[i].trim();
+      if (t) out.push(t.toLowerCase());
+    }
+    return out;
+  }
+  function searchHit(row, cols, phrase) {
+    for (var i = 0; i < cols.length; i++) {
+      var cell = row.cells[cols[i]];
+      if (cell && cell.textContent.toLowerCase().indexOf(phrase) >= 0) return true;
+    }
+    return false;
+  }
   var ftables = document.querySelectorAll('.ftable');
   for (var f = 0; f < ftables.length; f++) (function (wrap) {
     var table = wrap.querySelector('table');
@@ -104,17 +130,23 @@
     var names = (wrap.getAttribute('data-filter') || '').split(',');
     var searchCols = (wrap.getAttribute('data-search') || '').split(',').filter(function (x) {
       return x !== '';
-    }).map(Number);
+    }).map(Number).filter(function (c) {
+      return c >= 0 && c < heads.length;
+    });
+    var searchNames = searchCols.map(function (c) { return heads[c].textContent.trim(); });
     var ctl = document.createElement('div');
     ctl.className = 'fctl';
-    var selects = [];
+    var facets = [];
     var search = null;
     if (searchCols.length) {
       var slabel = document.createElement('label');
       slabel.appendChild(document.createTextNode('搜索 '));
       search = document.createElement('input');
       search.type = 'search';
-      search.placeholder = '名称或摘要';
+      search.placeholder = '搜索' + searchNames.map(function (name) {
+        return name === '效果摘要' ? '摘要' : name;
+      }).join('、');
+      search.title = '可搜索：' + searchNames.join('、') + '。空格或用 |、OR 连接的多个候选条件表示「任一命中即可」。';
       search.className = 'fsearch';
       slabel.appendChild(search);
       ctl.appendChild(slabel);
@@ -126,38 +158,55 @@
         if (heads[c].textContent.trim() === name) { col = c; break; }
       }
       if (col < 0) return;
-      var vals = [];
+      var counts = {}, vals = [];
       for (var r = 0; r < rows.length; r++) {
         var cell = rows[r].cells[col];
-        var v = cell ? cell.textContent.trim() : '';
-        if (v && vals.indexOf(v) < 0) vals.push(v);
+        var tokens = facetTokens(cell ? cell.textContent : '');
+        for (var ti = 0; ti < tokens.length; ti++) {
+          var token = tokens[ti];
+          if (!Object.prototype.hasOwnProperty.call(counts, token)) { counts[token] = 0; vals.push(token); }
+          counts[token]++;
+        }
       }
       vals.sort(function (a, b) {
         var ia = RARITY_ORDER.indexOf(a), ib = RARITY_ORDER.indexOf(b);
         if (ia >= 0 || ib >= 0) return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
-        var ord = FILTER_ORDER[name];
-        if (ord) {
-          var oa = ord.indexOf(a), ob = ord.indexOf(b);
-          if (oa >= 0 || ob >= 0) return (oa < 0 ? 99 : oa) - (ob < 0 ? 99 : ob);
-        }
         return a.localeCompare(b, 'zh-Hans-CN', { numeric: true });
       });
-      var label = document.createElement('label');
-      label.appendChild(document.createTextNode(name + ' '));
-      var sel = document.createElement('select');
-      var all = document.createElement('option');
-      all.textContent = '全部';
-      sel.appendChild(all);
+      var group = document.createElement('div');
+      group.className = 'fgroup';
+      group.setAttribute('role', 'group');
+      group.setAttribute('aria-label', name + '：可多选，选中任一值命中即可');
+      var glabel = document.createElement('span');
+      glabel.className = 'flabel';
+      glabel.textContent = name;
+      group.appendChild(glabel);
       vals.forEach(function (v) {
-        var o = document.createElement('option');
-        o.textContent = v;
-        sel.appendChild(o);
+        var chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'fchip';
+        chip.setAttribute('aria-pressed', 'false');
+        chip.setAttribute('data-value', v);
+        chip.title = name + '：' + v + '（' + counts[v] + ' 条；同栏选中多个时按或匹配）';
+        chip.appendChild(document.createTextNode(v));
+        var num = document.createElement('span');
+        num.className = 'fnum';
+        num.textContent = String(counts[v]);
+        chip.appendChild(num);
+        group.appendChild(chip);
       });
-      label.appendChild(sel);
-      ctl.appendChild(label);
-      selects.push({ col: col, el: sel });
+      group.addEventListener('click', function (e) {
+        var t = e.target;
+        while (t && t !== group && !(t.classList && t.classList.contains('fchip'))) t = t.parentNode;
+        if (!t || t === group) return;
+        var on = t.classList.toggle('on');
+        t.setAttribute('aria-pressed', on ? 'true' : 'false');
+        apply();
+      });
+      ctl.appendChild(group);
+      facets.push({ col: col, el: group });
     });
-    if (!selects.length && !search) return;
+    if (!facets.length && !search) return;
     var reset = document.createElement('button');
     reset.type = 'button';
     reset.textContent = '重置';
@@ -165,33 +214,54 @@
     count.className = 'fcnt';
     ctl.appendChild(reset);
     ctl.appendChild(count);
+    var hint = document.createElement('span');
+    hint.className = 'fhint';
+    hint.textContent = '同一栏可多选，命中任一即可（或）；不同栏需同时满足（且）';
+    ctl.appendChild(hint);
     wrap.insertBefore(ctl, table);
     function apply() {
       var shown = 0;
+      var alternatives = search ? splitQuery(search.value) : [];
       for (var r = 0; r < rows.length; r++) {
+        var row = rows[r];
         var ok = true;
-        var q = search ? search.value.trim().toLowerCase() : '';
-        if (q) {
-          var hit = false;
-          for (var si = 0; si < searchCols.length; si++) {
-            var cell = rows[r].cells[searchCols[si]];
-            if (cell && cell.textContent.toLowerCase().indexOf(q) >= 0) { hit = true; break; }
+        if (alternatives.length) {
+          var altHit = false;
+          for (var ai = 0; ai < alternatives.length; ai++) {
+            if (searchHit(row, searchCols, alternatives[ai])) { altHit = true; break; }
           }
-          if (!hit) ok = false;
+          if (!altHit) ok = false;
         }
-        for (var k = 0; k < selects.length; k++) {
-          var want = selects[k].el.value;
-          if (want !== '全部' && rows[r].cells[selects[k].col].textContent.trim() !== want) { ok = false; break; }
+        if (ok) {
+          for (var k = 0; k < facets.length; k++) {
+            var onChips = facets[k].el.querySelectorAll('.fchip.on');
+            if (!onChips.length) continue;
+            var cell = row.cells[facets[k].col];
+            var tokens = facetTokens(cell ? cell.textContent : '');
+            var any = false;
+            for (var ci = 0; ci < tokens.length; ci++) {
+              for (var ui = 0; ui < onChips.length; ui++) {
+                if (tokens[ci] === onChips[ui].getAttribute('data-value')) { any = true; break; }
+              }
+              if (any) break;
+            }
+            if (!any) { ok = false; break; }
+          }
         }
-        rows[r].className = ok ? '' : 'off';
+        row.className = ok ? '' : 'off';
         if (ok) shown++;
       }
       count.textContent = '显示 ' + shown + ' / ' + rows.length + ' 项';
     }
-    selects.forEach(function (s) { s.el.addEventListener('change', apply); });
     if (search) search.addEventListener('input', apply);
     reset.addEventListener('click', function () {
-      selects.forEach(function (s) { s.el.value = '全部'; });
+      for (var k = 0; k < facets.length; k++) {
+        var onChips = facets[k].el.querySelectorAll('.fchip.on');
+        for (var i = 0; i < onChips.length; i++) {
+          onChips[i].classList.remove('on');
+          onChips[i].setAttribute('aria-pressed', 'false');
+        }
+      }
       if (search) search.value = '';
       apply();
     });

@@ -1,6 +1,6 @@
 # 道具包：Songbing
 
-本包有 16 件道具，稀有度从白到红。6 件能从物资点拿到，5 件出现在任务奖励里，画笔由天赋「色彩大师」发放；另有 8 件在物资点和任务奖励里都没有同名来源：红色颜料、吸盘、荧尘、一截绳子、轻便长枪、画家的调色盘、冈格尼尔(家用版)、「臻冰」。包内只有东方宗师一个合成配方；冈格尼尔的配方文件缺少 .json 扩展名，不会生效。任务奖励里“仅××”的身份按任务提示的随机数上限写；任务提示有一半概率改用通用提示，这时共犯能多取一格、魔女能取到第 13 至 17 格，见[任务系统](../../gameplay/tasks.md)。
+本包有 16 件道具，稀有度从白到红。6 件能从物资点拿到，5 件出现在任务奖励里；画笔原由旧版角色特性「色彩大师」发放，该特性已在 beta2.5.0 暂时停用，当前拿不到。另有 8 件在物资点和任务奖励里都没有同名来源：红色颜料、吸盘、荧尘、一截绳子、轻便长枪、画家的调色盘、冈格尼尔(家用版)、「臻冰」。本快照中本包已没有生效的合成配方：东方宗师(关)的旧配方已停用，冈格尼尔的配方文件也不会加载。任务奖励里“仅××”的身份按任务提示的随机数上限写；任务提示有一半概率改用通用提示，这时共犯能多取一格、魔女能取到第 13 至 17 格，见[任务系统](../../gameplay/tasks.md)。
 
 <!-- filter: 稀有度 -->
 | 名称 | 稀有度 | 效果摘要 |
@@ -31,7 +31,7 @@
 
 - 使用后即消耗。
 - 实际效果是 1.2 s 的生命恢复 III，不显示粒子与图标。
-- 获取途径：物资点（娱乐室·低档）；任务奖励（探索 10「欢隅逸趣」、探索 15「午间小憩-6」，仅预备魔女）。
+- 获取途径：物资点（娱乐室·普通）；任务奖励（探索 10「欢隅逸趣」、探索 15「午间小憩-6」，仅预备魔女）。
 
 ```dev
 - 物品的 `consumable.on_consume_effects` 给予 `regeneration` 24 tick（amplifier 2），`show_particles` 与 `show_icon` 为 false。
@@ -62,7 +62,7 @@
 - 没有天赋「色彩大师」时：最近的存活玩家获得 30 s 发光。
 - 拥有天赋「色彩大师」时：使用改为存入调色盘，不产生发光。
 - 物品冷却 1 s，最大堆叠 4。
-- 获取途径：物资点（杂物间·中档、画室·高档）；任务奖励（探索 5「艺术鉴赏-1」）。
+- 获取途径：当前地图里没有查到发放途径。旧页所列的物资点与任务奖励未出现在 beta2.5.0 实抽表中。
 
 ```dev
 - 使用：进度 `props_songbing:yellow_dye_use` 触发 `effection/highlight/dye_yellow`；`TalentSort` 不是 10 时对最近的 `dead=0` 实体给予 30 s 发光（amplifier 0），是 10 时把 `yellow_dye_count` 加 1。
@@ -76,7 +76,7 @@
 - 使用耗时 1 s。
 - 攻击命中或受到伤害时速度效果立即消失。
 - 游戏内说明为「可合成：东方宗师(1/3)」，但数据包里没有以它为材料的配方。
-- 获取途径：物资点（图书馆（中档，100 级时全池））；任务奖励（探索 6「阅读时光」）。
+- 获取途径：物资点（图书馆·普通（100 级时全池））；任务奖励（探索 6「阅读时光」）。
 
 ```dev
 - 使用：进度 `props_songbing:nine` 触发 `effection/nine/nine`，给予 30 s 速度（amplifier 1）并添加 `nine` 标签。
@@ -91,7 +91,7 @@
 - 没有天赋「色彩大师」时：自身获得 60 s 伤害吸收 I。
 - 拥有天赋「色彩大师」时：使用改为存入调色盘。
 - 物品冷却 1 s，最大堆叠 4。
-- 获取途径：物资点（杂物间·中档、画室·高档）；任务奖励（探索 5「艺术鉴赏-1」）。
+- 获取途径：当前地图里没有查到发放途径。旧页所列的物资点与任务奖励未出现在 beta2.5.0 实抽表中。
 
 ```dev
 - 使用：进度 `props_songbing:blue_dye_use` 触发 `effection/highlight/dye_blue`；`TalentSort` 不是 10 时给予 60 s 伤害吸收（amplifier 0），是 10 时把 `blue_dye_count` 加 1。
@@ -104,7 +104,7 @@
 
 - 攻击命中或受到伤害时效果立即消失。
 - 游戏内说明为「可合成：东方宗师(1/3)」，但数据包里没有以它为材料的配方。
-- 获取途径：物资点（博物馆·中档）。
+- 获取途径：物资点（展览室·普通）。
 
 ```dev
 - 使用：进度 `props_songbing:three` 触发 `effection/three/three`，给予 30 s 跳跃提升（amplifier 2）并添加 `three` 标签。
@@ -151,7 +151,7 @@
 - 没有天赋「色彩大师」时：沿视线逐格推进，1 至 2 格内的玩家获得 5 s 失明与 5 s 缓慢。
 - 拥有天赋「色彩大师」时：使用改为存入调色盘。
 - 物品冷却 1 s，最大堆叠 4。
-- 获取途径：物资点（杂物间·中档、画室·高档）；任务奖励（探索 5「艺术鉴赏-1」）。
+- 获取途径：当前地图里没有查到发放途径。旧页所列的物资点与任务奖励未出现在 beta2.5.0 实抽表中。
 
 ```dev
 - 使用：进度 `props_songbing:purple_dye_use` 触发 `effection/highlight/dye_purple`；`TalentSort` 为 10 时把 `purple_dye_count` 加 1，否则调用 `purple`、`purple_shoot`。
@@ -209,13 +209,13 @@
 两种形态共用的规则：
 
 - 物品冷却 10 s。
-- 获取途径：关形态可由三略、孙子兵法、九字真言各 1 无序合成，见[合成表](recipes.md)。
+- 获取途径：当前地图没有查到发放途径。旧版可由三略、孙子兵法、九字真言各 1 无序合成，但该配方已停用，见[合成表](recipes.md)。
 
 ```dev
 - 切换：进度 `props_songbing:eastern_on`、`props_songbing:eastern_off`（`consume_item`，按 `item_model` 区分）触发 `asks/common/eastern_on`、`eastern_off`，再由 `regive/common/master/on`、`off` 换回物品。
 - 增益：`effection/eastern/eastern_give` 给予 15 s 速度（amplifier 1）、跳跃提升（amplifier 2）、伤害吸收（amplifier 1）；`eastern_clear` 清除三种效果。
 - 耐久：`props_tick` 每 tick 调用 `regive/common/master/eastern_damage`，用 `BookTime` 与 `OrientalTime` 控制为每 20 tick 推进 1 点；`damage_mainhand` 在 `BookDamage` 达到 45 时清空物品并播放损坏音效。
-- 配方：`datapacks/manosaba/data/props_songbing/recipe/eastern_master.json`
+- 配方：`datapacks/manosaba/data/props_songbing/recipe/eastern_master.json.q`，扩展名已改为 `.q`，不被加载。
 - 给予函数：`datapacks/manosaba/data/props_songbing/function/give/common/purple/eastern_master/eastern_master_off.mcfunction`、`eastern_master_on.mcfunction`
 ```
 
@@ -231,7 +231,8 @@
 - 紫色：沿视线逐格推进，2.5 格内玩家获得 5 s 失明、5 s 缓慢、5 s 伤害吸收 V 与 5 s 挖掘疲劳 V。
 - 红色：数据包里没有技能实现，红色颜料计数为 0 时只提示「没有颜料可无从落笔啊……」。
 - 数据包里三种颜色的施放条件写成「颜料数量不小于 0」。用过对应颜料后，使用画笔只会提示「没有颜料可无从落笔啊……」；从未用过对应颜料时条件不成立，法术会直接施放且不消耗颜料。
-- 获取途径：由天赋「色彩大师」发放。
+- 获取途径：当前地图没有查到发放途径。
+- 旧版角色特性「色彩大师」已在 beta2.5.0 暂时移除，当前没有途径获得；下文的持有者分支是旧版资料。
 
 ```dev
 - 使用：进度 `props_songbing:highlighter_use`（`consume_item`，非潜行）触发 `effection/highlight/highlighter`，按 `color_select` 为 0 黄、1 红、2 蓝、3 紫分流；`palette_use`（潜行）触发 `palette`。

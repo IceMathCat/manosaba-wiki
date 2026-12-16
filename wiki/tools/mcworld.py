@@ -168,10 +168,10 @@ def scan_entities(x0, z0, x1, z1):
 
 if __name__ == "__main__":
     print("世界存档目录：", ROOT)
-    print("物资点模板木桶（x=1029, y=45）：")
-    for cx, cz, be in scan_blocks(1029, 990, 1029, 1030):
-        if be.get("y") == 45:
-            print("  z=%s %s 物品 %d 件" % (be["z"], be["id"], len(be.get("Items") or [])))
+    print("物资点模板 master 木桶（x=1017；普通 y=48/49，万圣节 y=60/61）：")
+    for cx, cz, be in scan_blocks(1017, 1001, 1017, 1011):
+        if be.get("id") == "minecraft:barrel" and be.get("y") in (48, 49, 60, 61):
+            print("  z=%s y=%s %s 物品 %d 件" % (be["z"], be["y"], be["id"], len(be.get("Items") or [])))
     print("任务木桶（y=41）：")
     for cx, cz, be in scan_blocks(1020, 990, 1030, 1030):
         if be.get("y") == 41:

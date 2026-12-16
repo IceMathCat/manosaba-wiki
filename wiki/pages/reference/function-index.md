@@ -1,41 +1,58 @@
 # 函数索引
 
-本页列出主数据包 `manosaba` 的全部函数，按命名空间和目录分组。四个音乐包的函数不在此列。
+本页列出主数据包 `manosaba` 的全部函数，按命名空间和目录分组。合并音乐包 `skadi_nbs_combined.zip` 的 `skadi_nbs` 函数不在此列。
 
 | 命名空间 | 函数数 |
 |---|---|
-| manosaba | 748 |
-| magics | 402 |
-| props_tiroaw | 201 |
-| minigames | 183 |
-| tasks | 170 |
-| props | 157 |
-| props_skadi | 139 |
-| talent | 138 |
-| props_myc | 110 |
-| damage | 97 |
-| props_mtiao | 89 |
-| plugins | 87 |
+| manosaba | 1050 |
+| magic | 754 |
+| props_skadi | 263 |
+| props_tiroaw | 218 |
+| minigames | 202 |
+| props | 184 |
+| tasks | 174 |
+| props_myc | 139 |
+| talent | 139 |
+| plugins | 130 |
+| api | 119 |
+| damage | 106 |
+| enchantment_skadi | 86 |
 | props_songbing | 84 |
-| api | 50 |
-| props_anan | 44 |
-| supplies | 42 |
+| props_mtiao | 81 |
+| supplies | 50 |
+| destructible | 48 |
+| props_anan | 43 |
 | general_props | 40 |
-| lobby | 38 |
-| magic | 36 |
-| destructible | 31 |
+| lobby | 39 |
+| clues | 38 |
+| magic_book | 32 |
 | props_rain | 31 |
-| clues | 27 |
 | appearance | 26 |
+| props_xlan | 25 |
 | wreckage | 22 |
-| enchantment_skadi | 2 |
-| 合计 | 2994 |
+| food | 18 |
+| enchantment_lamiris | 17 |
+| enchantment_myc | 7 |
+| props_wyy | 5 |
+| 合计 | 4170 |
 
 ## manosaba
 
 ### manosaba:（3）
 
 always_run_5t、player_regis、teamload
+
+### manosaba:api/dead_reason（1）
+
+total_reason_properties
+
+### manosaba:api/dead_reason/common（4）
+
+dead_reason_api、dead_reason_get、dead_reason_main、dead_reason_properties
+
+### manosaba:api/dead_reason/murder（4）
+
+murder_reason_api、murder_reason_get、murder_reason_main、murder_reason_properties
 
 ### manosaba:cue（4）
 
@@ -45,9 +62,9 @@ condition_test、cooldown_decrement、reset、score_init
 
 bloodstain、clue_item、corpse、firstdayguide、firstdaytask、food、magnify_text、regen_debuff、tribunal_tip、weapon
 
-### manosaba:debug（15）
+### manosaba:debug（18）
 
-all_ready、book_reset、cam_place、exsta、minigame_reload、playing_status、reload、see_player、see_role、shenmi_summon、show_item、task_msg_sent、vote_skip、warden_clear、warden_summon
+all_ready、book_reset、cam_place、cd_init、exsta、minigame_reload、playing_status、reload、rotate_test、see_magic、see_player、see_role、shenmi_summon、show_item、task_msg_sent、vote_skip、warden_clear、warden_summon
 
 ### manosaba:framework（3）
 
@@ -57,9 +74,9 @@ load_report、menumusic、reset_report
 
 bossbar_init
 
-### manosaba:framework/corpse（8）
+### manosaba:framework/corpse（9）
 
-corpse_check、corpse_check_macro、corpse_discovered、corpse_discovered_again、corpse_discovered_overdate、corpse_display、survey_progress、survey_start
+corpse_check、corpse_check_macro、corpse_discovered、corpse_discovered_again、corpse_discovered_operate、corpse_discovered_overdate、corpse_display、survey_progress、survey_start
 
 ### manosaba:framework/corpse/relic（6）
 
@@ -69,17 +86,45 @@ cast_relic_macro、corpse_edit_status、delayfunc_main、recast_relic_macro、re
 
 leave_clear、leave_test、select_cycle
 
-### manosaba:framework/dead（7）
+### manosaba:framework/corpse/waypoint（3）
 
-corpse_numget、corpse_rename、data_synchronize、dead_condition、dead_effect、synchronize_choose、synchronize_delay
+color_assign、flash_red、flash_white
 
-### manosaba:framework/dead/dead_broadcast（5）
+### manosaba:framework/dead（8）
 
-change_uuidtscore、dead_broadcast、dead_message、dead_reason、dead_statuscast
+corpse_numget、corpse_rename、data_synchronize、dead_condition、dead_effect、scale_synchronize、synchronize_choose、synchronize_delay
+
+### manosaba:framework/dead/chest（5）
+
+drop、init、item_test、store_macro、transmit
+
+### manosaba:framework/dead/chest/chest_monitor（3）
+
+check_corpse_icon、report_corpse_icon、second
+
+### manosaba:framework/dead/chest/interaction/corpse_check（3）
+
+clear、detect、give
+
+### manosaba:framework/dead/chest/interaction/report（2）
+
+clear、detect
+
+### manosaba:framework/dead/dead_broadcast（7）
+
+change_uuidtscore、dead_broadcast、dead_message、dead_reason、dead_reason_append、dead_statuscast、murder_reason
 
 ### manosaba:framework/dead/dead_broadcast/name_get（4）
 
 dead_name、dead_name_append、murder_name、murder_name_append
+
+### manosaba:framework/large_storage_init（4）
+
+core、magic、props、reset_report
+
+### manosaba:framework/players（1）
+
+killed_player
 
 ### manosaba:framework/players/affinity（1）
 
@@ -145,9 +190,17 @@ minus
 
 playerdata_reset
 
-### manosaba:framework/players/inventory（7）
+### manosaba:framework/players/identity（1）
 
-break_test、inv_ask、inv_lobby、inv_main、inv_noplaying、inv_refresh、main_drops
+identity_assign
+
+### manosaba:framework/players/identity/blood_type（1）
+
+assign
+
+### manosaba:framework/players/inventory（8）
+
+break_test、damage_0_check、inv_ask、inv_lobby、inv_main、inv_noplaying、inv_refresh、main_drops
 
 ### manosaba:framework/players/inventory/inv_clue（1）
 
@@ -157,9 +210,17 @@ inv_clue_macro
 
 cast_inv、inv1、inv10、inv11、inv12、inv13、inv14、inv15、inv16、inv17、inv18、inv19、inv2、inv20、inv3、inv4、inv5、inv6、inv7、inv8、inv9
 
+### manosaba:framework/players/inventory/inv_hotbar_function（1）
+
+hotbar_function_switch
+
 ### manosaba:framework/players/inventory/inv_plugin（1）
 
 inv_plugin_macro
+
+### manosaba:framework/players/inventory/place_detect（2）
+
+main、warn
 
 ### manosaba:framework/players/inventory/slot_limit（3）
 
@@ -169,17 +230,17 @@ item_kill、item_test、replace_hotbar
 
 item_drop10、item_drop11、item_drop12、item_drop13、item_drop14、item_drop15、item_drop16、item_drop17、item_drop18、item_drop19、item_drop20、item_drop21、item_drop22、item_drop23、item_drop24、item_drop25、item_drop26、item_drop27、item_drop28、item_drop29、item_drop30、item_drop31、item_drop32、item_drop33、item_drop34、item_drop35、item_drop4、item_drop5、item_drop6、item_drop7、item_drop8、item_drop9
 
-### manosaba:framework/players/magic（6）
+### manosaba:framework/players/magic（8）
 
-magic_a_give_macro、magic_a_regive、magic_b_give_macro、magic_b_regive、magic_props_give、magic_props_give_macro
+magic_a_give_macro、magic_a_regive、magic_b_give_macro、magic_b_regive、magic_c_give_macro、magic_c_regive、magic_props_give、magic_props_give_macro
 
 ### manosaba:framework/players/map（4）
 
 map1f、map2f、map_display、mapb1f
 
-### manosaba:framework/players/mp（1）
+### manosaba:framework/players/mp（2）
 
-regeneration
+regeneration、regeneration_eff
 
 ### manosaba:framework/players/role（1）
 
@@ -241,13 +302,17 @@ suicide_assign
 
 hang_check、hang_check_progress、hang_check_success、hang_effect
 
-### manosaba:framework/players/witchprog/ultra_check/trans_killer（3）
+### manosaba:framework/players/witchprog/ultra_check/test（2）
 
-trans_killer、trans_killer_data、trans_log
+start、test
 
-### manosaba:framework/reset（11）
+### manosaba:framework/players/witchprog/ultra_check/trans_killer（4）
 
-data_reset、entity_reset、player_clear_delay、player_pos、player_reset、player_reset_playing、player_scale_cast、player_start、ready_prop_delay、reset、schedule_reset
+trans_killer、trans_killer_data、trans_log、weapon_point
+
+### manosaba:framework/reset（16）
+
+data_reset、entity_reset、hp_init、hp_init_delay、player_clear_delay、player_pos、player_reset、player_reset_playing、player_scale_cast、player_start、ready_prop_delay、reset、scale_debug、scale_random、scale_random_1、schedule_reset
 
 ### manosaba:framework/survey（1）
 
@@ -257,9 +322,9 @@ magnify_used
 
 check、ray_cast_test、survey
 
-### manosaba:framework/tribunal（9）
+### manosaba:framework/tribunal（11）
 
-nametag_invisible、nametag_visible、tribunal_end、tribunal_nomove、tribunal_shutdown、tribunal_start、tribunal_tele、tribunal_title、tribunal_warden_said
+nametag_invisible、nametag_visible、tribunal_bossbar_init、tribunal_end、tribunal_nomove、tribunal_reset、tribunal_shutdown、tribunal_start、tribunal_tele、tribunal_title、tribunal_warden_said
 
 ### manosaba:framework/tribunal/debate（4）
 
@@ -421,9 +486,13 @@ equipment_random
 
 judge_progress、judge_start、judge_title_end、judge_title_start
 
-### manosaba:framework/tribunal/logs（3）
+### manosaba:framework/tribunal/guilty（4）
 
-tribunal_log、tribunal_log_append、tribunal_nameget
+guilty_ask_loop、guilty_loop、guilty_msg、guilty_start
+
+### manosaba:framework/tribunal/logs（2）
+
+tribunal_log、tribunal_log_append
 
 ### manosaba:framework/tribunal/vote（9）
 
@@ -453,17 +522,25 @@ no_gaming
 
 injury_recovery、night、night_progress
 
-### manosaba:game/exitprog（2）
+### manosaba:game/exitprog（1）
 
-exitprog_display、exitprog_display_start
+exitprog_display_start
 
-### manosaba:game/game_end（7）
+### manosaba:game/game_end（9）
 
-game_end_1、game_end_2、game_end_3、game_end_4、game_end_detect、game_end_detect_force、game_reset
+game_end_1、game_end_2、game_end_3、game_end_4、game_end_detect、game_end_detect_force、game_end_detect_local、game_end_detect_mod、game_reset
+
+### manosaba:game/inventory（2）
+
+assign_eff、inventory_assign_loop
 
 ### manosaba:game/logs（5）
 
 log_check、log_record、log_record_macro、log_report、msg_send
+
+### manosaba:game/logs/role_log（1）
+
+load_in_endchest
 
 ### manosaba:game/logs/role_log/head_cast（3）
 
@@ -481,29 +558,201 @@ append、macro、report、start
 
 cin、cout
 
-### manosaba:game/offline_reset（1）
+### manosaba:game/mod/cele_1th/game（2）
 
-offline_test
+game_start_display、mode1_start
+
+### manosaba:game/mod/cele_1th/game/bgm（1）
+
+bgm_random_loop
+
+### manosaba:game/mod/cele_1th/game/debug（1）
+
+pumpkin_spawn
+
+### manosaba:game/mod/cele_1th/game/ending（1）
+
+game_end_detect
+
+### manosaba:game/mod/cele_1th/game/ending/endings（4）
+
+draw_end、happy_end、killer_win、pumpkin_win
+
+### manosaba:game/mod/cele_1th/game/frame/bossbar（4）
+
+blasting_progress_visible、bossbar_reset、bossbar_visible、init
+
+### manosaba:game/mod/cele_1th/game/frame/cauldron（3）
+
+assign、init、summon
+
+### manosaba:game/mod/cele_1th/game/frame/cauldron/escape_point（3）
+
+activate、click_detect、detect
+
+### manosaba:game/mod/cele_1th/game/frame/cauldron/exitprog（3）
+
+down、up、update
+
+### manosaba:game/mod/cele_1th/game/frame/cauldron/interaction（2）
+
+add_exitprog、click_detect
+
+### manosaba:game/mod/cele_1th/game/frame/corpse（1）
+
+discover_limit_msg
+
+### manosaba:game/mod/cele_1th/game/frame/dead（1）
+
+dead_operation
+
+### manosaba:game/mod/cele_1th/game/frame/firstday_task（3）
+
+frist_task_finish、gather_detect、task_minus_over
+
+### manosaba:game/mod/cele_1th/game/frame/firstday_task/warden_says（3）
+
+part2-1、part2-2、part3
+
+### manosaba:game/mod/cele_1th/game/frame/gateway（5）
+
+blasting、escape_detect、gateway_powered、highlight、update
+
+### manosaba:game/mod/cele_1th/game/frame/goal（5）
+
+escape_trigger、killer_escape_failed、mode1_killed_player、role1n_kill、role4_kill
+
+### manosaba:game/mod/cele_1th/game/frame/pumpkin（1）
+
+pumpkin_loop_5t
+
+### manosaba:game/mod/cele_1th/game/frame/pumpkin/atk（3）
+
+jump_atk_tip、role1n_attack_detect、weapon_regive
+
+### manosaba:game/mod/cele_1th/game/frame/pumpkin/cloth（3）
+
+pumpkin_chestplate、pumpkin_head、pumpkin_head_powered
+
+### manosaba:game/mod/cele_1th/game/frame/pumpkin/heart_beat（2）
+
+heartbeat_eff、heartbeat_main
+
+### manosaba:game/mod/cele_1th/game/frame/pumpkin/holdback（5）
+
+escape_success、holdbacking、report、sector_detect、sector_detect_loop
+
+### manosaba:game/mod/cele_1th/game/frame/pumpkin/init（1）
+
+pumpkin_init
+
+### manosaba:game/mod/cele_1th/game/frame/pumpkin/jump_limit（1）
+
+pumpkin_jump_limit
+
+### manosaba:game/mod/cele_1th/game/frame/pumpkin/listen（2）
+
+detect、listen_eff
+
+### manosaba:game/mod/cele_1th/game/frame/pumpkin/target（3）
+
+blind、target_detect、unblind
+
+### manosaba:game/mod/cele_1th/game/frame/pumpkin/tele（2）
+
+pumpkin_spawn、pumpkin_warden
+
+### manosaba:game/mod/cele_1th/game/loop（5）
+
+mode1_loop_1sec、mode1_loop_1t、mode1_loop_5sec、mode1_loop_5t、mode1_loop_start
+
+### manosaba:game/mod/cele_1th/game/score（2）
+
+reset_total、score_init
+
+### manosaba:game/mod/cele_1th/game/score/reset（4）
+
+entity_reset、player_reset、schedule_reset、score_reset
+
+### manosaba:game/mod/cele_1th/game/start（7）
+
+matches1、matches19、matches4、matches7、matches8、matches9、tip_msg
+
+### manosaba:game/mod/cele_1th/game/weapon_cost（2）
+
+weaponcost_add、weaponcost_loop
+
+### manosaba:game/mod/cele_1th/props/active/identity_crystal（1）
+
+eff_main
+
+### manosaba:game/mod/cele_1th/props/blue（6）
+
+cauldron、charcoal、copper_model、iron_bar、sifei、solid_alcohol
+
+### manosaba:game/mod/cele_1th/props/gold（4）
+
+emerald、gold_bar、identity_crystal、wooden_warden
+
+### manosaba:game/mod/cele_1th/props/green（3）
+
+brush、bush、dry_grass
+
+### manosaba:game/mod/cele_1th/props/purple（2）
+
+coal、spyglass
+
+### manosaba:game/mod/cele_1th/props/red（3）
+
+euro_diamond、ice、secret_profile
+
+### manosaba:game/mod/cele_1th/props/white（4）
+
+book、branch、cloth、cotton
+
+### manosaba:game/mod/cele_1th/role_assign（5）
+
+assign_complete、pumpkin_operation、role_assign、role_msg1、role_msg2
+
+### manosaba:game/mod/cele_1th/role_assign/killer（1）
+
+killer_assign
+
+### manosaba:game/mod/cele_1th/role_assign/pumpkin_ghost（4）
+
+pumpkin_assign、pumpkin_check、pumpkin_fallback、pumpkin_retry
+
+### manosaba:game/offline_reset（4）
+
+judging_pass_agree、offline_judging_monitor、offline_restart、offline_test
 
 ### manosaba:game/offline_reset/calc（2）
 
 calc_offlinegap、gamesec_same
 
-### manosaba:game/offline_reset/reset（2）
+### manosaba:game/offline_reset/reset（4）
 
-long_gap、short_gap
+judging、kick、long_gap、short_gap
+
+### manosaba:game/offline_reset/reset/log（2）
+
+kick_log、log_macro
+
+### manosaba:game/offline_reset/restart/magic（2）
+
+magic_loop_restart、restart_macro
 
 ### manosaba:game/operation（1）
 
 num_assign
 
-### manosaba:game/operation/magic（3）
+### manosaba:game/operation/magic（5）
 
-magic_assign、sort_random、sort_random_macro
+access_msg、magic_assign、sort_random、sort_random_macro、temp_magic_assign
 
-### manosaba:game/start_display（5）
+### manosaba:game/start_display（7）
 
-matches1、matches18、matches19、matches7、matches9
+matches1、matches18、matches19、matches4、matches7、matches8、matches9
 
 ### manosaba:game/teleport（4）
 
@@ -524,6 +773,10 @@ chair_place、chair_summon、interaction、kill_all_chair、kill_near_chair、ri
 ### manosaba:interaction/corpse（7）
 
 bleed、carry_detect、carry_effect、carry_effect_tp、interaction、putdown、traget_get
+
+### manosaba:interaction/corpse/discover（3）
+
+detect、replace、start
 
 ### manosaba:interaction/door（1）
 
@@ -561,9 +814,9 @@ add、lock、remove、text_update、unlock
 
 debate_regive
 
-### manosaba:interactive_props/effection（8）
+### manosaba:interactive_props/effection（11）
 
-map_change、skip_act、skip_cancel、skip_check、skip_condition、skip_condition_calc、skip_reset、skip_vote
+disable_speech、enable_interrupt、enable_speech、map_change、skip_act、skip_cancel、skip_check、skip_condition、skip_condition_calc、skip_reset、skip_vote
 
 ### manosaba:interactive_props/effection/profile（3）
 
@@ -617,6 +870,18 @@ navi_reset
 
 scoreboard_init
 
+### manosaba:map/1（1）
+
+map_init
+
+### manosaba:map/2（1）
+
+map_init
+
+### manosaba:map/clear（1）
+
+map_area_clear
+
 ### manosaba:random_event/score（1）
 
 scoreboard_init
@@ -628,6 +893,14 @@ datakeeper_spawn、scoreboard_init、scoreboard_rmv
 ### manosaba:scoreboard/decrements（19）
 
 debate、derivate、detitle、discover、discuss、dstitle、execute、executing、infer、jetitle、jstitle、judge、judge2、organize、refute、retitle、rstitle、tribunal、vote
+
+### manosaba:server/display（1）
+
+text_entity
+
+### manosaba:server/lobby（1）
+
+lobby_loop_start
 
 ### manosaba:spectator（4）
 
@@ -649,13 +922,17 @@ drop_effect、drop_test
 
 cost、full、multi、role1、role2、role3、someone_nearby
 
-### manosaba:weapon/main/assign（1）
+### manosaba:weapon/main/assign（4）
 
-assign_main
+assign_macro、assign_macro_iteration、assign_main、assign_weapon_id
 
 ### manosaba:weapon/main/summon（1）
 
 weapon_all
+
+### manosaba:weapon/main/summon/baseball_bat（10）
+
+baseball_bat1、baseball_bat2、baseball_bat3、baseball_bat4、baseball_bat5、baseball_bat6、baseball_bat7、baseball_bat8、baseball_bat_all、baseball_bat_random
 
 ### manosaba:weapon/main/summon/baton（9）
 
@@ -677,6 +954,10 @@ candlestand、candlestand_all
 
 chisel1、chisel10、chisel2、chisel3、chisel4、chisel5、chisel6、chisel7、chisel8、chisel9、chisel_all、chisel_random
 
+### manosaba:weapon/main/summon/copper_dagger（6）
+
+copper_dagger1、copper_dagger2、copper_dagger3、copper_dagger4、copper_dagger_all、copper_dagger_random
+
 ### manosaba:weapon/main/summon/crossbow（2）
 
 crossbow1、crossbow_all
@@ -689,25 +970,81 @@ cue1、cue2、cue3、cue4、cue5、cue6、cue7、cue8、cue_all、cue_random
 
 dagger1、dagger2、dagger3、dagger4、dagger5、dagger6、dagger7、dagger_all、dagger_random
 
+### manosaba:weapon/main/summon/electric_guitar（7）
+
+electric_guitar1、electric_guitar2、electric_guitar3、electric_guitar4、electric_guitar5、electric_guitar_all、electric_guitar_random
+
+### manosaba:weapon/main/summon/eternal_night（4）
+
+eternal_night1、eternal_night2、eternal_night_all、eternal_night_random
+
+### manosaba:weapon/main/summon/fire_spear（3）
+
+fire_spear1、fire_spear_all、fire_spear_random
+
 ### manosaba:weapon/main/summon/fireaxe（13）
 
 fireaxe1、fireaxe10、fireaxe11、fireaxe2、fireaxe3、fireaxe4、fireaxe5、fireaxe6、fireaxe7、fireaxe8、fireaxe9、fireaxe_all、fireaxe_random
 
-### manosaba:weapon/main/summon/rapier（3）
+### manosaba:weapon/main/summon/foil（6）
 
-rapier1、rapier_all、rapier_random
+foil1、foil2、foil3、foil4、foil_all、foil_random
+
+### manosaba:weapon/main/summon/katana（4）
+
+katana1、katana2、katana_all、katana_random
+
+### manosaba:weapon/main/summon/kikai_no_tsubasa（5）
+
+kikai_no_tsubasa1、kikai_no_tsubasa2、kikai_no_tsubasa3、kikai_no_tsubasa_all、kikai_no_tsubasa_random
+
+### manosaba:weapon/main/summon/kitchen_knife（9）
+
+kitchen_knife1、kitchen_knife2、kitchen_knife3、kitchen_knife4、kitchen_knife5、kitchen_knife6、kitchen_knife7、kitchen_knife_all、kitchen_knife_random
+
+### manosaba:weapon/main/summon/knuckles（5）
+
+knuckles1、knuckles2、knuckles3、knuckles_all、knuckles_random
+
+### manosaba:weapon/main/summon/lance（6）
+
+lance1、lance2、lance3、lance4、lance_all、lance_random
+
+### manosaba:weapon/main/summon/nnk_rifle（6）
+
+nnk_rifle1、nnk_rifle2、nnk_rifle3、nnk_rifle4、nnk_rifle_all、nnk_rifle_random
+
+### manosaba:weapon/main/summon/rapier（5）
+
+rapier1、rapier2、rapier3、rapier_all、rapier_random
 
 ### manosaba:weapon/main/summon/revolver（9）
 
 revolver1、revolver2、revolver3、revolver4、revolver5、revolver6、revolver7、revolver_all、revolver_random
 
+### manosaba:weapon/main/summon/shadow_daggers（4）
+
+shadow_daggers1、shadow_daggers2、shadow_daggers_all、shadow_daggers_random
+
 ### manosaba:weapon/main/summon/shortspear（11）
 
 shortspear1、shortspear2、shortspear3、shortspear4、shortspear5、shortspear6、shortspear7、shortspear8、shortspear9、shortspear_all、shortspear_random
 
+### manosaba:weapon/main/summon/shovel（9）
+
+shovel1、shovel2、shovel3、shovel4、shovel5、shovel6、shovel7、shovel_all、shovel_random
+
+### manosaba:weapon/main/summon/starless_night（5）
+
+starless_night1、starless_night2、starless_night3、starless_night_all、starless_night_random
+
 ### manosaba:weapon/main/summon/stone（7）
 
 stone1、stone2、stone3、stone4、stone5、stone_all、stone_random
+
+### manosaba:weapon/main/summon/testify（3）
+
+testify1、testify_all、testify_random
 
 ### manosaba:weapon/main/summon/trainsword（11）
 
@@ -717,445 +1054,999 @@ trainsword1、trainsword2、trainsword3、trainsword4、trainsword5、trainsword
 
 attack_test、drop_item_summon、weapon_drop
 
-## magics
+## magic
 
-### magics:（4）
+### magic:（5）
 
-magic_init_cd、magic_reset、magic_start、magic_tick
+magic_properties、magic_reset、player_reset、score_init、tribunal_operation
 
-### magics:dead_test（1）
+### magic:api/ask/magic_a（5）
 
-magic_dead_test
+cd_running、info_cast、magic_a、magic_cost、mp_insufficient
 
-### magics:dead_test/dead_effection（1）
+### magic:api/ask/magic_b（5）
 
-undead
+cd_running、info_cast、magic_b、magic_cost、mp_insufficient
 
-### magics:effection/10_firework（6）
+### magic:api/ask/magic_c（5）
 
-magic10a、magic10a_tick、magic10a_update、magic10b、magic10b_tick、magic10b_update
+cd_running、info_cast、magic_c、magic_cost、mp_insufficient
 
-### magics:effection/11_ash（9）
+### magic:api/ask/magic_unlock（5）
 
-magic11a、magic11a_back、magic11a_teleport、magic11a_tick、magic11a_update、magic11b、magic11b_dismount、magic11b_tick、magic11b_update
+info_cast、magic_unlock、unlock_check、unlock_success、witchprog_insufficient
 
-### magics:effection/12_charge（6）
+### magic:api/cd/decrement（1）
 
-magic12a、magic12a_back、magic12a_back_at、magic12a_tick、magic12a_update、magic12b
+cd_minus_loop
 
-### magics:effection/13_power（6）
+### magic:api/cd/decrement/cd1（3）
 
-magic13a、magic13a_check、magic13a_end、magic13a_hit、magic13a_tick、magic13b
+cd1_execute、cd1_minus、cd1_ping
 
-### magics:effection/14_gravity_control（2）
+### magic:api/cd/decrement/cd2（3）
 
-magic14a、magic14b
+cd2_execute、cd2_minus、cd2_ping
 
-### magics:effection/14_gravity_control/magic14a_check（2）
+### magic:api/cd/decrement/cd3（3）
 
-duration_get、effect_apply
+cd3_execute、cd3_minus、cd3_ping
 
-### magics:effection/14_gravity_control/magic14a_self（4）
+### magic:api/cd/decrement/mcd1（3）
 
-duration_get、levitation_apply、shift_detect、slow_falling_apply
+mcd1_execute、mcd1_minus、mcd1_ping
 
-### magics:effection/14_gravity_control/magic14b_effect（3）
+### magic:api/cd/decrement/mcd2（3）
 
-damage、detect、particle
+mcd2_execute、mcd2_minus、mcd2_ping
 
-### magics:effection/15_curse（5）
+### magic:api/cd/display（3）
 
-magic15a、magic15a_mark、magic15b、magic15b_cast_at、magic15b_cast_step
+cd1_display、cd2_display、cd3_display
 
-### magics:effection/16_fly（9）
+### magic:api/chant（5）
 
-magic16a、magic16a_disable、magic16a_enable、magic16a_toggle、magic16b、magic16b_cast_at、magic16b_cast_step、magic16b_end、magic16b_end_check
+chant_failed、chant_failed_macro、chant_failed_macro2、magic_chant_api、magic_chant_loop
 
-### magics:effection/17_vampire（5）
+### magic:api/chant/anim（3）
 
-magic17a、magic17b、magic17b_20_ticks、magic17b_again、magic17b_update
+anim_eff、chanting_anim、chanting_anim_loop
 
-### magics:effection/18_spark（17）
+### magic:api/chant/trigger（2）
 
-magic18a、magic18a_dismount、magic18a_tick、magic18a_update、magic18b、magic18b_cast_at、magic18b_cast_step、magic18b_circle_particle、magic18b_clues、magic18b_direction_circle、magic18b_direction_circle_draw、magic18b_direction_circle_tick、magic18b_direction_line、magic18b_direction_line_step、magic18b_fire、magic18b_rotate、magic18b_rotate_tick
+magic_trigger、magic_trigger_macro
 
-### magics:effection/19_lantern（6）
+### magic:api/dead_reason（2）
 
-magic19a、magic19b、magic19b_eat、magic19b_eat_before、magic19b_rotate、magic19b_rotate_tick
+dead_reason_propereties、murder_reason_propereties
 
-### magics:effection/1_ice（3）
+### magic:api/mp/change（4）
 
-magic1a、magic1b、magic1b_over
+dmp_check、mp_change_loop、mp_minus、mp_plus
 
-### magics:effection/20_ghost（6）
+### magic:api/mp/return（3）
 
-magic20a、magic20a_fire、magic20a_toggle、magic20b、magic20b_cast_at、magic20b_cast_step
+mp_return_api、return_back、return_macro
 
-### magics:effection/21_eye（4）
+### magic:api/pointer（3）
 
-magic21a、magic21a_mark、magic21b、magic21b_curse
+magica_pointer_assign、magicb_pointer_assign、magicc_pointer_assign
 
-### magics:effection/22_red（12）
+### magic:api/pointer/1（2）
 
-magic22a、magic22a_cast_step、magic22a_end、magic22a_raycast、magic22a_spawn、magic22a_tick、magic22a_update、magic22b、magic22b_cast_at、magic22b_cast_step、magic22b_enable、magic22b_raycast
+magica_pointer、magicc_pointer
 
-### magics:effection/23_reach（8）
+### magic:api/pointer/10（3）
 
-magic23a、magic23a_check、magic23a_end、magic23a_tick、magic23b、magic23b_check、magic23b_end、magic23b_tick
+magicb_pointer、magicc_pointer、magicc_pointer_subtitle
 
-### magics:effection/24_portal（11）
+### magic:api/pointer/10000（1）
 
-magic24_check、magic24_particle、magic24_teleport、magic24_tick、magic24a、magic24b、magic24b_create_point、magic24b_point_check、magic24b_raycast、magic24b_raycast_loop、magic24b_teleport_check
+magicb_pointer
 
-### magics:effection/2_doctor（7）
+### magic:api/pointer/10001（1）
 
-magic2a_clear、magic2a_r1、magic2a_r2、magic2a_tick、magic2b、magic2b_over、magic2b_tick
+magicb_pointer
 
-### magics:effection/3_hallucinate（2）
+### magic:api/pointer/11（2）
 
-magic3a、magic3b
+a_select_ptc、magica_pointer
 
-### magics:effection/3_hallucinate/magic3a_check（2）
+### magic:api/pointer/12（3）
 
-random、supply
+magica_pointer、magicc_pointer、magicc_title
 
-### magics:effection/3_hallucinate/magic3b_check（2）
+### magic:api/pointer/13（3）
 
-log_report、random
+magica_pointer、magicb_pointer、magicc_pointer
 
-### magics:effection/3_hallucinate/magic3b_check/last_log（2）
+### magic:api/pointer/15（1）
 
-log_check、log_get
+magica_pointer
 
-### magics:effection/3_hallucinate/magic3b_check/new_log（2）
+### magic:api/pointer/15/a（2）
 
-log_check、log_get
+c0_pointer、c1_pointer
 
-### magics:effection/4_cat（8）
+### magic:api/pointer/2（1）
 
-magic4a、magic4a_damge_1、magic4a_damge_2、magic4a_speed、magic4b、magic4b_end、magic4b_summon、magic4b_tick
+magicc_pointer
 
-### magics:effection/5_reflect（4）
+### magic:api/pointer/6（3）
 
-magic5a、magic5a_in_mirror_tick、magic5a_teleport_back、magic5a_tick
+magica_pointer、magicb_pointer、magicc_pointer
 
-### magics:effection/6_listen（7）
+### magic:api/pointer/7（4）
 
-magic6a、magic6a_80tick、magic6a_80tick_update、magic6a_listening、magic6a_times_6_at、magic6b、magic6b_at
+m7_polarity_display、magica_pointer、magicb_pointer、magicc_pointer
 
-### magics:effection/7_fire_control（1）
+### magic:api/pointer/7/sneaking（2）
 
-magic7a
+magica_sneaking、magicc_sneaking
 
-### magics:effection/7_fire_control/effect（4）
+### magic:api/pointer/8（3）
 
-activatied、damage_apply、damage_get、tick
+magicb_pointer、magicc_pointer、pointer_particle
 
-### magics:effection/8_invisibility（6）
+### magic:api/pointer/9（3）
 
-magic8a、magic8a_uninv、magic8a_uninv_end、magic8b、magic8b_end、magic8b_summon
+magica_pointer、magicc_pointer、show_kindness
 
-### magics:effection/9_turn（6）
+### magic:api/use_magic（1）
 
-magic9a、magic9a_cast_at、magic9a_cast_step、magic9b、magic9b_cast_at、magic9b_cast_step
+use_magic_trigger
 
-### magics:magic_give/1（3）
+### magic:api/warn_area（1）
 
-magic1_unlock_give、magic1a_give、magic1b_give
+radius_warn_api
 
-### magics:magic_give/10（3）
+### magic:effection/1/a（6）
 
-magic10_unlock_give、magic10a_give、magic10b_give
+count_insufficient、flower_crush、flower_eff_loop、flower_summon、magic_a_eff、magic_a_main
 
-### magics:magic_give/11（3）
+### magic:effection/1/a/stack（1）
 
-magic11_unlock_give、magic11a_give、magic11b_give
+stack_main
 
-### magics:magic_give/12（3）
+### magic:effection/1/b（7）
 
-magic12_unlock_give、magic12a_give、magic12b_give
+magic_b_clear、magic_b_dmg、magic_b_eff、magic_b_loop、magic_b_main、magic_b_onground、magic_b_spawn
 
-### magics:magic_give/13（3）
+### magic:effection/1/c（5）
 
-magic13_unlock_give、magic13a_give、magic13b_give
+magic_c_calc、magic_c_calc2、magic_c_eff、magic_c_main、magic_c_return
 
-### magics:magic_give/14（3）
+### magic:effection/1/loop（3）
 
-magic14_unlock_give、magic14a_give、magic14b_give
+magic_loop_start、passive_loop_1sec、passive_loop_5tick
 
-### magics:magic_give/15（3）
+### magic:effection/1/passive（5）
 
-magic15_unlock_give、magic15a_give、magic15b_give
+coldvalue、freeze_loop、freeze_off、freeze_start、stun_macro
 
-### magics:magic_give/16（3）
+### magic:effection/1/passive/coldvalue_effects（5）
 
-magic16_unlock_give、magic16a_give、magic16b_give
+coldvalue_effect_assign、cve_clear、cve_mild、cve_moderate、cve_severe
 
-### magics:magic_give/17（3）
+### magic:effection/10/a（5）
 
-magic17_unlock_give、magic17a_give、magic17b_give
+magic_a_chantover、magic_a_main、message、particle、store
 
-### magics:magic_give/18（3）
+### magic:effection/10/b（9）
 
-magic18_unlock_give、magic18a_give、magic18b_give
+absorb_start、effect、effect_tick、kill、locate、magic_b_chantover、magic_b_main、return_mp、tellraw
 
-### magics:magic_give/19（3）
+### magic:effection/10/c（3）
 
-magic19_unlock_give、magic19a_give、magic19b_give
+magic_c_main、remain_detect、return_mp
 
-### magics:magic_give/2（3）
+### magic:effection/10/c/bullet（5）
 
-magic2_unlock_give、magic2a_give、magic2b_give
+attack、remove、summon、tick、tp
 
-### magics:magic_give/20（3）
+### magic:effection/10/c/bullet/effect（2）
 
-magic20_unlock_give、magic20a_give、magic20b_give
+heal、judge
 
-### magics:magic_give/21（3）
+### magic:effection/10/c/bullet/effect/type/1（1）
 
-magic21_unlock_give、magic21a_give、magic21b_give
+apply
 
-### magics:magic_give/22（3）
+### magic:effection/10/c/bullet/effect/type/2（2）
 
-magic22_unlock_give、magic22a_give、magic22b_give
+apply、clear
 
-### magics:magic_give/23（3）
+### magic:effection/10/c/bullet/effect/type/3（1）
 
-magic23_unlock_give、magic23a_give、magic23b_give
+apply
 
-### magics:magic_give/24（3）
+### magic:effection/10/c/bullet/effect/type/4（3）
 
-magic24_unlock_give、magic24a_give、magic24b_give
+apply、detect、tick
 
-### magics:magic_give/3（3）
+### magic:effection/10/c/change_type（4）
 
-magic3_unlock_give、magic3a_give、magic3b_give
+finish、macro、return_mp、start
 
-### magics:magic_give/4（3）
+### magic:effection/10/loop（2）
 
-magic4_unlock_give、magic4a_give、magic4b_give
+init、magic_loop_start
 
-### magics:magic_give/5（3）
+### magic:effection/10/passive（6）
 
-magic5_unlock_give、magic5a_give、magic5b_give
+add、blood_ball_summon、detect、end、init、update
 
-### magics:magic_give/6（3）
+### magic:effection/10/passive/regeneration（4）
 
-magic6_unlock_give、magic6a_give、magic6b_give
+be_attack、detect、effect、random_remove
 
-### magics:magic_give/7（3）
+### magic:effection/10000/a（3）
 
-magic7_unlock_give、magic7a_give、magic7b_give
+hit_eff、magic_a_chantover、magic_a_main
 
-### magics:magic_give/8（3）
+### magic:effection/10000/b（2）
 
-magic8_unlock_give、magic8a_give、magic8b_give
+flash_main、magic_b_main
 
-### magics:magic_give/9（3）
+### magic:effection/10000/c（1）
 
-magic9_unlock_give、magic9a_give、magic9b_give
+magic_c_main
 
-### magics:magic_regive/10_firework（3）
+### magic:effection/10000/loop（1）
 
-magic10_unlock_regive、magic10a_regive、magic10b_regive
+magic_loop_start
 
-### magics:magic_regive/11_ash（3）
+### magic:effection/10001/a（5）
 
-magic11_unlock_regive、magic11a_regive、magic11b_regive
+listen_loop、magic_a_chantover、magic_a_main、move_monitor、title
 
-### magics:magic_regive/12_charge（3）
+### magic:effection/10001/b（2）
 
-magic12_unlock_regive、magic12a_regive、magic12b_regive
+flash_main、magic_b_main
 
-### magics:magic_regive/13_power（3）
+### magic:effection/10001/c（4）
 
-magic13_unlock_regive、magic13a_regive、magic13b_regive
+anchor_place、magic_c_chantover、magic_c_main、teleport_failed
 
-### magics:magic_regive/14_gravity_control（3）
+### magic:effection/10001/loop（2）
 
-magic14_unlock_regive、magic14a_regive、magic14b_regive
+magic_loop_start、passive_loop_5sec
 
-### magics:magic_regive/15_curse（3）
+### magic:effection/11/a（9）
 
-magic15_unlock_regive、magic15a_regive、magic15b_regive
+a_select_assign、check_corpse、check_player、corpse_name_cast、corpse_name_cast_txt、dead_reason、magic_a_chantover、magic_a_main、select_failed
 
-### magics:magic_regive/16_fly（3）
+### magic:effection/11/b（6）
 
-magic16_unlock_regive、magic16a_regive、magic16b_regive
+m11_clue_ptc、magic_b_chantover、magic_b_main、searching_end、searching_loop、searching_ptc
 
-### magics:magic_regive/17_vampire（3）
+### magic:effection/11/b/record（5）
 
-magic17_unlock_regive、magic17a_regive、magic17b_regive
+attack_record、clue_get、magic_record、step_track_eff、step_track_start
 
-### magics:magic_regive/18_spark（3）
+### magic:effection/11/b/record/tx（3）
 
-magic18_unlock_regive、magic18a_regive、magic18b_regive
+attack_info、magic_info、step_info
 
-### magics:magic_regive/19_lantern（3）
+### magic:effection/11/c（4）
 
-magic19_unlock_regive、magic19a_regive、magic19b_regive
+failed_tribunal、failed_voting、magic_c_main、tribunal_end_insert
 
-### magics:magic_regive/1_ice（3）
+### magic:effection/11/c/list（6）
 
-magic1_unlock_regive、magic1a_regive、magic1b_regive
+choose_cast、choose_cast_loop、choose_cast_macro、choose_loop、choose_overtime、select_list
 
-### magics:magic_regive/20_ghost（3）
+### magic:effection/11/loop（4）
 
-magic20_unlock_regive、magic20a_regive、magic20b_regive
+m11_clue_live、magic_loop_start、passive_loop_1sec、passive_loop_5sec
 
-### magics:magic_regive/21_eye（3）
+### magic:effection/11/passive（4）
 
-magic21_unlock_regive、magic21a_regive、magic21b_regive
+clue_detect、detect_notice、injury_calc、rc_insert
 
-### magics:magic_regive/22_red（3）
+### magic:effection/12/a（7）
 
-magic22_unlock_regive、magic22a_regive、magic22b_regive
+append、detect、fail、magic_a_chantover、magic_a_main、remove、return_mp
 
-### magics:magic_regive/23_reach（3）
+### magic:effection/12/b（4）
 
-magic23_unlock_regive、magic23a_regive、magic23b_regive
+deliver_start、magic_b_main、tellraw、tellraw_uuid_get
 
-### magics:magic_regive/24_portal（3）
+### magic:effection/12/c（7）
 
-magic24_unlock_regive、magic24a_regive、magic24b_regive
+anim、explore、fail、launch_macro、magic_c_main、test、tick
 
-### magics:magic_regive/2_doctor（3）
+### magic:effection/12/c/launch_anim（3）
 
-magic2_unlock_regive、magic2a_regive、magic2b_regive
+launch_start、summon_missle、tick
 
-### magics:magic_regive/3_hallucinate（3）
+### magic:effection/12/loop（1）
 
-magic3_unlock_regive、magic3a_regive、magic3b_regive
+magic_loop_start
 
-### magics:magic_regive/4_cat（3）
+### magic:effection/12/passive（4）
 
-magic4_unlock_regive、magic4a_regive、magic4b_regive
+check_time、deliver、item_init、second
 
-### magics:magic_regive/5_reflect（3）
+### magic:effection/12/passive/death_message（3）
 
-magic5_unlock_regive、magic5a_regive、magic5b_regive
+delay_deliver、instant_deliver、start
 
-### magics:magic_regive/6_listen（3）
+### magic:effection/13/a（7）
 
-magic6_unlock_regive、magic6a_regive、magic6b_regive
+bowsus_loop、bowsus_over、displacement_ptc、magic_a_main、onground_over、onground_ptc、onground_test
 
-### magics:magic_regive/7_fire_control（3）
+### magic:effection/13/b（4）
 
-magic7_unlock_regive、magic7a_regive、magic7b_regive
+b_over、b_start、b_switch、magic_b_main
 
-### magics:magic_regive/8_invisibility（4）
+### magic:effection/13/b/eff/1（9）
 
-magic8_unlock_regive、magic8a_regive、magic8b_regive、magic8c_regive
+arrow_crush、arrow_inground_test、damage_cast、enhanced_eff、loop、loop_eff、main、ptc、spread_macro
 
-### magics:magic_regive/9_turn（3）
+### magic:effection/13/b/eff/2（9）
 
-magic9_unlock_regive、magic9a_regive、magic9b_regive
+alive_timer、angle_test、arrow_eff、blind_eff、block_test、block_test_multi、enhanced_eff、main、rotation_recover
 
-### magics:scoreboard（1）
+### magic:effection/13/b/eff/3（3）
 
-score_init
+alive_timer、arrow_eff、main
 
-### magics:use/10_firework（3）
+### magic:effection/13/b/eff/4（3）
 
-magic10b_unlock、magic_10a_ask、magic_10b_ask
+damage_cast、enhanced_cast、main
 
-### magics:use/11_ash（3）
+### magic:effection/13/b/fail（2）
 
-magic11b_unlock、magic_11a_ask、magic_11b_ask
+mp_insufficient、unbowing
 
-### magics:use/12_charge（3）
+### magic:effection/13/b/title（4）
 
-magic12_unlock、magic_12a_ask、magic_12b_ask
+1_ice_rain、2_flash、3_speed、4_boom
 
-### magics:use/13_power（3）
+### magic:effection/13/c（5）
 
-magic13_unlock、magic_13a_ask、magic_13b_ask
+enchant_cast、levi_over、levi_sus_eff、magic_c_main、onground_test
 
-### magics:use/14_gravity_control（3）
+### magic:effection/13/loop（2）
 
-magic14_unlock、magic_14a_ask、magic_14b_ask
+magic_loop_start、passive_loop_1sec
 
-### magics:use/15_curse（3）
+### magic:effection/13/passive（2）
 
-magic15b_unlock、magic_15a_ask、magic_15b_ask
+arrowc_add、arrowcd_timer
 
-### magics:use/16_fly（3）
+### magic:effection/14/a（4）
 
-magic16b_unlock、magic_16a_ask、magic_16b_ask
+explode_dmg、magic_a_main、trident_explode、trident_flying
 
-### magics:use/17_vampire（3）
+### magic:effection/14/b（6）
 
-magic17_unlock、magic_17a_ask、magic_17b_ask
+eff、fail_no_pool、magic_b_chantover、magic_b_main、other_eff、self_eff
 
-### magics:use/18_spark（3）
+### magic:effection/14/c（7）
 
-magic18_unlock、magic_18a_ask、magic_18b_ask
+c_loop、c_over、c_result、magic_c_main、running、running_pool_summon、stun_other
 
-### magics:use/19_lantern（3）
+### magic:effection/14/c/result_eff（4）
 
-magic19_unlock、magic_19a_ask、magic_19b_ask
+result_lvl1、result_lvl2、result_lvl3、result_lvl4
 
-### magics:use/1_ice（3）
+### magic:effection/14/loop（2）
 
-magic1b_unlock、magic_1a_ask、magic_1b_ask
+magic_loop_start、passive_loop_10t
 
-### magics:use/20_ghost（3）
+### magic:effection/14/passive（3）
 
-magic20_unlock、magic_20a_ask、magic_20b_ask
+other_eff、pool_effect、pool_summon
 
-### magics:use/21_eye（3）
+### magic:effection/15/a（10）
 
-magic21_unlock、magic_21a_ask、magic_21b_ask
+attachment_cast、bypass_clear、c0_eff、c1_eff、draw_eff、draw_loop、draw_over、magic_a_main、magic_a_sneaking、projectile_bypass
 
-### magics:use/22_red（3）
+### magic:effection/15/a/bullet（4）
 
-magic22_unlock、magic_22a_ask、magic_22b_ask
+bullet_flying、bullet_inground、bullet_motion_act、flying_ptc
 
-### magics:use/23_reach（3）
+### magic:effection/15/a/bullet/summon（2）
 
-magic23_unlock、magic_23a_ask、magic_23b_ask
+bullet_motion_edit、bullet_summon
 
-### magics:use/24_portal（3）
+### magic:effection/15/b（2）
 
-magic24_unlock、magic_24a_ask、magic_24b_ask
+magic_b_chantover、magic_b_main
 
-### magics:use/2_doctor（3）
+### magic:effection/15/b/active_effs（2）
 
-magic2b_unlock、magic_2a_ask、magic_2b_ask
+nega_act、posi_act
 
-### magics:use/3_hallucinate（3）
+### magic:effection/15/c（6）
 
-magic3b_unlock、magic_3a_ask、magic_3b_ask
+hit_eff、magic_c_chantover、magic_c_main、ray_eff、ray_loop、ray_main
 
-### magics:use/4_cat（3）
+### magic:effection/15/c/ptc（1）
 
-magic4b_unlock、magic_4a_ask、magic_4b_ask
+triangle_ptc
 
-### magics:use/5_reflect（3）
+### magic:effection/15/loop（2）
 
-magic5b_unlock、magic_5a_ask、magic_5b_ask
+magic_loop_start、passive_loop_1sec
 
-### magics:use/6_listen（3）
+### magic:effection/15/passive（4）
 
-magic6_unlock、magic_6a_ask、magic_6b_ask
+attachment_clear、attachment_timer、pn_true_dmg、ptc_visible
 
-### magics:use/7_fire_control（3）
+### magic:effection/15/passive/attachment（4）
 
-magic7b_unlock、magic_7a、magic_7b
+cd_timer、clear_att、nega_att、posi_att
 
-### magics:use/8_invisibility（4）
+### magic:effection/15/passive/reaction（4）
 
-magic8b_unlock、magic_8a、magic_8b、magic_8c
+nn_eff、np_eff、pn_eff、pp_eff
 
-### magics:use/9_turn（3）
+### magic:effection/15/passive/switch（1）
 
-magic9b_unlock、magic_9a_ask、magic_9b_ask
+status_switch_check
+
+### magic:effection/2/a（9）
+
+craft_mistake、craft_mistake_schedule、magic_a_chantover、magic_a_enter、magic_a_leave、magic_a_leave_force、magic_a_main、photocraft_destroy、photocraft_noexist
+
+### magic:effection/2/a/tele（2）
+
+tele_enter、tele_leave
+
+### magic:effection/2/b（4）
+
+magic_b_chantover、magic_b_failed、magic_b_main、magic_b_title_back
+
+### magic:effection/2/b/photocraft（8）
+
+magic2b_corpse_cast、magic2b_corpse_summon、magic2b_mannequin、magic2b_numget、magic2b_photocraft、magic2b_player_cast、magic2b_rename、scale_synchronize
+
+### magic:effection/2/c（7）
+
+magic_c_backhp、magic_c_chantover、magic_c_dmg、magic_c_lookback、magic_c_main、no_object、object_dead
+
+### magic:effection/2/c/warn（2）
+
+magic2c_warn、warn_text
+
+### magic:effection/2/loop（4）
+
+in_photocraft、magic_loop_start、passive_loop_1sec、passive_loop_2sec
+
+### magic:effection/2/loop/ptc（2）
+
+other_player_ptc、self_ptc
+
+### magic:effection/3/a（2）
+
+magic_a_main、magic_a_speed_end
+
+### magic:effection/3/b（2）
+
+magic_b_chantover、magic_b_main
+
+### magic:effection/3/c（11）
+
+magic_c_chant_warn_loop、magic_c_chant_warn_loop_tick、magic_c_chantover、magic_c_clock_loop、magic_c_clock_loop_att、magic_c_clock_loop_att_reset、magic_c_clock_loop_particle、magic_c_clock_loop_tick、magic_c_clock_loop_tp_loop、magic_c_loop_tick_before、magic_c_main
+
+### magic:effection/3/loop（1）
+
+magic_loop_start
+
+### magic:effection/3/passive（10）
+
+magic3_ancher_loop、magic3_ancher_loop_tick、magic3_dodge、magic3_dodge_damage_taken、magic3_dodge_damage_taken_end、magic3_dodge_dmg、magic3_dodge_dmg_before、magic3_dodge_end、magic3_dodge_loop、magic3_dodge_loop_tick
+
+### magic:effection/4/a（4）
+
+magic_a_chantover、magic_a_main、trans_failed、trans_failed_multi
+
+### magic:effection/4/a/color（6）
+
+blue_trans、gold_trans、green_trans、purple_trans、red_trans、white_trans
+
+### magic:effection/4/b（13）
+
+alive_keep、broom_crush、broom_crush_ptc、broom_flying、broom_loop、broom_over、broom_ptc、crush_test、effect_other、effect_other_macro、effect_other_macro2、magic_b_broom、magic_b_main
+
+### magic:effection/4/c（2）
+
+magic_c_chantover、magic_c_main
+
+### magic:effection/4/c/i（7）
+
+bullet_crush、bullet_rotation、bullet_shot_loop、bullet_summon、loop_operation、stage1_loop、stage1_main
+
+### magic:effection/4/c/ii（7）
+
+bullet_crush、bullet_rotation、bullet_shot_loop、bullet_summon、loop_operation、stage2_loop、stage2_main
+
+### magic:effection/4/c/iii（12）
+
+marker_step、marker_step_over、marker_summon、ray_over、ray_ptc、ray_ptc_macro、ray_spawn_ptc、ray_sus_ptc、stage3_main、stage3_spawn_loop、stage3_sus_loop、stage3_sus_start
+
+### magic:effection/4/c/iii/dmg（4）
+
+spawn_dmg、spawn_dmg_macro、spawning_dmg、sus_dmg
+
+### magic:effection/4/c/iv（12）
+
+marker_step、marker_step_over、marker_summon、ray_over、ray_ptc、ray_ptc_macro、ray_spawn_ptc、ray_sus_ptc、stage4_main、stage4_spawn_loop、stage4_sus_loop、stage4_sus_start
+
+### magic:effection/4/c/iv/dmg（4）
+
+spawn_dmg、spawn_dmg_macro、spawning_dmg、sus_dmg
+
+### magic:effection/4/loop（2）
+
+magic_loop_start、passive_loop_1sec
+
+### magic:effection/4/passive（7）
+
+steal_cd_done、steal_cd_insufficient、steal_check、steal_failed_repo、steal_success_check、steal_success_check_macro、steal_success_repo
+
+### magic:effection/4/passive/steal（4）
+
+steal_main、stolen_check、stolen_eff、stolen_offhand
+
+### magic:effection/5/a（5）
+
+magic_a_end、magic_a_main、magic_a_second、magic_a_tick、on_ground
+
+### magic:effection/5/b（3）
+
+debug、magic_b_chantover、magic_b_main
+
+### magic:effection/5/b/gather_effect（3）
+
+core、gather_anim、gather_weapon
+
+### magic:effection/5/b/shoot（5）
+
+apply_effect、init、init_core、land、tick
+
+### magic:effection/5/c（3）
+
+create、magic_c_chantover、magic_c_main
+
+### magic:effection/5/c/in_domain（5）
+
+detect、domain_end、leave、main、tick
+
+### magic:effection/5/c/test（1）
+
+main
+
+### magic:effection/5/loop（1）
+
+magic_loop_start
+
+### magic:effection/5/passive（1）
+
+fall_distance
+
+### magic:effection/5/passive/chaos（4）
+
+apply、random_moving、remove、tick
+
+### magic:effection/6/a（4）
+
+connect_ask、connect_check、magic_a_main、magic_a_return
+
+### magic:effection/6/a/ask（3）
+
+connect_accept、connect_assign、connect_deny
+
+### magic:effection/6/b（7）
+
+cantabile_repo、cantabile_repo1、connect_mp_regen、magic_b_chantover、magic_b_main、portamento_repo、portamento_repo1
+
+### magic:effection/6/b/arias（8）
+
+bravura、bravura_plus、cantabile、cantabile_plus、parlante、parlante_plus、portamento、portamento_plus
+
+### magic:effection/6/c（4）
+
+eff_macro、magic_c_chantover、magic_c_main、magic_c_return
+
+### magic:effection/6/loop（2）
+
+magic_loop_start、passive_loop_1sec
+
+### magic:effection/6/passive（2）
+
+m6_disconnect、m6_mp_share
+
+### magic:effection/7/a（2）
+
+anchor_assign、magic_a_main
+
+### magic:effection/7/a/sneaking（3）
+
+anchor_recycle、anchor_recycle_player、sneaking_eff
+
+### magic:effection/7/b（4）
+
+bullet_loop、fire_ptc、magic_b_main、magic_b_main_sneaking
+
+### magic:effection/7/b/witchprog（2）
+
+anchor_summon、anchor_summon_sneaking
+
+### magic:effection/7/c（13）
+
+anchor_eff、magic_c_main、main0_select、main_cancel、main_stage0、main_stage1、player_eff、player_eff_delay、player_eff_delay1、player_eff_delay2、select_failed、self_eff、temp_active_ptc
+
+### magic:effection/7/loop（2）
+
+magic_loop_start、passive_loop_2sec
+
+### magic:effection/7/passive（5）
+
+attack_shock、polarity_switch、polarity_switch_passive、switch_n、switch_p
+
+### magic:effection/7/passive/electromagnetic_anchor（4）
+
+nega_init、negative_summon、posi_init、positive_summon
+
+### magic:effection/7/passive/magnetic（13）
+
+anchor_active、anchor_active_crush、anchor_active_crush_test、anchor_active_loop、anchor_eff、magnetic_main、motion_minus、motion_plus、motion_scale、orin_active、player_eff、player_eff_macro、pos_get
+
+### magic:effection/8/a（3）
+
+magic_a_chantover、magic_a_main、player_effect
+
+### magic:effection/8/b（5）
+
+magic_b_main、nightmare_entity_killed、nightmare_entity_target、nightmare_entity_tick、nightmare_summon
+
+### magic:effection/8/c（8）
+
+heartbeat_1、heartbeat_1.5、heartbeat_1.5_2、magic_c_chantover、magic_c_main、nightmare_realm_return、nightmare_realm_return_macro、wreckage_shadow_stun
+
+### magic:effection/8/loop（6）
+
+magic_loop_start、nightmare_entity_1t、nightmare_realm_1t、nightmare_realm_20t、nightmare_realm_40t、temp_witch_prog_200t
+
+### magic:effection/8/passive（1）
+
+m8_attribute_macro
+
+### magic:effection/9/a（5）
+
+magic_a_chantover、magic_a_main、player_effect、regeneration_macro、witchprog_glimpse
+
+### magic:effection/9/b（6）
+
+heal、magic_b_chantover、magic_b_main、magic_circle_judge、magic_circle_pulse、regeneration_macro
+
+### magic:effection/9/c（2）
+
+magic_c_main、magic_circle_vicious
+
+### magic:effection/9/loop（4）
+
+kindness_600t、magic_circle_1t、magic_circle_40t、magic_loop_start
+
+### magic:effection/template/a（1）
+
+magic_a_main
+
+### magic:effection/template/b（1）
+
+magic_b_main
+
+### magic:effection/template/c（1）
+
+magic_c_main
+
+### magic:effection/template/loop（1）
+
+magic_loop_start
+
+### magic:give/1（3）
+
+magic_a、magic_b、magic_c
+
+### magic:give/10（3）
+
+magic_a、magic_b、magic_c
+
+### magic:give/10000（3）
+
+magic_a、magic_b、magic_c
+
+### magic:give/10001（3）
+
+magic_a、magic_b、magic_c
+
+### magic:give/11（3）
+
+magic_a、magic_b、magic_c
+
+### magic:give/12（3）
+
+magic_a、magic_b、magic_c
+
+### magic:give/13（3）
+
+magic_a、magic_b、magic_c
+
+### magic:give/13/arrow（2）
+
+arrow_cast、arrowc_get
+
+### magic:give/13/bow（3）
+
+bow_cast、bow_give、sustime_get
+
+### magic:give/14（3）
+
+magic_a、magic_b、magic_c
+
+### magic:give/15（3）
+
+magic_a、magic_b、magic_c
+
+### magic:give/16（3）
+
+magic_a、magic_b、magic_c
+
+### magic:give/2（3）
+
+magic_a、magic_b、magic_c
+
+### magic:give/3（3）
+
+magic_a、magic_b、magic_c
+
+### magic:give/4（3）
+
+magic_a、magic_b、magic_c
+
+### magic:give/5（3）
+
+magic_a、magic_b、magic_c
+
+### magic:give/6（3）
+
+magic_a、magic_b、magic_c
+
+### magic:give/7（3）
+
+magic_a、magic_b、magic_c
+
+### magic:give/8（4）
+
+magic_a、magic_b、magic_c、shadow_wreckage
+
+### magic:give/9（3）
+
+magic_a、magic_b、magic_c
+
+### magic:give/unlock（1）
+
+magic_unlock_prop
+
+### magic:magic_loop_start（3）
+
+magic_loop_total、magic_loop_total_loop、magic_loop_total_macro
+
+## props_skadi
+
+### props_skadi:（3）
+
+break_test、props_reset、props_tick
+
+### props_skadi:break_give（1）
+
+destructive_ai_break
+
+### props_skadi:effection/common/angle_grinder（6）
+
+angle_grinder_hold、angle_grinder_used、mainhand、offhand、probability_calculate、probability_calculate_iteration
+
+### props_skadi:effection/common/candle（1）
+
+candle_used
+
+### props_skadi:effection/common/contagious_crystal（3）
+
+contagious_crystal_used、mainhand、offhand
+
+### props_skadi:effection/common/creative_ai（6）
+
+creative_ai_destroy、creative_ai_evil、creative_ai_kill、creative_ai_regular、creative_ai_used、creative_ai_warn
+
+### props_skadi:effection/common/crossbow（2）
+
+crossbow_use、crossbow_victim
+
+### props_skadi:effection/common/duplicator（3）
+
+duplicator_used、mainhand、offhand
+
+### props_skadi:effection/common/dynamic_auxiliary_device（2）
+
+dynamic_auxiliary_device_tick、dynamic_auxiliary_device_used
+
+### props_skadi:effection/common/empty_matchbox（1）
+
+empty_matchbox_used
+
+### props_skadi:effection/common/ethanol（4）
+
+ethanol_cloud_replace、ethanol_cloud_tick、ethanol_loop_1t、ethanol_used
+
+### props_skadi:effection/common/extended_handle（3）
+
+extended_handle_used、mainhand、offhand
+
+### props_skadi:effection/common/gasoline（3）
+
+gasoline_used、mainhand、offhand
+
+### props_skadi:effection/common/grindstone（6）
+
+grindstone_hold、grindstone_used、mainhand、offhand、probability_calculate、probability_calculate_iteration
+
+### props_skadi:effection/common/infinite_book（6）
+
+infinite_book_regular、infinite_book_special、infinite_book_special_20t、infinite_book_special_tick、infinite_book_used、infinite_book_used_2t
+
+### props_skadi:effection/common/infinite_book/overwhelm（51）
+
+1、10、11、12、13、14、15、16、17、18、19、2、20、21、22、23、24、25、26、27、28、29、3、30、31、32、33、34、35、36、37、38、39、4、40、41、42、43、44、45、46、47、48、49、5、50、6、7、8、9、formula_macro
+
+### props_skadi:effection/common/match（3）
+
+match_marker_loop_1t、match_marker_tick、match_used
+
+### props_skadi:effection/common/matchbox（1）
+
+matchbox_used
+
+### props_skadi:effection/common/mirror_shard（3）
+
+mirror_shard_additional_sharp、mirror_shard_damage_check、mirror_shard_used
+
+### props_skadi:effection/common/painkiller（2）
+
+painkiller_addiction_tick、painkiller_used
+
+### props_skadi:effection/common/projector（3）
+
+mainhand、offhand、projector_used
+
+### props_skadi:effection/common/rapier（7）
+
+rapier_block_success、rapier_block_tick、rapier_hold_charge、rapier_hold_shift、rapier_hold_tick、rapier_lunge_hit、rapier_used
+
+### props_skadi:effection/common/sandpaper（6）
+
+mainhand、offhand、probability_calculate、probability_calculate_iteration、sandpaper_hold、sandpaper_used
+
+### props_skadi:effection/common/shadow_dye（3）
+
+mainhand、offhand、shadow_dye_used
+
+### props_skadi:effection/common/simple_explosive（3）
+
+simple_explosive_loop_1t、simple_explosive_tick、simple_explosive_used
+
+### props_skadi:effection/common/simple_molotov（3）
+
+simple_molotov_cloud_replace、simple_molotov_loop_1t、simple_molotov_used
+
+### props_skadi:effection/common/wind_charge（3）
+
+mainhand、offhand、wind_charge_used
+
+### props_skadi:effection/unique/incorporeity（3）
+
+incorporeity_damage、incorporeity_tick、incorporeity_used
+
+### props_skadi:effection/unique/nnk_rifle（11）
+
+nnk_fire、nnk_fire_deplete、nnk_rifie_fire_macro、nnk_rifle_bullet_damage、nnk_rifle_bullet_damage_macro、nnk_rifle_bullet_flying、nnk_rifle_bullet_recursion、nnk_rifle_headshot、nnk_rifle_hitbox_check、nnk_rifle_hold_tick、nnk_rifle_used
+
+### props_skadi:effection/unique/pharmacy_encyclopedia（3）
+
+mainhand、offhand、pharmacy_encyclopedia_used
+
+### props_skadi:give/common/blue（14）
+
+copper_dagger、crossbow、empty_matchbox、kitchen_knife、knuckles、match、matchbox、painkiller、prussian_blue、red_phosphorus、sandpaper、shovel、simple_molotov、torch
+
+### props_skadi:give/common/gold（11）
+
+angle_grinder、black_shard、dagger、dynamic_auxiliary_device、eternal_night、fire_spear、gasoline、lance、shadow_dye、steel、wind_charge
+
+### props_skadi:give/common/green（5）
+
+baseball_bat、burning_candle、candle、ethanol、flint
+
+### props_skadi:give/common/purple（14）
+
+burn_stick、creative_ai、crude_potassium_cyanide、electric_guitar、extended_handle、foil、grindstone、infinite_book、mirror_shard、projector、shadow_daggers、simple_explosive、simple_short_spear、sus_prussian_blue
+
+### props_skadi:give/common/red（8）
+
+contagious_crystal、dark_art、destructive_ai、duplicator、kikai_no_tsubasa、rapier、starless_night、testify
+
+### props_skadi:give/common/white/trash（20）
+
+black_pearl、book、bottle、broken_gauge、broken_plate、burnt_paper、chainmail_armor、chessboard、cloth、comic、diamond、expired_glue、failed_sculpture、grass、new_syringe、photo、ruler、strange_paper、toothpaste、tore_paper
+
+### props_skadi:give/unique/egg（1）
+
+egg
+
+### props_skadi:give/unique/incorporeity（1）
+
+incorporeity
+
+### props_skadi:give/unique/nnk_rifle（1）
+
+nnk_rifle
+
+### props_skadi:give/unique/pharmacy_encyclopedia（1）
+
+pharmacy_encyclopedia
+
+### props_skadi:regive/common/angle_grinder（5）
+
+angle_grinder_mainhand、angle_grinder_offhand、regive_mainhand、regive_offhand、uncharged_angle_grinder
+
+### props_skadi:regive/common/creative_ai（2）
+
+mainhand、offhand
+
+### props_skadi:regive/common/dark_art（2）
+
+mainhand、offhand
+
+### props_skadi:regive/common/destructive_ai（2）
+
+mainhand、offhand
+
+### props_skadi:regive/common/dynamic_auxiliary_device（2）
+
+mainhand、offhand
+
+### props_skadi:regive/common/grindstone（4）
+
+grindstone_mainhand、grindstone_offhand、regive_mainhand、regive_offhand
+
+### props_skadi:regive/common/rapier（4）
+
+data_recover_mainhand、data_recover_offhand、mainhand、offhand
+
+### props_skadi:regive/common/sandpaper（4）
+
+regive_mainhand、regive_offhand、sandpaper_mainhand、sandpaper_offhand
+
+### props_skadi:regive/unique/nnk_rifle（4）
+
+data_recover_mainhand、data_recover_offhand、mainhand、offhand
+
+### props_skadi:regive/unique/pharmacy_encyclopedia（2）
+
+mainhand、offhand
+
+### props_skadi:scoreboard（1）
+
+scoreboard_init
 
 ## props_tiroaw
 
-### props_tiroaw:（3）
+### props_tiroaw:（4）
 
-break_test、props_tick、reset
+break_test、init、props_tick、reset
 
 ### props_tiroaw:api/drop_item（2）
 
@@ -1193,9 +2084,9 @@ data_get、front_attack、search
 
 detect
 
-### props_tiroaw:asks/common/defensive_matrix（1）
+### props_tiroaw:asks/common/defensive_matrix（4）
 
-using
+attribute、be_attack、search、using
 
 ### props_tiroaw:asks/common/energy_crystal（1）
 
@@ -1255,7 +2146,7 @@ blowing、cherry_rain、immolate、rebrith、rebrith_done
 
 ### props_tiroaw:effection/defensive_matrix（6）
 
-activatied、clear_test、mainhand、mateix_kill、matrix_clear、offhand
+damage、detect、detect_macro、stop、tp、weapon_damage
 
 ### props_tiroaw:effection/deny（1）
 
@@ -1269,13 +2160,21 @@ mainhand、offhand
 
 dust_effect、fire_effect
 
+### props_tiroaw:effection/lancet（4）
+
+attack、interaction、search、use
+
+### props_tiroaw:effection/lancet/type（5）
+
+1、2、3、4、5
+
 ### props_tiroaw:effection/luminol（2）
 
 effect、remove_detect
 
-### props_tiroaw:effection/medical_props（3）
+### props_tiroaw:effection/medical_props（4）
 
-bandage、medical_kit、tourniquet
+bandage、hyacinth、medical_kit、tourniquet
 
 ### props_tiroaw:effection/prison_warden（7）
 
@@ -1317,9 +2216,9 @@ binding、tp、tp_finish
 
 cry、loss_effect、normal_umbrella
 
-### props_tiroaw:give/common/blue（7）
+### props_tiroaw:give/common/blue（8）
 
-burn_stick、cue、grilled_orange、luminol、medical_kit、orange、simple_short_spear
+burn_stick、cue、grilled_orange、lancet、luminol、orange、placeholder、simple_short_spear
 
 ### props_tiroaw:give/common/green（6）
 
@@ -1333,9 +2232,9 @@ dagger、life_crtstal
 
 scarecrow、standing
 
-### props_tiroaw:give/common/purple（2）
+### props_tiroaw:give/common/purple（4）
 
-repair_agent、tourniquet
+hyacinth、medical_kit、repair_agent、tourniquet
 
 ### props_tiroaw:give/common/purple/umbrella（3）
 
@@ -1591,13 +2490,29 @@ attributes_add、reset、score_init
 
 props_tick
 
-### minigames:mini6/interaction_props/crossbow（9）
+### minigames:mini6/interaction_props/crossbow（12）
 
-ak47_use、aug_use、m1014_use、m14_use、m4a1s_use、mk47_use、mp9_use、uzi_use、vector_use
+725_use、ak47_use、aug_use、m1014_use、m14_use、m4a1s_use、mk47_use、mp9_use、s12k_use、sawoff_use、uzi_use、vector_use
 
-### minigames:mini6/interaction_props/magazine（5）
+### minigames:mini6/interaction_props/give/crossbow/blue（2）
 
-45_use、9x19_use、ak_use、ar_use、m62_use
+m1014、uzi
+
+### minigames:mini6/interaction_props/give/crossbow/gold（4）
+
+m14、mk47、scarh、vector
+
+### minigames:mini6/interaction_props/give/crossbow/purple（7）
+
+725、ak47、aug、m4a1、mp9、s12k、sawoff
+
+### minigames:mini6/interaction_props/give/magazine（2）
+
+ak、ar
+
+### minigames:mini6/interaction_props/magazine（6）
+
+12gauge_use、45_use、9x19_use、ak_use、ar_use、m62_use
 
 ### minigames:mini6/main（2）
 
@@ -1606,6 +2521,244 @@ eliminate、game_process
 ### minigames:mini6/main/game_end（3）
 
 g5_end1、g5_end2、g5game_end
+
+## props
+
+### props:（5）
+
+break_test、check_hand、props_reset、props_sec、props_tick
+
+### props:asks/common（26）
+
+activated_scroll、bleed_katana_ask、broom、check_move、conch、crystalball、damage_potion、deathbook、doll、enable_move、lantern_off、lantern_on、last_rope、main_broom、mirror、off_broom、pendant、rope、rope_sound、scroll、sculpture、sparklingwater、tarot、treatment_potion、unknown_potion、written_book
+
+### props:asks/common/medicine（1）
+
+burn_ointment_ask
+
+### props:asks/unique（4）
+
+13、simple_spear、xixi、xixixi
+
+### props:break_give（1）
+
+foil_break
+
+### props:dead_test（3）
+
+prop_dead_test、undead_begin、undead_effect
+
+### props:dead_test/compass（2）
+
+check_compass、compass
+
+### props:dead_test/doll（3）
+
+check_doll、doll、doll_main
+
+### props:dead_test/tarot（1）
+
+tarot
+
+### props:effection/common/bleed_katana（2）
+
+bleed_katana_modifier、bleed_katana_modifier_off
+
+### props:effection/common/landmine（2）
+
+landmine_boom、summon_landmine
+
+### props:effection/common/notebook（5）
+
+book_particle、booksaving、delete_book、give_motion、save_book
+
+### props:effection/common/notebook/written_book（5）
+
+book_giver、book_test、give_written_book、modify_book、random_book
+
+### props:effection/common/potion（7）
+
+potion1、potion2、potion3、potion4、potion4_tick、potion5、potion6
+
+### props:effection/common/scroll（17）
+
+activated_scroll_effect、break_scroll、check_color、check_note_color、game_color_check、game_player_check、give_activated_scroll、give_motion、round_init、round_start、round_win、scroll_escape、scroll_particle、scroll_use_check、show_notecolor、summon_portal、transport_scroll
+
+### props:effection/common/tarot（2）
+
+get_damage、tarot
+
+### props:effection/common/tarot/tarot_effection（9）
+
+tarot1、tarot2、tarot3、tarot4、tarot5、tarot6、tarot7、tarot8、tarot_effect
+
+### props:effection/common/unknown_potion（1）
+
+potion_random
+
+### props:give/common/bleed_katana（1）
+
+bleed_katana
+
+### props:give/common/broom（1）
+
+broom
+
+### props:give/common/brush（1）
+
+brush
+
+### props:give/common/burn_ointment（1）
+
+burn_ointment
+
+### props:give/common/compass（1）
+
+compass
+
+### props:give/common/conch（1）
+
+conch
+
+### props:give/common/crystalball（1）
+
+crystalball
+
+### props:give/common/deathbook（1）
+
+deathbook
+
+### props:give/common/doll（1）
+
+doll
+
+### props:give/common/katana（1）
+
+katana
+
+### props:give/common/landmine（1）
+
+landmine
+
+### props:give/common/lantern（2）
+
+lantern_off、lantern_on
+
+### props:give/common/mirror（1）
+
+mirror
+
+### props:give/common/notebook（2）
+
+book、written_book
+
+### props:give/common/pendant（1）
+
+pendant
+
+### props:give/common/potion（8）
+
+blindness_potion、damage_potion、health_boost_potion、invisibility_potion、nausea_potion、poison_potion、saturation_potion、treatment_potion
+
+### props:give/common/rope（1）
+
+rope
+
+### props:give/common/scroll（2）
+
+activated_scroll、scroll
+
+### props:give/common/sculpture（1）
+
+sculpture
+
+### props:give/common/soap（1）
+
+soap
+
+### props:give/common/sparklingwater（1）
+
+sparklingwater
+
+### props:give/common/stick（1）
+
+stick
+
+### props:give/common/tarot（1）
+
+tarot
+
+### props:give/common/unknown_potion（1）
+
+unknown_potion
+
+### props:give/common/unknown_potion/potion/broken（1）
+
+potion
+
+### props:give/common/unknown_potion/potion/clear（6）
+
+potion1、potion2、potion3、potion4、potion5、potion6
+
+### props:give/unique/13（1）
+
+13
+
+### props:give/unique/crossbow（3）
+
+arrow、arrow_13、crossbow
+
+### props:give/unique/simple_spear（4）
+
+broken_simple_spear、hairband、scabbard、simple_spear
+
+### props:regive/common/broom（5）
+
+broom、broom_fall_apart、give_broom、main_broom、off_broom
+
+### props:regive/common/crystalball（2）
+
+crystalball、regive_crystalball
+
+### props:regive/common/deathbook（4）
+
+book_kill、clear_deathbook、dead_stat_set、deathbook
+
+### props:regive/common/doll（4）
+
+clear_doll、doll、get_name、give_doll
+
+### props:regive/common/katana（1）
+
+katana
+
+### props:regive/common/lantern（3）
+
+damage_mainhand、damage_offhand、lantern_damage
+
+### props:regive/common/lantern/off（4）
+
+give_mainhand、give_offhand、lantern_mainhand、lantern_offhand
+
+### props:regive/common/lantern/on（4）
+
+give_mainhand、give_offhand、lantern_mainhand、lantern_offhand
+
+### props:regive/common/rope（4）
+
+give_main_rope、give_off_rope、main_rope、off_rope
+
+### props:regive/common/sculpture（4）
+
+give_sculpture、regive_sculpture、sculpture、sculpture_break
+
+### props:regive/common/tarot（3）
+
+give_tarot、regive_tarot、tarot
+
+### props:scoreboard（1）
+
+scoreboard_init
 
 ## tasks
 
@@ -1777,9 +2930,9 @@ daily_task_start、task_assign、task_end、task_minus、task_msg、task_reset�
 
 bossbar_cast、bossbar_set
 
-### tasks:task_frame/exitprog（2）
+### tasks:task_frame/exitprog（5）
 
-add、set
+add、exitprog_down、exitprog_up、set、update
 
 ### tasks:task_frame/fail_punish（1）
 
@@ -1809,333 +2962,183 @@ accomplice_tips、general_tips、killer_majo_tips、majo_tips、reserve_majo_tip
 
 item、map、other
 
-## props
+### tasks:task_frame/weapon_point（1）
 
-### props:（5）
+reward
 
-break_test、check_hand、props_reset、props_sec、props_tick
+## props_myc
 
-### props:asks/common（23）
-
-activated_scroll、broom、check_move、conch、crystalball、damage_potion、deathbook、doll、enable_move、lantern_off、lantern_on、last_rope、main_broom、mirror、off_broom、pendant、rope、rope_sound、scroll、sculpture、sparklingwater、tarot、treatment_potion
-
-### props:asks/unique（3）
-
-13、crossbow_shot、simple_spear
-
-### props:break_give（1）
-
-foil_break
-
-### props:dead_test（3）
-
-prop_dead_test、undead_begin、undead_effect
-
-### props:dead_test/compass（2）
-
-check_compass、compass
-
-### props:dead_test/doll（3）
-
-check_doll、doll、doll_main
-
-### props:dead_test/tarot（1）
-
-tarot
-
-### props:effection/common/landmine（2）
-
-landmine_boom、summon_landmine
-
-### props:effection/common/notebook（5）
-
-book_particle、booksaving、delete_book、give_motion、save_book
-
-### props:effection/common/notebook/written_book（4）
-
-book_giver、give_written_book、modify_book、random_book
-
-### props:effection/common/scroll（17）
-
-activated_scroll_effect、break_scroll、check_color、check_note_color、game_color_check、game_player_check、give_activated_scroll、give_motion、round_init、round_start、round_win、scroll_escape、scroll_particle、scroll_use_check、show_notecolor、summon_portal、transport_scroll
-
-### props:effection/common/tarot（2）
-
-get_damage、tarot
-
-### props:effection/common/tarot/tarot_effection（9）
-
-tarot1、tarot2、tarot3、tarot4、tarot5、tarot6、tarot7、tarot8、tarot_effect
-
-### props:give/common/broom（1）
-
-broom
-
-### props:give/common/brush（1）
-
-brush
-
-### props:give/common/compass（1）
-
-compass
-
-### props:give/common/conch（1）
-
-conch
-
-### props:give/common/crystalball（1）
-
-crystalball
-
-### props:give/common/deathbook（1）
-
-deathbook
-
-### props:give/common/doll（1）
-
-doll
-
-### props:give/common/katana（1）
-
-katana
-
-### props:give/common/landmine（1）
-
-landmine
-
-### props:give/common/lantern（2）
-
-lantern_off、lantern_on
-
-### props:give/common/mirror（1）
-
-mirror
-
-### props:give/common/notebook（1）
-
-book
-
-### props:give/common/pendant（1）
-
-pendant
-
-### props:give/common/potion（8）
-
-blindness_potion、damage_potion、health_boost_potion、invisibility_potion、nausea_potion、poison_potion、saturation_potion、treatment_potion
-
-### props:give/common/rope（1）
-
-rope
-
-### props:give/common/scroll（2）
-
-activated_scroll、scroll
-
-### props:give/common/sculpture（1）
-
-sculpture
-
-### props:give/common/soap（1）
-
-soap
-
-### props:give/common/sparklingwater（1）
-
-sparklingwater
-
-### props:give/common/stick（1）
-
-stick
-
-### props:give/common/tarot（1）
-
-tarot
-
-### props:give/unique/13（1）
-
-13
-
-### props:give/unique/crossbow（3）
-
-arrow、arrow_13、crossbow
-
-### props:give/unique/simple_spear（5）
-
-broken_simple_spear、foil、hairband、scabbard、simple_spear
-
-### props:regive/common/broom（5）
-
-broom、broom_fall_apart、give_broom、main_broom、off_broom
-
-### props:regive/common/crystalball（2）
-
-crystalball、regive_crystalball
-
-### props:regive/common/deathbook（3）
-
-book_kill、clear_deathbook、deathbook
-
-### props:regive/common/doll（4）
-
-clear_doll、doll、get_name、give_doll
-
-### props:regive/common/katana（1）
-
-katana
-
-### props:regive/common/lantern（3）
-
-damage_mainhand、damage_offhand、lantern_damage
-
-### props:regive/common/lantern/off（4）
-
-give_mainhand、give_offhand、lantern_mainhand、lantern_offhand
-
-### props:regive/common/lantern/on（4）
-
-give_mainhand、give_offhand、lantern_mainhand、lantern_offhand
-
-### props:regive/common/rope（4）
-
-give_main_rope、give_off_rope、main_rope、off_rope
-
-### props:regive/common/sculpture（4）
-
-give_sculpture、regive_sculpture、sculpture、sculpture_break
-
-### props:regive/common/tarot（3）
-
-give_tarot、regive_tarot、tarot
-
-### props:scoreboard（1）
-
-scoreboard_init
-
-## props_skadi
-
-### props_skadi:（3）
+### props_myc:（3）
 
 break_test、props_reset、props_tick
 
-### props_skadi:break_give（1）
+### props_myc:asks/common（2）
 
-destructive_ai_break
+38magnum、detector
 
-### props_skadi:effection/common/candle（1）
+### props_myc:asks/unique（2）
 
-candle_used
+ceremonial、realgun
 
-### props_skadi:effection/common/creative_ai（6）
+### props_myc:break_give（8）
 
-creative_ai_destroy、creative_ai_evil、creative_ai_kill、creative_ai_regular、creative_ai_used、creative_ai_warn
+branch_break、candlestand_break、carbonized_brick_break、chisel_break、fireaxe_break、flowerpot_break、syringe_use、train_sword_break
 
-### props_skadi:effection/common/dynamic_auxiliary_device（2）
-
-dynamic_auxiliary_device_tick、dynamic_auxiliary_device_used
-
-### props_skadi:effection/common/empty_matchbox（1）
-
-empty_matchbox_used
-
-### props_skadi:effection/common/ethanol（3）
-
-ethanol_cloud_replace、ethanol_cloud_tick、ethanol_used
-
-### props_skadi:effection/common/infinite_book（6）
-
-infinite_book_regular、infinite_book_special、infinite_book_special_20t、infinite_book_special_tick、infinite_book_used、infinite_book_used_2t
-
-### props_skadi:effection/common/infinite_book/overwhelm（51）
-
-1、10、11、12、13、14、15、16、17、18、19、2、20、21、22、23、24、25、26、27、28、29、3、30、31、32、33、34、35、36、37、38、39、4、40、41、42、43、44、45、46、47、48、49、5、50、6、7、8、9、formula_macro
-
-### props_skadi:effection/common/match（2）
-
-match_marker_tick、match_used
-
-### props_skadi:effection/common/matchbox（1）
-
-matchbox_used
-
-### props_skadi:effection/common/mirror_shard（3）
-
-mirror_shard_additional_sharp、mirror_shard_damage_check、mirror_shard_used
-
-### props_skadi:effection/common/painkiller（2）
-
-painkiller_addiction_tick、painkiller_used
-
-### props_skadi:effection/common/rapier（7）
-
-rapier_block_success、rapier_block_tick、rapier_hold_charge、rapier_hold_shift、rapier_hold_tick、rapier_lunge_hit、rapier_used
-
-### props_skadi:effection/common/simple_explosive（2）
-
-simple_explosive_tick、simple_explosive_used
-
-### props_skadi:effection/common/simple_molotov（2）
-
-simple_molotov_cloud_replace、simple_molotov_used
-
-### props_skadi:effection/unique/incorporeity（3）
-
-incorporeity_damage、incorporeity_tick、incorporeity_used
-
-### props_skadi:effection/unique/nnk_rifle（10）
-
-nnk_fire、nnk_rifie_fire_macro、nnk_rifle_bullet_damage、nnk_rifle_bullet_damage_macro、nnk_rifle_bullet_flying、nnk_rifle_bullet_recursion、nnk_rifle_headshot、nnk_rifle_hitbox_check、nnk_rifle_hold_tick、nnk_rifle_used
-
-### props_skadi:give/common/blue（8）
-
-copper_dagger、empty_matchbox、match、matchbox、painkiller、prussian_blue、red_phosphorus、simple_molotov
-
-### props_skadi:give/common/gold（2）
-
-dynamic_auxiliary_device、holy_mantle
-
-### props_skadi:give/common/green（3）
-
-burning_candle、candle、ethanol
-
-### props_skadi:give/common/purple（6）
-
-creative_ai、crude_potassium_cyanide、infinite_book、mirror_shard、simple_explosive、sus_prussian_blue
-
-### props_skadi:give/common/red（1）
-
-rapier
-
-### props_skadi:give/unique/incorporeity（1）
-
-incorporeity
-
-### props_skadi:give/unique/nnk_rifle（1）
-
-nnk_rifle
-
-### props_skadi:regive/common/creative_ai（2）
+### props_myc:effection/common/38magnum（2）
 
 mainhand、offhand
 
-### props_skadi:regive/common/destructive_ai（2）
+### props_myc:effection/common/cloth_bundle（4）
+
+cloth_bundle_main、common_assign、spec_assign、worn_assign
+
+### props_myc:effection/common/detector（6）
+
+damage_effect_main、damage_effect_off、detector_check、report、report_empty、ringing
+
+### props_myc:effection/common/electric_grenade（9）
+
+grenade_act、grenade_boom、grenade_boom_cycle、grenade_minus、grenade_minus_warm、grenade_ready_boom、grenade_sound_minus、grenade_warm、grenade_warm_sound_minus
+
+### props_myc:effection/common/eye_crystal（1）
+
+eye_crystal
+
+### props_myc:effection/common/hemostatic_cotton（4）
+
+cotton_regive、hemostatic_failed、hemostatic_main、hemostatic_no_scar
+
+### props_myc:effection/common/machine_splint（1）
+
+splint_main
+
+### props_myc:effection/common/nightmare_pendant（7）
+
+cast_effect、cast_effect_macro、choose_msg、choose_progress、morning_effect、night_effect、used_ask
+
+### props_myc:effection/common/nightmare_pendant/fail_repos（1）
+
+in_status
+
+### props_myc:effection/common/syringe_lkn1r（1）
+
+lkn1r_ask
+
+### props_myc:effection/common/syringe_lkn2r（1）
+
+lkn2r_ask
+
+### props_myc:effection/common/syringe_majo（3）
+
+syringe_majo、syringe_majo_minus、syringe_majo_timeout
+
+### props_myc:effection/common/syringe_shrink（3）
+
+shrink_ask、shrink_minus、shrink_timeout
+
+### props_myc:effection/common/ticl4（5）
+
+ticl4_crush、ticl4_inground_test、ticl4_pool、ticl4_pool_effect、ticl4_used
+
+### props_myc:effection/unique/ceremonial（3）
+
+ceremonial_actived、ceremonial_minus、ceremonial_unlock
+
+### props_myc:effection/unique/realgun（2）
 
 mainhand、offhand
 
-### props_skadi:regive/common/dynamic_auxiliary_device（2）
+### props_myc:give/1th/gold（3）
 
-mainhand、offhand
+gazhi、strider_jiao、trap_mine
 
-### props_skadi:regive/common/rapier（2）
+### props_myc:give/common/blue（6）
 
-mainhand、offhand
+adrenaline、carbonized_brick、medical_bundle、medicine_wart、syringe_lkn、syringe_lkq
 
-### props_skadi:regive/unique/nnk_rifle（2）
+### props_myc:give/common/gold（4）
 
-mainhand、offhand
+detector、syringe_jjh、syringe_lkq、syringe_shrink
 
-### props_skadi:scoreboard（1）
+### props_myc:give/common/gold/38magnum（1）
+
+38magnum
+
+### props_myc:give/common/gold/electric_grenade（2）
+
+electric_grenade、electric_grenade_warm
+
+### props_myc:give/common/gold/nightmare_pendant（1）
+
+nightmare_pendant
+
+### props_myc:give/common/green（4）
+
+apap、candlestand、chisel、hemostatic_cotton
+
+### props_myc:give/common/green/cloth_bundle（1）
+
+cloth_bundle
+
+### props_myc:give/common/green/cloth_bundle/clothes/common（4）
+
+common_boots、common_chestplate、common_helmet、common_leggings
+
+### props_myc:give/common/green/cloth_bundle/clothes/spec/chest（4）
+
+emma、hanna、hiro、sherry
+
+### props_myc:give/common/green/cloth_bundle/clothes/worn（4）
+
+worn_boots、worn_chestplate、worn_helmet、worn_leggings
+
+### props_myc:give/common/purple（9）
+
+adrenaline_pro、eye_crystal、fireaxe、machine_splint、syringe_jlz、syringe_lkn、syringe_lkq、ticl4、train_sword
+
+### props_myc:give/common/red（1）
+
+syringe_majo
+
+### props_myc:give/common/white（2）
+
+branch、flowerpot
+
+### props_myc:give/unique/ceremonial_sword（3）
+
+cere_actived_give、ceremonial_give、ceremonial_give_macro
+
+### props_myc:give/unique/real_gun（1）
+
+realgun_give
+
+### props_myc:regive/common/detector（4）
+
+damage_operation、detector_failed_regive、detector_regive、failed_cast
+
+### props_myc:regive/common/detector/regives（4）
+
+failed_main、failed_off、used_main、used_off
+
+### props_myc:regive/common/electric_grenade（2）
+
+electric_grenade、electric_grenade_warm
+
+### props_myc:regive/unique/ceremonial（3）
+
+ceremonial_actived_regive、ceremonial_regive、ceremonial_regive_macro
+
+### props_myc:regive/unique/realgun（6）
+
+detect、mainhand、mainhand_delay、offhand、offhand_delay、test_mainhand
+
+### props_myc:scoreboard（1）
 
 scoreboard_init
+
+### props_myc:special_sound（1）
+
+player_be_attack
 
 ## talent
 
@@ -2163,9 +3166,9 @@ give
 
 accessories、accessories0、accessories1、accessories2、accessories3、accessories4、collector、give
 
-### talent:effection/13_ability_soul_bond（10）
+### talent:effection/13_ability_soul_bond（11）
 
-bind_logic、death_check、do_bind、give、on_death、on_death_check、on_task、reward_helper、show_list、tick
+bind_logic、death_check、do_bind、give、on_death、on_death_check、on_task、reset、reward_helper、show_list、tick
 
 ### talent:effection/14_ability_sturdy（2）
 
@@ -2263,143 +3266,349 @@ random_macro、talent_assign、talent_random
 
 give
 
-## props_myc
+## plugins
 
-### props_myc:（3）
+### plugins:（4）
 
-break_test、props_reset、props_tick
+plugin_sec、plugin_tick、plugins_reset、scoreboard_init
 
-### props_myc:asks/common（2）
+### plugins:asks/arisa（1）
 
-357magnum、detector
+arisa_check_condition
 
-### props_myc:asks/unique（2）
+### plugins:asks/kurobe（2）
 
-ceremonial、realgun
+kurobe_attacked、kurobe_give_hairband
 
-### props_myc:break_give（8）
+### plugins:asks/maago（1）
 
-branch_break、candlestand_break、carbonized_brick_break、chisel_break、fireaxe_break、flowerpot_break、syringe_use、train_sword_break
+maago_attack_check
 
-### props_myc:effection/common/357magnum（2）
+### plugins:asks/meruru（2）
 
-mainhand、offhand
+meruru_hurt_check、meruru_random
 
-### props_myc:effection/common/detector（7）
+### plugins:asks/witch_killer（3）
 
-damage_effect_main、damage_effect_off、detector_check、name_get、report、report_empty、ringing
+witch_killer_add、witch_killer_effect、witch_killer_effect_copy
 
-### props_myc:effection/common/electric_grenade（9）
+### plugins:dead_test（1）
 
-grenade_act、grenade_boom、grenade_boom_cycle、grenade_minus、grenade_minus_warm、grenade_ready_boom、grenade_sound_minus、grenade_warm、grenade_warm_sound_minus
+plugin_dead_test
 
-### props_myc:effection/common/eye_crystal（1）
+### plugins:effect/anan（6）
 
-eye_crystal
+anan_add、anan_check、anan_effect、anan_end、anan_remove、anan_start
 
-### props_myc:effection/common/nightmare_pendant（7）
+### plugins:effect/arisa（3）
 
-cast_effect、cast_effect_macro、choose_msg、choose_progress、morning_effect、night_effect、used_ask
+arisa_add、arisa_fire、shoot_fire
 
-### props_myc:effection/common/nightmare_pendant/fail_repos（1）
+### plugins:effect/ema（3）
 
-in_status
+ema_check_arround、ema_effect、ema_remove_witch
 
-### props_myc:effection/common/syringe_lkn1r（1）
+### plugins:effect/hanna（2）
 
-lkn1r_ask
+hanna_give_effect、hanna_remove_effect
 
-### props_myc:effection/common/syringe_lkn2r（1）
+### plugins:effect/hiro（4）
 
-lkn2r_ask
+_hiro_add_witch、_hiro_remove_witch、hiro_add、hiro_remove
 
-### props_myc:effection/common/syringe_majo（3）
+### plugins:effect/koko（6）
 
-syringe_majo、syringe_majo_minus、syringe_majo_timeout
+koko_bossbar_init、koko_bossbar_invisible、koko_bossbar_value、koko_count、koko_effect、koko_init
 
-### props_myc:effection/common/syringe_shrink（3）
+### plugins:effect/kurobe（3）
 
-shrink_ask、shrink_minus、shrink_timeout
+kurobe_add、kurobe_protect、kurobe_remove
 
-### props_myc:effection/common/ticl4（5）
+### plugins:effect/linkage/_ema_meruru（2）
 
-ticl4_crush、ticl4_inground_test、ticl4_pool、ticl4_pool_effect、ticl4_used
+_ema_meruru_check、_ema_meruru_effect
 
-### props_myc:effection/unique/ceremonial（3）
+### plugins:effect/linkage/ema_sherii_hanna（2）
 
-ceremonial_actived、ceremonial_minus、ceremonial_unlock
+ema_sherii_hanna_add、ema_sherii_hanna_remove
 
-### props_myc:effection/unique/realgun（2）
+### plugins:effect/linkage/ema_sherii_hanna_meruru（2）
 
-mainhand、offhand
+ema_sherii_hanna_meruru_add、ema_sherii_hanna_meruru_remove
 
-### props_myc:give/common/blue（5）
+### plugins:effect/linkage/hanna_sherii（5）
 
-adrenaline、carbonized_birck、syringe_lkn、syringe_lkq、train_sword
+hanna_sherii_check、hanna_sherii_effect、hanna_sherii_kill、hanna_sherii_marriage、hanna_sherii_remove
 
-### props_myc:give/common/gold（4）
+### plugins:effect/linkage/hiro_ema（2）
 
-detector、syringe_jjh、syringe_lkq、syringe_shrink
+_hiro_ema_check、hiro_ema_effect
 
-### props_myc:give/common/gold/357magnum（1）
+### plugins:effect/linkage/hiro_noa（1）
 
-357magnum
+hiro_noa_effect
 
-### props_myc:give/common/gold/electric_grenade（2）
+### plugins:effect/linkage/hiro_yuki（2）
 
-electric_grenade、electric_grenade_warm
+hiro_yuki_add、hiro_yuki_remove
 
-### props_myc:give/common/gold/nightmare_pendant（1）
+### plugins:effect/linkage/hiro_yuki_ema（1）
 
-nightmare_pendant
+hiro_yuki_ema_effect
 
-### props_myc:give/common/green（2）
+### plugins:effect/linkage/kurobe_warden（2）
 
-candlestand、chisel
+kurobe_warden_add、kurobe_warden_remove
 
-### props_myc:give/common/purple（7）
+### plugins:effect/linkage/kurobes（3）
 
-adrenaline_pro、eye_crystal、fireaxe、syringe_jlz、syringe_lkn、syringe_lkq、ticl4
+kurobes_check、kurobes_effect、kurobes_work
 
-### props_myc:give/common/red（1）
+### plugins:effect/linkage/maago_meruru（5）
 
-syringe_majo
+maago_meruru_check、maago_meruru_damage、maago_meruru_effect、maago_meruru_recover、maago_meruru_remove
 
-### props_myc:give/common/white（3）
+### plugins:effect/linkage/miria_anan（2）
 
-branch、flint、flowerpot
+miria_anan_check、miria_anan_effect
 
-### props_myc:give/unique/ceremonial_sword（3）
+### plugins:effect/linkage/noa_anan（5）
 
-cere_actived_give、ceremonial_give、ceremonial_give_macro
+_noa_anan_effect、_noa_anan_magic、_noa_anan_magic_effect、_noa_anan_remove、na_direct
 
-### props_myc:give/unique/real_gun（1）
+### plugins:effect/linkage/yuki_ema（2）
 
-realgun_give
+yuki_ema_check、yuki_ema_effect
 
-### props_myc:regive/common/detector（4）
+### plugins:effect/linkage/yuki_meruru_warden（1）
 
-damage_operation、detector_failed_regive、detector_regive、failed_cast
+yuki_meruru_warden_effect
 
-### props_myc:regive/common/detector/regives（4）
+### plugins:effect/maago（1）
 
-failed_main、failed_off、used_main、used_off
+maago_recover
 
-### props_myc:regive/common/electric_grenade（2）
+### plugins:effect/meruru（2）
 
-electric_grenade、electric_grenade_warm
+meruru_check、meruru_dwitchprog
 
-### props_myc:regive/unique/ceremonial（3）
+### plugins:effect/miria（2）
 
-ceremonial_actived_regive、ceremonial_regive、ceremonial_regive_macro
+miria_check、miria_effect
 
-### props_myc:regive/unique/realgun（6）
+### plugins:effect/nanoka（5）
 
-detect、mainhand、mainhand_delay、offhand、offhand_delay、test_mainhand
+_nanoka_trigger、nanoka_add、nanoka_check_arround、nanoka_effect、nanoka_remove
 
-### props_myc:scoreboard（1）
+### plugins:effect/noa（13）
 
-scoreboard_init
+_noa_check、_noa_effect、noa_add、noa_direct、noa_effect、noa_entity、noa_entity09、noa_health、noa_item、noa_mark、noa_random、noa_remove、noa_summon
+
+### plugins:effect/reia（2）
+
+reia_check、reia_looking
+
+### plugins:effect/sherii（2）
+
+sherii_give_effect、sherii_remove_effect
+
+### plugins:effect/warden（4）
+
+warden_effect、warden_give_effect、warden_remove_effect、warden_work
+
+### plugins:effect/yuki（4）
+
+yuki_add_witch、yuki_effect_add、yuki_effect_remove、yuki_give_effect
+
+### plugins:give_plugins/green（4）
+
+give_plugin_arisa、give_plugin_maago、give_plugin_sherii、give_plugin_yuki
+
+### plugins:give_plugins/orange（4）
+
+give_plugin_hiro、give_plugin_kurobe、give_plugin_meruru、give_plugin_miria
+
+### plugins:give_plugins/pink（4）
+
+give_plugin_anan、give_plugin_ema、give_plugin_reia、give_plugin_warden
+
+### plugins:give_plugins/yellow（4）
+
+give_plugin_hanna、give_plugin_koko、give_plugin_nanoka、give_plugin_noa
+
+### plugins:message/yuki（1）
+
+yuki_get
+
+## api
+
+### api:camera_shaking（3）
+
+camera_shaking_core、camera_shaking_macro、scoreboard_init
+
+### api:constant（1）
+
+assign
+
+### api:control_effect（2）
+
+reset、score_init
+
+### api:control_effect/base/blindness（2）
+
+blindness_api、blindness_loop
+
+### api:control_effect/base/fbd_atk（2）
+
+fbd_atk_api、fbd_atk_loop
+
+### api:control_effect/base/fbd_clear（1）
+
+fbd_clear_api
+
+### api:control_effect/base/fbd_move（2）
+
+fbd_move_api、fbd_move_loop
+
+### api:control_effect/base/fbd_skill（2）
+
+fbd_skill_api、fbd_skill_clear
+
+### api:control_effect/bypass_control（4）
+
+bypass_control_api、bypass_control_eff、bypass_control_loop、bypass_control_ptc
+
+### api:control_effect/clear（1）
+
+clear_api
+
+### api:control_effect/silence（3）
+
+silence_api、silence_clear、silence_loop
+
+### api:control_effect/stun（3）
+
+stun_api、stun_clear、stun_loop
+
+### api:control_effect/stun_block（1）
+
+stun_blockchant_api
+
+### api:control_effect/stun_shock（3）
+
+shake_loop、shake_start、stun_shock_api
+
+### api:creaive_fly（7）
+
+fly_start、judge、jump、land、normal、set_gravity、sneck
+
+### api:explosion_motion（9）
+
+absolute_end_crystal_spawn、absolute_explosion_step、absolute_motion_core、local_end_crystal_spawn、local_explosion_step、local_motion_core、newton_sqrt_iteration、parameter_calculation、scoreboard_init
+
+### api:explosion_motion/check（4）
+
+data_get、detect、start、tellraw
+
+### api:forbid_hotbar（2）
+
+enter、exit
+
+### api:forbid_hotbar/slot_detect（1）
+
+start
+
+### api:gas（5）
+
+gas_core、gas_expand、gas_marker_spawn、gas_tick、scoreboard_init
+
+### api:hitbox（2）
+
+start、use_example
+
+### api:math（1）
+
+score_init
+
+### api:math/sqrt（5）
+
+math_sqrt_api、math_sqrt_iteration、math_sqrt_iteration_start、math_sqrt_list、math_sqrt_scale
+
+### api:nerf_vanilla_strength_weakness（4）
+
+player_attack_correction_macro、player_tick、score_init、tick
+
+### api:oob（3）
+
+detect、enter、exit
+
+### api:oob/enter（2）
+
+item_transfer、mark
+
+### api:oob/exit（4）
+
+damage、mannequin、search、tp
+
+### api:oob/interupt（5）
+
+be_attacked、interupt_effect、mannequin、player、search
+
+### api:oob/sound（4）
+
+block_data、hurt_data、hurt_detect、player_detect
+
+### api:oob/sound/playsound（2）
+
+hurt、step
+
+### api:particle_ball（1）
+
+core
+
+### api:particle_gather_effect（2）
+
+core、summon
+
+### api:particle_ring（4）
+
+core、core_init、macro、transmit
+
+### api:particle_ring/execute（2）
+
+core、macro
+
+### api:particle_ring/motion_execute（2）
+
+core、macro
+
+### api:particle_shock_wave（6）
+
+core、core_init、macro_p_n、macro_p_p、macro_q、summon_init
+
+### api:particle_shock_wave/execute（2）
+
+core、macro
+
+### api:particle_shock_wave/set_ring_num（2）
+
+core、core_init
+
+### api:player_action（1）
+
+use_item_monitor
+
+### api:projection（4）
+
+projectile_motion_modify、projectile_spawn、projection_core、scoreboard_init
+
+### api:ptc_myc/random_cycle_dot（1）
+
+ptc_api
+
+### api:save_offhand（2）
+
+data_save、tick
 
 ## damage
 
@@ -2411,9 +3620,9 @@ damage_reset、damage_reset_general、dmg_every5t、stat_reset
 
 blunt
 
-### damage:damages/bleed_damage（10）
+### damage:damages/bleed_damage（11）
 
-bleed_clear、bleed_main、bleed_mild、bleed_moderate、bleed_severe、bleed_test、bleeding、hemorrhagic_cure、hemorrhagic_degree、hemorrhagic_progress
+bleed_clear、bleed_degree_check、bleed_main、bleed_mild、bleed_moderate、bleed_severe、bleed_test、bleeding、hemorrhagic_cure、hemorrhagic_degree、hemorrhagic_progress
 
 ### damage:damages/blunt_damage（9）
 
@@ -2422,6 +3631,10 @@ blunt_assign、blunt_clear、blunt_cycle、blunt_mild、blunt_moderate、blunt_s
 ### damage:damages/burn_damage（8）
 
 burn_clear、burn_degree、burn_mild、burn_moderate、burn_severe、burn_start、burn_test、burndmg_save
+
+### damage:damages/crush_damage（8）
+
+crush_clear、crush_degree、crush_mild、crush_moderate、crush_severe、crush_start、crush_test、crushdmg_save
 
 ### damage:damages/drown_damage（8）
 
@@ -2471,245 +3684,91 @@ regen_mild、regen_moderate、regen_severe
 
 scoreboard_init
 
-## props_mtiao
+## enchantment_skadi
 
-### props_mtiao:（3）
+### enchantment_skadi:（4）
 
-break_test、props_tick、reset
+enchantment_description、reset、score_init、tick
 
-### props_mtiao:break_give（7）
+### enchantment_skadi:ablaze（11）
 
-chivalrous1、chivalrous2、chivalrous3、chivalrous4、lzya、rebar_break、vampire
+ablaze_attacker、ablaze_damage、ablaze_damage_calculate、ablaze_description、ablaze_get、ablaze_go_off、ablaze_level_effect、ablaze_loop_20t、ablaze_scald、ablaze_tick、ablaze_victim
 
-### props_mtiao:dead_test（1）
+### enchantment_skadi:ablaze_old（5）
 
-prop_dead_test
+ablaze_attacker、ablaze_cooldown_tick、ablaze_damage、ablaze_level_effect、ablaze_victim
 
-### props_mtiao:effection/art（4）
+### enchantment_skadi:apocalypse（4）
 
-art、art_check_attack、art_check_hurt、art_remove
+apocalypse_attacker、apocalypse_description、apocalypse_hold、apocalypse_victim
 
-### props_mtiao:effection/beauty（12）
+### enchantment_skadi:backstabbing（7）
 
-art、art_remove、beethoven、beethoven_remove、master、master_remove、music、music_remove、paint、paint_remove、picasso、picasso_remove
+backstabbing_attacker、backstabbing_damage、backstabbing_damage_calculate、backstabbing_description、backstabbing_level_effect、backstabbing_tick、backstabbing_victim
 
-### props_mtiao:effection/dart/fear（8）
+### enchantment_skadi:crystallise（6）
 
-arrow_fly、arrow_kill、clue_replace、fear_check、fear_remove、fear_tick、summon_dart、target
+crystallise_attacker、crystallise_attribute_macro、crystallise_counter_tick20、crystallise_description、crystallise_hold、crystallise_victim
 
-### props_mtiao:effection/eject_button（1）
+### enchantment_skadi:dead_reason（2）
 
-eject
+dead_reason_properties、murder_reason_properties
 
-### props_mtiao:effection/magent_bomb（6）
+### enchantment_skadi:dual_wield（5）
 
-attain、bomb_tick、explode、kill、ready、used
+dual_wield_attack、dual_wield_description、dual_wield_effect、dual_wield_item_exchange_macro、dual_wield_player_tick
 
-### props_mtiao:effection/tablet（1）
+### enchantment_skadi:durability_correction（1）
 
-consume
+durability_correction_attacker
 
-### props_mtiao:effection/thrown_object/fire（6）
+### enchantment_skadi:fragile（3）
 
-burning_tick、circle、clue_summon、on_landing_armor_stand、remove_burning、summon_fire
+fragile_attacker、fragile_description、fragile_victim
 
-### props_mtiao:effection/thrown_object/ice（6）
+### enchantment_skadi:gift（2）
 
-circle、clue_summon、frozen_tick、on_landing_armor_stand、remove_freezze、summon_snow
+gift_description、gift_hold
 
-### props_mtiao:effection/vampire（6）
+### enchantment_skadi:heavy（6）
 
-crystallization、fire、health、hurt、particle、vampire_tick
+heavy_attacker、heavy_description、heavy_effect、heavy_inventory_effect、heavy_tick、heavy_victim
 
-### props_mtiao:give/common/blue（5）
+### enchantment_skadi:heavy/slot（5）
 
-beethoven、bottled_fire、bottled_ice、fear_dart、picasso
+hotbar.0、hotbar.1、hotbar.2、hotbar.3、offhand
 
-### props_mtiao:give/common/green（1）
+### enchantment_skadi:knockdown（6）
 
-art
+knockdown_attacker、knockdown_description、knockdown_fail_attacker、knockdown_hold、knockdown_success_attacker、knockdown_victim
 
-### props_mtiao:give/common/orange（1）
+### enchantment_skadi:lengthen（1）
 
-magent_bomb
+lengthen_description
 
-### props_mtiao:give/common/purple（3）
+### enchantment_skadi:lunge（3）
 
-eject_button、master、steel
+lunge_attacker、lunge_description、lunge_level_effect
 
-### props_mtiao:give/common/white（2）
+### enchantment_skadi:mirror_curse（1）
 
-clay、railing
+mirror_curse_description
 
-### props_mtiao:give/unique/lyza（4）
+### enchantment_skadi:nihil（4）
 
-check、lyza、particle、ready
+nihil_attacker、nihil_description、nihil_level_effect、nihil_victim
 
-### props_mtiao:give/unique/tablet（1）
+### enchantment_skadi:shadow（4）
 
-tablet
+shadow_attacker、shadow_description、shadow_hold、shadow_victim
 
-### props_mtiao:give/unique/vampire（2）
+### enchantment_skadi:sharp（3）
 
-blood_crystallization、vampire
+sharp_attacker、sharp_description、sharp_victim
 
-### props_mtiao:regive/common（8）
+### enchantment_skadi:vulnerable（3）
 
-beethoven_mainhand、beethoven_offhand、master_mainhand、master_offhand、picasso_mainhand、picasso_offhand、tablet_mainhand、tablet_offhand
-
-### props_mtiao:scoreboard（1）
-
-scoreboard_init
-
-## plugins
-
-### plugins:（4）
-
-plugin_sec、plugin_tick、plugins_reset、scoreboard_init
-
-### plugins:asks/arisa（1）
-
-arisa_check_condition
-
-### plugins:asks/kurobe（2）
-
-kurobe_attacked、kurobe_give_hairband
-
-### plugins:asks/maago（1）
-
-maago_attack_check
-
-### plugins:dead_test（1）
-
-plugin_dead_test
-
-### plugins:effect/anan（4）
-
-anan_check、anan_effect、anan_end、anan_start
-
-### plugins:effect/arisa（2）
-
-arisa_fire、shoot_fire
-
-### plugins:effect/ema（2）
-
-ema_check_arround、ema_remove_witch
-
-### plugins:effect/hanna（2）
-
-hanna_give_effect、hanna_remove_effect
-
-### plugins:effect/hiro（2）
-
-hiro_add_witch、hiro_remove_witch
-
-### plugins:effect/koko（5）
-
-koko_bossbar_init、koko_bossbar_invisible、koko_bossbar_value、koko_effect、koko_init
-
-### plugins:effect/kurobe（1）
-
-kurobe_protect
-
-### plugins:effect/linkage/ema_meruru（2）
-
-ema_meruru_check、ema_meruru_effect
-
-### plugins:effect/linkage/hanna_sherii（5）
-
-hanna_sherii_check、hanna_sherii_effect、hanna_sherii_kill、hanna_sherii_marriage、hanna_sherii_remove
-
-### plugins:effect/linkage/hiro_ema（2）
-
-hiro_ema_check、hiro_ema_effect
-
-### plugins:effect/linkage/hiro_noa（1）
-
-hiro_noa_effect
-
-### plugins:effect/linkage/hiro_yuki_ema（1）
-
-hiro_yuki_ema_effect
-
-### plugins:effect/linkage/kurobes（3）
-
-kurobes_check、kurobes_effect、kurobes_work
-
-### plugins:effect/linkage/maago_meruru（2）
-
-maago_meruru_check、maago_meruru_effect
-
-### plugins:effect/linkage/miria_anan（2）
-
-miria_anan_check、miria_anan_effect
-
-### plugins:effect/linkage/noa_anan（4）
-
-noa_anan_effect、noa_anan_magic、noa_anan_magic_effect、noa_anan_remove
-
-### plugins:effect/linkage/yuki_ema（2）
-
-yuki_ema_check、yuki_ema_effect
-
-### plugins:effect/linkage/yuki_meruru_warden（1）
-
-yuki_meruru_warden_effect
-
-### plugins:effect/maago（1）
-
-maago_recover
-
-### plugins:effect/meruru（2）
-
-meruru_check、meruru_recover
-
-### plugins:effect/miria（2）
-
-miria_check、miria_effect
-
-### plugins:effect/nanoka（2）
-
-nanoka_check_arround、nanoka_remove_witch
-
-### plugins:effect/noa（2）
-
-noa_check、noa_effect
-
-### plugins:effect/reia（2）
-
-reia_check、reia_looking
-
-### plugins:effect/sherii（2）
-
-sherii_give_effect、sherii_remove_effect
-
-### plugins:effect/warden（4）
-
-warden_effect、warden_give_effect、warden_remove_effect、warden_work
-
-### plugins:effect/yuki（1）
-
-yuki_add_witch
-
-### plugins:give_plugins/green（4）
-
-give_plugin_arisa、give_plugin_maago、give_plugin_sherii、give_plugin_yuki
-
-### plugins:give_plugins/orange（4）
-
-give_plugin_hiro、give_plugin_kurobe、give_plugin_meruru、give_plugin_miria
-
-### plugins:give_plugins/pink（4）
-
-give_plugin_anan、give_plugin_ema、give_plugin_reia、give_plugin_warden
-
-### plugins:give_plugins/yellow（4）
-
-give_plugin_hanna、give_plugin_koko、give_plugin_nanoka、give_plugin_noa
-
-### plugins:message/yuki（1）
-
-yuki_get
+vulnerable_attacker、vulnerable_description、vulnerable_macro
 
 ## props_songbing
 
@@ -2829,63 +3888,187 @@ give_mainhand、give_offhand、master_mainhand、master_offhand
 
 scoreboard_init
 
-## api
+## props_mtiao
 
-### api:camera_shaking（3）
+### props_mtiao:（3）
 
-camera_shaking_core、camera_shaking_macro、scoreboard_init
+break_test、props_tick、reset
 
-### api:explosion_motion（9）
+### props_mtiao:break_give（7）
 
-absolute_end_crystal_spawn、absolute_explosion_step、absolute_motion_core、local_end_crystal_spawn、local_explosion_step、local_motion_core、newton_sqrt_iteration、parameter_calculation、scoreboard_init
+chivalrous1、chivalrous2、chivalrous3、chivalrous4、lzya、rebar_break、vampire
 
-### api:explosion_motion/check（4）
+### props_mtiao:dead_test（1）
 
-data_get、detect、start、tellraw
+prop_dead_test
 
-### api:forbid_hotbar（2）
+### props_mtiao:effection/art（4）
 
-enter、exit
+art、art_check_attack、art_check_hurt、art_remove
 
-### api:forbid_hotbar/slot_detect（1）
+### props_mtiao:effection/beauty（12）
 
-start
+art、art_remove、beethoven、beethoven_remove、master、master_remove、music、music_remove、paint、paint_remove、picasso、picasso_remove
 
-### api:gas（5）
+### props_mtiao:effection/dart/fear（8）
 
-gas_core、gas_expand、gas_marker_spawn、gas_tick、scoreboard_init
+arrow_fly、arrow_kill、clue_replace、fear_check、fear_remove、fear_tick、summon_dart、target
 
-### api:hitbox（2）
+### props_mtiao:effection/eject_button（1）
 
-start、use_example
+eject
 
-### api:oob（3）
+### props_mtiao:effection/tablet（1）
 
-detect、enter、exit
+consume
 
-### api:oob/enter（2）
+### props_mtiao:effection/thrown_object/fire（6）
 
-item_transfer、mark
+burning_tick、circle、clue_summon、on_landing_armor_stand、remove_burning、summon_fire
 
-### api:oob/exit（4）
+### props_mtiao:effection/thrown_object/ice（6）
 
-damage、mannequin、search、tp
+circle、clue_summon、frozen_tick、on_landing_armor_stand、remove_freezze、summon_snow
 
-### api:oob/interupt（5）
+### props_mtiao:effection/vampire（6）
 
-be_attacked、interupt_effect、mannequin、player、search
+crystallization、fire、health、hurt、particle、vampire_tick
 
-### api:oob/sound（4）
+### props_mtiao:give/common/green（1）
 
-block_data、hurt_data、hurt_detect、player_detect
+art
 
-### api:oob/sound/playsound（2）
+### props_mtiao:give/common/purple（7）
 
-hurt、step
+beethoven、bottled_fire、bottled_ice、eject_button、fear_dart、master、picasso
 
-### api:projection（4）
+### props_mtiao:give/common/white（2）
 
-projectile_motion_modify、projectile_spawn、projection_core、scoreboard_init
+clay、railing
+
+### props_mtiao:give/unique/lyza（4）
+
+check、lyza、particle、ready
+
+### props_mtiao:give/unique/tablet（1）
+
+tablet
+
+### props_mtiao:give/unique/vampire（2）
+
+blood_crystallization、vampire
+
+### props_mtiao:regive/common（8）
+
+beethoven_mainhand、beethoven_offhand、master_mainhand、master_offhand、picasso_mainhand、picasso_offhand、tablet_mainhand、tablet_offhand
+
+### props_mtiao:scoreboard（1）
+
+scoreboard_init
+
+## supplies
+
+### supplies:（1）
+
+supplies_tick
+
+### supplies:scoreboard（1）
+
+scoreboard_init
+
+### supplies:supply_frame（4）
+
+summon_example、supply_activatied、supply_detect、supply_reset
+
+### supplies:supply_frame/chest（1）
+
+container_reset
+
+### supplies:supply_frame/remove_chest（1）
+
+detect
+
+### supplies:supply_frame/searching_chest/monitor/check（3）
+
+check_macro、check_start、restore
+
+### supplies:supply_frame/searching_chest/monitor/click（5）
+
+activate、append、repeat_check、search、start
+
+### supplies:supply_frame/searching_chest/monitor/delay_load（4）
+
+data_get、init、load、load_macro
+
+### supplies:supply_frame/searching_chest/update（7）
+
+countdown、detect_content、finish、refill、reveal、time_init、unlock
+
+### supplies:supply_frame/searching_chest/update/color（9）
+
+blue、color_get、dark_gray、dark_purple、gold、gray、green、red、white
+
+### supplies:supply_frame/searching_chest/update/sound（5）
+
+core、high、low、normal、searching_sfx
+
+### supplies:supply_frame/summon_chest（5）
+
+init、mode_set、random、store_macro、transmit
+
+### supplies:supply_frame/supply_count（1）
+
+count_update
+
+### supplies:supply_frame/supply_test（3）
+
+debug、summon_chest、supply_start
+
+## destructible
+
+### destructible:grabbable（6）
+
+carry_detect、carry_effect、carry_effect_tp、grab、putdown、target_get
+
+### destructible:grabbable/gastank（1）
+
+test
+
+### destructible:light（7）
+
+checking、falling、light_break、light_check、light_fall、light_init、light_recover
+
+### destructible:light/light1（6）
+
+light1_break、light1_break_effect、light1_clear、light1_fall、light1_fill、light1_init
+
+### destructible:light/light2（6）
+
+light2_break、light2_break_effect、light2_clear、light2_fall、light2_fill、light2_init
+
+### destructible:light/light3（6）
+
+light3_break、light3_break_effect、light3_clear、light3_fall、light3_fill、light3_init
+
+### destructible:light/light4（6）
+
+light4_break、light4_break_effect、light4_clear、light4_fall、light4_fill、light4_init
+
+### destructible:light/summon（2）
+
+light_summon、summon_init
+
+### destructible:main（3）
+
+destructible_init、destructible_sec、scoreboard_init
+
+### destructible:public（2）
+
+check_projectile、clear_area
+
+### destructible:windpipe（3）
+
+windpipe_check、windpipe_transport、wp_transport
 
 ## props_anan
 
@@ -2909,9 +4092,9 @@ prop_dead_test
 
 anchor_test、anchor_tick、anchor_update
 
-### props_anan:effection/echo_anchor/anchor_finish（7）
+### props_anan:effection/echo_anchor/anchor_finish（6）
 
-anchor_evidence、anchor_finish、id_get、name_append、name_store、num_get、test
+anchor_evidence、anchor_finish、id_get、name_append、name_store、test
 
 ### props_anan:effection/echo_anchor/spread_ring（2）
 
@@ -2952,104 +4135,6 @@ judge
 ### props_anan:scoreboard（1）
 
 scoreboard_init
-
-## supplies
-
-### supplies:（1）
-
-supplies_tick
-
-### supplies:scoreboard（1）
-
-scoreboard_init
-
-### supplies:supply_frame（5）
-
-supply_activatied、supply_detect、supply_give、supply_reset、supply_reward
-
-### supplies:supply_frame/chest（1）
-
-container_reset
-
-### supplies:supply_frame/searching_chest/monitor/check（3）
-
-check_macro、check_start、restore
-
-### supplies:supply_frame/searching_chest/monitor/click（5）
-
-activate、append、repeat_check、search、start
-
-### supplies:supply_frame/searching_chest/test（1）
-
-summon_example
-
-### supplies:supply_frame/searching_chest/update（5）
-
-countdown、detect、finish、time_init、unlock
-
-### supplies:supply_frame/summon_chest（3）
-
-init、random_macro、transmit
-
-### supplies:supply_frame/supply_count（1）
-
-count_update
-
-### supplies:supply_frame/supply_test（2）
-
-give_test、supply_start
-
-### supplies:type/10_noah_studio（1）
-
-random
-
-### supplies:type/11_infirmary（1）
-
-random
-
-### supplies:type/12_museum（1）
-
-random
-
-### supplies:type/1_dining_table（1）
-
-random
-
-### supplies:type/2_storage_room（1）
-
-random
-
-### supplies:type/3_outside（1）
-
-random
-
-### supplies:type/4_atrium（1）
-
-random
-
-### supplies:type/5_shower_room（1）
-
-random
-
-### supplies:type/6_libaray（1）
-
-random
-
-### supplies:type/7_play_room（1）
-
-random
-
-### supplies:type/8_lobby_table（1）
-
-random
-
-### supplies:type/9_burn_room（1）
-
-random
-
-### supplies:type/special（2）
-
-dandelion_mark、dandelion_summon
 
 ## general_props
 
@@ -3095,9 +4180,9 @@ scoreboard_init
 
 ## lobby
 
-### lobby:（1）
+### lobby:（2）
 
-lobby_reset
+lobby_reset、readme_give
 
 ### lobby:game_start（2）
 
@@ -3130,116 +4215,6 @@ offline_exit_test
 ### lobby:tutorials/tutorial_1（9）
 
 back_hub、cam1_warden_said、cam2_warden_said、cam3_warden_said、cam4_warden_said、cam5_warden_said、tutorial1_end_title、tutorial1_progress、tutorial1_start
-
-## magic
-
-### magic:（3）
-
-magic_properties、player_reset、score_init
-
-### magic:api/ask/magic_a（4）
-
-info_cast、magic_a、magic_cost、mp_insufficient
-
-### magic:api/ask/magic_b（4）
-
-info_cast、magic_a、magic_cost、mp_insufficient
-
-### magic:api/cd/decrement（1）
-
-cd_minus_loop
-
-### magic:api/cd/decrement/cd1（3）
-
-cd1_execute、cd1_minus、cd1_ping
-
-### magic:api/cd/decrement/cd2（3）
-
-cd2_execute、cd2_minus、cd2_ping
-
-### magic:api/cd/decrement/cd3（3）
-
-cd3_execute、cd3_minus、cd3_ping
-
-### magic:api/cd/decrement/mcd1（3）
-
-mcd1_execute、mcd1_minus、mcd1_ping
-
-### magic:api/cd/decrement/mcd2（3）
-
-mcd2_execute、mcd2_minus、mcd2_ping
-
-### magic:api/cd/display（1）
-
-cd1_display
-
-### magic:api/mp/change（4）
-
-dmp_check、mp_change_loop、mp_minus、mp_plus
-
-### magic:effection/1/a（1）
-
-magic1a_main
-
-### magic:give/1（3）
-
-magic1a、magic1b、magic1c
-
-## destructible
-
-### destructible:light（3）
-
-light_break、light_check、light_init
-
-### destructible:light/light1（7）
-
-light1_break、light1_break_effect、light1_check_projectile、light1_clear、light1_fall、light1_fill、light1_init
-
-### destructible:light/light2（7）
-
-light2_break、light2_break_effect、light2_check_projectile、light2_clear、light2_fall、light2_fill、light2_init
-
-### destructible:light/light3（9）
-
-light3_break、light3_break_effect、light3_check_projectile、light3_clear、light3_fall、light3_fill、light3_fill_top、light3_init、light3_top
-
-### destructible:main（3）
-
-destructible_init、destructible_tick、scoreboard_init
-
-### destructible:public（2）
-
-check_projectile、clear_area
-
-## props_rain
-
-### props_rain:（3）
-
-break_test、props_tick、reset
-
-### props_rain:effection/compass（7）
-
-compass、compass_change、compass_end、mainhand_track、modify、offhand_track、tracking
-
-### props_rain:effection/killer_tracker（4）
-
-end、killer_check、killer_locate、killer_tracker
-
-### props_rain:effection/parry（7）
-
-parry、parry_bonus、parry_break、parry_fail、parry_knockoff、parry_success、parry_tick
-
-### props_rain:give/common/purple（3）
-
-compass、killer_tracker、parry
-
-### props_rain:regive/common（6）
-
-compass_mainhand、compass_offhand、killer_tracker_mainhand、killer_tracker_offhand、parry_mainhand、parry_offhand
-
-### props_rain:scoreboard（1）
-
-scoreboard_init
 
 ## clues
 
@@ -3275,13 +4250,113 @@ broken_summon
 
 common_get、common_summon、extra_get、lore_append
 
-### clues:blood/drop（4）
+### clues:blood/drop（6）
 
-blood_dropping、blood_inwater、blood_onground、blood_summon
+blood_data_transmit、blood_dropping、blood_inwater、blood_onground、blood_stack、blood_stack_trans
+
+### clues:blood/summon（2）
+
+blood_summon、drip
+
+### clues:inspect（3）
+
+inspect_reset、inspect_tick、test
+
+### clues:inspect/reset（2）
+
+inspect_player_reset、inspect_summon
+
+### clues:inspect/tick（2）
+
+inspect_player_tick、inspect_transport
 
 ### clues:show_clue（3）
 
 custom_name_append、show_clue、show_clue_macro
+
+## magic_book
+
+### magic_book:（3）
+
+paper_reset、player_reset、score_init
+
+### magic_book:api/display（1）
+
+display
+
+### magic_book:api/give（4）
+
+illeagal_operation_main、illeagal_operation_off、return_mainhand、return_offhand
+
+### magic_book:api/load（4）
+
+clear、data_get、main、warn
+
+### magic_book:api/use（1）
+
+detect
+
+### magic_book:api/use/change_select（4）
+
+add_select_tag、main、message、remove_select_tag
+
+### magic_book:api/use/using_magic（5）
+
+damage、magic_cost、main、mp_insufficient、remove_magic
+
+### magic_book:magic_books/1（1）
+
+give
+
+### magic_book:magic_books/test（1）
+
+give
+
+### magic_book:paper/1（1）
+
+give
+
+### magic_book:paper/1/effection（2）
+
+effect、main
+
+### magic_book:paper/2（1）
+
+give
+
+### magic_book:paper/2/effection（4）
+
+anchor、loop、main、ray
+
+## props_rain
+
+### props_rain:（3）
+
+break_test、props_tick、reset
+
+### props_rain:effection/compass（7）
+
+compass、compass_change、compass_end、mainhand_track、modify、offhand_track、tracking
+
+### props_rain:effection/killer_tracker（4）
+
+end、killer_check、killer_locate、killer_tracker
+
+### props_rain:effection/parry（7）
+
+parry、parry_bonus、parry_break、parry_fail、parry_knockoff、parry_success、parry_tick
+
+### props_rain:give/common/purple（3）
+
+compass、killer_tracker、parry
+
+### props_rain:regive/common（6）
+
+compass_mainhand、compass_offhand、killer_tracker_mainhand、killer_tracker_offhand、parry_mainhand、parry_offhand
+
+### props_rain:scoreboard（1）
+
+scoreboard_init
 
 ## appearance
 
@@ -3317,6 +4392,52 @@ chenlin_hat、jingua_hat、lyza_hat、mu_cat_ear、private_assign、sprake_hat�
 
 scoreboard_init
 
+## props_xlan
+
+### props_xlan:（2）
+
+props_reset、props_tick
+
+### props_xlan:asks/common（4）
+
+compass、diary、interferer_majo、mop
+
+### props_xlan:effection/common（1）
+
+mop
+
+### props_xlan:effection/common/compass（6）
+
+area_append、build_lore、cast、choose、give_evidence、params_get
+
+### props_xlan:effection/common/diary（1）
+
+read
+
+### props_xlan:effection/common/interferer_majo（5）
+
+interferer_majo、interferer_majo_eff、interferer_majo_explode、interferer_majo_loop、interferer_majo_minus
+
+### props_xlan:give/common/gold（2）
+
+compass、interferer_majo
+
+### props_xlan:give/common/green（1）
+
+mop
+
+### props_xlan:give/common/purple（1）
+
+diary
+
+### props_xlan:regive/common（1）
+
+diary
+
+### props_xlan:scoreboard（1）
+
+scoreboard_init
+
 ## wreckage
 
 ### wreckage:（5）
@@ -3343,11 +4464,77 @@ control、transit
 
 backward、forward、get_motion、get_motion2、jump、left、right
 
-## enchantment_skadi
+## food
 
-### enchantment_skadi:（2）
+### food:give/blue（4）
 
-sharp_attacker、sharp_victim
+give_bacon、give_bread、give_brittlegill、give_marshmallow
+
+### food:give/gold（2）
+
+give_gold_apple、give_pie
+
+### food:give/green（2）
+
+give_apple、give_candy_peppermint
+
+### food:give/purple（1）
+
+give_steak
+
+### food:give/red（3）
+
+give、give_cake、give_enchanted_golden_apple
+
+### food:give/white（6）
+
+give_bread、give_cookie、give_kumquat、give_lichen、give_potato、give_sugar
+
+## enchantment_lamiris
+
+### enchantment_lamiris:（4）
+
+enchantment_reset、enchantment_sec、enchantment_tick、scoreboard_init
+
+### enchantment_lamiris:api（1）
+
+blood_feast_refresh
+
+### enchantment_lamiris:blood_feast（8）
+
+bleed_damage、bleed_settleup、bleed_summon、blood_feast_consume、blood_feast_description、blood_feast_levelup、blood_feast_sharp、blood_feast_tag
+
+### enchantment_lamiris:blood_feast/blood（4）
+
+blood_dropping、blood_inwater、blood_onground、blood_summon
+
+## enchantment_myc
+
+### enchantment_myc:m13（5）
+
+basic_victim_effect、enchant_eff_assign、levi_shot_motion、multishot_clear、spectral_eff_clear
+
+### enchantment_myc:m13/track_ptc（2）
+
+basic_ptc、basic_ptc_loop
+
+## props_wyy
+
+### props_wyy:（2）
+
+props_reset、props_tick
+
+### props_wyy:give/common/green（1）
+
+halloween_candy
+
+### props_wyy:regive/common（1）
+
+diary
+
+### props_wyy:scoreboard（1）
+
+scoreboard_init
 
 ## 文件位置
 

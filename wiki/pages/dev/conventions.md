@@ -7,6 +7,7 @@
 - 每个独立命名空间有一个 `scoreboard_init`（或 `score_init`）函数，用来创建本命名空间用到的积分项。
 - 每个命名空间还有一个重置函数（常见名 `xxx_reset`、`reset`），用来恢复积分项、标签和 `schedule` 调用，让模块回到游戏开始前的样子。
 - 重置函数必须登记到 `manosaba:scoreboard/scoreboard_init`，否则全局重置时不会执行。登记方式有两种：在 `scoreboard_init` 中直接调用，或加入函数标签 `#manosaba:props_reset`、`#manosaba:props_scoreboard_init`。
+- 2.5 的魔法与施术道具分别用 `magic:score_init`、`magic_book:score_init` 创建积分项，并由 `manosaba:scoreboard/scoreboard_init` 直接调用（`manosaba:function/scoreboard/scoreboard_init.mcfunction` 第 349–355 行附近）；旧版 `magics:scoreboard/score_init`、`magics:magic_reset` 已随 `magics` 命名空间删除。道具包（含新增的 `props_xlan`、`props_wyy`）与 `enchantment_skadi` 的登记见 `manosaba/tags/function/props_scoreboard_init.json`、`props_reset.json` 与 `tick_running.json`。
 
 ## 性能
 
@@ -19,7 +20,7 @@
 - 计算用到的常量必须在数据包中声明并赋值，保证全局重置后函数仍能正常运行。
 - 全局数据存放在虚拟玩家 `manosaba:data`，也可以用其他虚拟玩家。
 - `HPmax` 是只读积分项，不要修改。
-- 修改玩家魔女化进度时只改 `dwitchProg`，不要直接改 `witchProg`，否则玩家收不到意志力变化提示。
+- 修改玩家魔女化时只改 `dwitchProg`，不要直接改 `witchProg`，否则玩家收不到魔女化变化提示。
 
 ## 常用状态积分项
 
@@ -34,7 +35,7 @@
 | `dead` | 玩家 | 0 存活，1 死亡 |
 | `deadtest` | 玩家 | 死亡检测器，变为 1 后进入死亡判定 |
 | `num` | 玩家 | 玩家号数 1 至 20，对应队伍 `num1` 至 `num20` |
-| `cd1`、`cd2` | 玩家 | 通常技、解放技的冷却 |
+| `cd1`、`cd2`、`cd3` | 玩家 | 通常术、联携术、解放术的冷却（秒）；`cd1d`、`cd2d`、`cd3d` 记录十分之一秒 |
 | `MP` | 玩家 | 魔力值 |
 | `witchProg`、`dwitchProg`、`dwitchProgMulti` | 玩家 | 魔女化进度、变化量、结算倍率 |
 | `MagicSort` | 玩家 | 魔法种类 |
@@ -51,6 +52,7 @@
 | 审判庭 | `manosaba:framework/tribunal/tribunal_start` | 调查阶段结束 |
 | 胜负判定 | `manosaba:game/game_end/game_end_detect` | 玩家死亡后、审判结束后 |
 | 全局记录 | `manosaba:game/logs/log_record` | 把文本组件存入 `game:logs` 的 `msg` 键后调用，无需传参 |
+| 自定义死亡播报 | `manosaba:api/dead_reason/` | 见 `manosaba/function/api/dead_reason/README.md`，分凶杀播报与通常死亡播报 |
 
 ## 物品约定
 

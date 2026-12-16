@@ -35,8 +35,8 @@
 
 ## 遗体生成
 
-- 在死亡位置生成一具人形遗体，外观与朝向取自死亡的玩家，姿态为倒地，无敌、静音、不显示名称。
-- 遗体会复制玩家的护甲与主副手物品。
+- 在死亡位置生成一具人形遗体，外观、体型与朝向取自死亡的玩家，姿态为倒地，无敌、静音、不显示名称。
+- 遗体骑乘一只容器矿车，保存死者的物品并提供调查入口，见下文「遗体容器与调查」。
 - 遗体记录死亡时刻与玩家号数，头顶名字显示为号数。
 - 遗体旁会掉落 6 个骨头。
 - 处刑过程中死亡时生成的遗体带处刑标记，不能调查，演出结束时清除。
@@ -44,8 +44,8 @@
 ```dev
 - 实体为 `mannequin`，标签 `Corpse`，姿态 `fall_flying`。
 - 遗体带两个 `interaction` 乘客（高度 -0.9 与 0.1），用于右键交互；`Execution` 遗体不带乘客。
-- 记录死亡时刻 `dead_time`（游戏刻）与玩家号数 `num`，`CustomName` 设为号数，加入 `Corpse` 队伍，`discovered` 设为 0，`EditCorpse` 设为 0。
-- 伤害记录在 5 刻后由 `data_synchronize` 复制到遗体与静态数据实体。
+- 记录死亡时刻 `dead_time`（游戏刻）与玩家号数 `num`，`CustomName` 设为号数，加入 `Corpse` 队伍，`discovered` 设为 0。
+- 生成时读取死亡玩家当前的体型，调用 `scale_synchronize` 把遗体 `scale` 设为同值；伤害记录在 5 刻后由 `data_synchronize` 复制到遗体与静态数据实体。
 ```
 
 ## 遗体状态
@@ -94,33 +94,29 @@
 - 遗体的 `bleed_stat` 大于 0 时，搬动过程生成血迹。
 ```
 
-## 搜索遗体
+## 遗体容器与调查
 
-- 物品栏固定有一个「搜索遗体」按钮，说明为「单击以搜索附近遗体物品，一具尸体仅支持同时一人操作」。
-- 点击后若玩家不在编辑状态且 2 格内有遗体，遗体主人的物品会显示在物品栏的固定槽位：4 格遗体物品、4 格遗体饰品，加上搜索按钮本身。
-- 映射是双向的：编辑状态下物品栏的变化会写回遗体。
-- 玩家离开遗体 2 格或遗体消失时，槽位恢复为占位物品并结束编辑状态。
+- 遗体生成时骑乘一只容器矿车。右键打开后，可在容器界面直接查看、取放死者留下的物品；旧版玩家物品栏里的「搜索遗体」按钮与双向映射槽位已移除。
+- 容器中放有「调查遗体」按钮。点击后会在光标上给出一份尸检报告，并重新补回按钮；一具遗体可重复调查。
+- 处刑中生成的遗体带有处刑标记，主要用于演出，不能按普通遗体调查。
 
 ```dev
-| 槽位 | 名称 |
-|---|---|
-| `container.18` 至 `container.21` | 遗体物品1 至 遗体物品4 |
-| `container.22` 至 `container.25` | 遗体饰品1 至 遗体饰品4 |
-| `container.26` | 搜索遗体 |
-
-- 遗体的物品保存在坐标 1000 42 (999+号数) 的容器中：前 4 格为快捷栏物品，第 5 至 8 格为四个饰品栏，第 9 格为副手物品。
-- `relic_main` 把遗体主人的物品映射到上述槽位，并把玩家的 `EditCorpse` 设为遗体号数、遗体的 `EditCorpse` 设为 1。
-- `leave_clear` 结束编辑状态并恢复占位物品。
+- 容器由 `framework/dead/chest/init.mcfunction` 写入：依次把副手、快捷栏前四格、四件盔甲、四个饰品/插件槽与两个钥匙槽中的非空物品复制到容器矿车。带 `item_name="weapon"` 的武器会在死亡时掉到遗体旁，不放进容器。
+- 生成的是 `chest_minecart`，标签 `Corpse`、`undiscoverd`，名称写为「<玩家名>的遗体(右键打开)」，并骑乘在新生遗体的 `mannequin` 上。
+- `chest_monitor/second` 每秒检查容器第 26 格是否缺少 `barrier[item_name="corpse_check"]`；缺少时执行 `interaction/corpse_check/detect`，读取被点击图标对应的物品到临时容器 `1029 43 999`，生成 `clue:common`，再向附近存活玩家发放报告。
+- 图标由 `chest_monitor/check_corpse_icon` 写回。调查入口在 `framework/dead/chest/`。
 ```
 
 ## 尸检
 
-- 用放大镜对准 3 格内的遗体时生成尸检报告，并按遗体状态处理上报。
+- 打开遗体容器并点击「调查遗体」后生成尸检报告；开庭前用放大镜对准 3 格内的未确认遗体，也会进入遗体发现与上报流程。
 - 报告是一份线索道具，名称为「<玩家名>的尸检报告」，可放入线索栏并在庭审时出示。
+- 开庭前首次发现未确认遗体时，聊天栏会先询问「要上报该尸体吗?」并给出【确定】/【取消】；确定后才进入上报与调查阶段，取消不改动遗体状态。开庭后再次发现新遗体则直接按上轮已确认死亡处理。
 
 ```dev
-- `magnify_used` 调用 `corpse_check`，先执行 `corpse_check_macro` 生成尸检报告，再按遗体状态处理上报。
-- 报告生成写在 `datapacks/manosaba/data/clues/function/api/autopsy_report.mcfunction`。
+- 文书生成：`interaction/corpse_check/detect` 调用 `corpse_check_macro` 写入 `clue:common`，`interaction/corpse_check/give` 调用 `corpse_check` 后把 `short_grass` 线索道具放到玩家光标，`custom_data={clue:1b}`、模型为 `paper`。
+- 首次上报：`corpse_check` 在 `judging=0`、发现未过期未确认遗体时启用 `/trigger corpse_report`；`game_progress_5t` 对 `corpse_report=1` 的玩家调用 `corpse_discovered`，为 0 则取消。
+- 上报后由 `corpse_discovered_operate` 把遗体加入 `Corpse_discovered` 队、发光 80 s、`discovered=1` 并设置定位栏。`corpse_discovered_again` 处理开庭后新遗体。
 ```
 
 ### 死亡时间
@@ -196,7 +192,7 @@
 
 ## 死亡播报与记录
 
-- 死亡播报包含：死者的身份与名字；最后被玩家伤害过时，写出凶手的身份与名字；死因文本；异常状态；死亡时的天数、任务序号与任务剩余秒数。
+- 死亡播报包含：死者的身份与名字（活动模拟模式的南瓜幽灵显示为独立身份）；最后被玩家伤害过时，写出凶手的身份与名字与相应的凶杀描述；死因文本；异常状态；死亡时的天数、任务序号与任务剩余秒数。
 - 同一条消息发给已死亡玩家与未参与对局的玩家。
 - 处刑过程中不生成死亡播报。
 - 异常状态按累计伤害值分档：
@@ -210,12 +206,17 @@
 | 窒息 | 3 至 8、9 至 14、15 以上 |
 | 坠伤 | 3 至 7、8 至 12、13 以上 |
 | 震荡 | 1 至 3、4 至 11、12 以上 |
+| 挤压 | 1 至 3、4 至 11、12 以上 |
 | 触电 | 1 至 3、4 至 11、12 以上 |
 | 玩家伤害 | 1 以上 |
 | 弹射物伤害 | 1 以上 |
 
+- 有出血等级且最近一次出血伤害大于 0 时，还会显示「浅表出血 I」「浅表出血 II」「静脉出血」或「大出血」。
+
 ```dev
-- `dead_broadcast` 在非处刑阶段（`isExecuting` 不为 1）生成记录，死因文本由 `dead_reason` 按最近一次受伤类型生成。
+- `dead_broadcast` 在非处刑阶段（`isExecuting` 不为 1）生成记录，死因文本由 `dead_reason` 按最近一次受伤类型生成；凶杀播报由 `murder_reason` 按凶手最后造成的伤害类型套用专属描述。
+- 出血等级：`bleed_degree` 1 至 4 且 `bleed_stat=1..` 时依次播报浅表出血 I、浅表出血 II、静脉出血、大出血；挤压按 `crush_damage` 1..3、4..11、12.. 分三档。
+- 其他模块可用 `manosaba:api/dead_reason` 注册自定义通常死亡或凶杀播报。
 | 异常状态 | 积分项 |
 |---|---|
 | 休克 | `bleed_damage` |
@@ -281,6 +282,8 @@
   - 遗体、尸检与遗体物品：`datapacks/manosaba/data/manosaba/function/framework/corpse/`
   - 遗体交互：`datapacks/manosaba/data/manosaba/function/interaction/corpse/`
   - 物品栏与遗体槽位：`datapacks/manosaba/data/manosaba/function/framework/players/inventory/`
+  - 遗体容器：`datapacks/manosaba/data/manosaba/function/framework/dead/chest/`
+  - 死亡播报接口：`datapacks/manosaba/data/manosaba/function/api/dead_reason/`
   - 放大镜入口：`datapacks/manosaba/data/manosaba/function/framework/survey/magnify_used.mcfunction`
   - 伤害记录：`datapacks/manosaba/data/damage/function/`
   - 尸检报告生成：`datapacks/manosaba/data/clues/function/api/autopsy_report.mcfunction`

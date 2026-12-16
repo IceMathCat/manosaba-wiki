@@ -6,29 +6,40 @@
 
 ## 新增魔法
 
-现行魔法在 `magics` 命名空间。一个魔法由编号 `N` 与英文名 `name` 标识，编号同时是 `MagicSort` 的取值，决定玩家抽到哪个魔法。
+现行魔法只有 `magic` 命名空间（编号 1 至 15，另有活动编号 10000、10001）。旧版 `magics` 已删除，早期 `magic` 的一套接口也已重写。一个魔法由编号 `N` 标识，编号同时是 `MagicSort` 的取值，决定玩家抽到哪个魔法。路径均相对 `datapacks/manosaba/data/magic/`。
 
 | 目录 | 内容 |
 |---|---|
-| `datapacks/manosaba/data/magics/function/effection/<N>_<name>/` | 效果函数 `magic<N>a`（通常技）、`magic<N>b`（解放技）与子函数 |
-| `datapacks/manosaba/data/magics/function/use/<N>_<name>/` | 施法判定 `magic_<N>a_ask`、`magic_<N>b_ask`、`magic<N>b_unlock` |
-| `datapacks/manosaba/data/magics/function/magic_give/<N>/` | 发放 `magic<N>a_give`、`magic<N>b_give`、`magic<N>_unlock_give` |
-| `datapacks/manosaba/data/magics/function/magic_regive/<N>_<name>/` | 使用后重发 `magic<N>a_regive`、`magic<N>b_regive`、`magic<N>_unlock_regive` |
-| `datapacks/manosaba/data/magics/advancement/<N>_<name>/` | 入口进度 `magic<N>a.json`、`magic<N>b.json`、`magic<N>_unlock.json` |
+| `function/give/<N>/magic_<x>` | 发放三个技能的魔法道具，`x` 为 `a`（通常术）、`b`（联携术）、`c`（解放术）；开局分配后自动调用 |
+| `function/effection/<N>/<x>/magic_<x>_main` | 技能效果入口；触发器扣除 MP、写入冷却后调用它 |
+| `function/effection/<N>/<x>/magic_<x>_chantover` | 需要吟唱的魔法在吟唱结束后被重定向调用的函数 |
+| `function/effection/<N>/loop/magic_loop_start` | 玩家被分配到该魔法时自动调用，用来启动该魔法的自循环并写入初始化数据 |
+| `function/effection/<N>/` 其余目录 | 各技能的效果函数与子函数 |
+| `function/magic_properties` | 所有魔法的 `magicsort`、`name`、`role_name`、`role_color`、`difficulty`、`unlock_value`、`cd1` 至 `cd3`、`cd1d` 至 `cd3d`、`dmp1` 至 `dmp3` |
+| `function/magic_reset`、`player_reset`、`score_init` | 魔法杂项重置、玩家积分项重置、积分项初始化 |
+| `function/api/` | 吟唱、扣蓝、返蓝、指针等公共接口，见[接口](api.md) |
+| `advancement/ask/magic_a.json`、`magic_b.json`、`magic_c.json`、`magic_unlock.json` | 四个施法入口进度，由 `item_name` 为 `magic_a`、`magic_b`、`magic_c` 的触发器等触发 |
 
-1. 写效果函数 `effection/<N>_<name>/magic<N>a`。开头是组件头，先扣魔耗 `scoreboard players remove @s MP <数值>`，再设冷却 `scoreboard players set @s cd1 <秒数>`（`cd1` 以 s 为单位，写 5 表示 5 s；解放技写 `cd2`）。结尾清掉自己生成的标记、弹射物与展示实体。
-2. 写施法判定 `use/<N>_<name>/magic_<N>a_ask`：先 `advancement revoke @s only magics:<N>_<name>/magic<N>a`，再 `execute unless score @s MagicSort matches <N> run return fail`，然后调度对应的 `magic_regive` 并给玩家加 `regive<N>a` 标签，最后 `execute if entity @s[scores={MP=<消耗>..,cd1=0}] run function magics:effection/<N>_<name>/magic<N>a`。
-3. 写入口进度 `advancement/<N>_<name>/magic<N>a.json`：`trigger` 为 `consume_item`，条件 `items` 与 `components.item_model` 为 `magics:magic_<N>a`，`rewards.function` 指向第 2 步的 ask。B 技与解锁进度的区别只在 `item_model`（`magics:magic_<N>b`、`magics:magicb_unlock`）与 `custom_data`。
-4. 写发放函数 `magic_give/<N>/`：通常技放 `hotbar.6`，解放技与未解锁占位放 `hotbar.7`。物品是 `minecraft:coal`，组件含 `item_model`、`custom_name`、写明魔力消耗与冷却的 `lore`、`consumable`（`consume_seconds:0`、`animation:bow`、`sound:intentionally_empty`、`has_consume_particles:false`）与 `custom_data`。未解锁占位的 `custom_data` 写 `MagicSort` 与 `noDrop`，并加 `use_cooldown`。
-5. 写重发函数 `magic_regive/<N>_<name>/`：`item replace entity @a[tag=regive<N>a] hotbar.6 with ...` 重新写入同一件物品，然后 `tag @a remove regive<N>a`。
-6. 写解锁函数 `use/<N>_<name>/magic<N>b_unlock`：条件满足后把 `magic2` 置 1、设 `cd2`、播解锁音效，并调度 B 技重发。
-7. 登记编号：把 `datapacks/manosaba/data/manosaba/function/game/operation/magic/sort_random.mcfunction` 的 `random value 1..24` 改为新的最大编号。重复性检验在 `sort_random_macro`。
-8. 重置：新魔法的 `schedule clear`、临时标签与残留实体写进 `datapacks/manosaba/data/magics/function/magic_reset.mcfunction`；积分项写进 `datapacks/manosaba/data/magics/function/scoreboard/score_init.mcfunction`。两者已被 `manosaba:scoreboard/scoreboard_init` 直接调用。
-9. 早期 `magic` 命名空间另有一套登记：`magic:magic_properties` 的 `magic_base.<编号>`（冷却与魔耗）、`magic:api/ask` 的施法流程。现行 `magics` 的效果函数直接扣 `MP` 与设 `cd1`，不读 `magic_base`，两套的并存关系待确认。
+1. 写发放函数 `give/<N>/magic_a`、`magic_b`、`magic_c`，分别给玩家三个技能槽位的魔法道具（`minecraft:coal` 加 `item_name` 为 `magic_a`/`magic_b`/`magic_c` 等组件，以及名称、说明 lore）。模块说明见 `datapacks/manosaba/data/magic/function/README.md`。
+2. 写效果入口 `effection/<N>/<x>/magic_<x>_main`：由触发器在 MP、CD 检查通过后调用，效果结束后按需返回；结尾清掉自己生成的标记、弹射物与展示实体。需要吟唱的魔法在 main 中调用 `magic:api/chant/magic_chant_api {tick:<吟唱时长+1>,slot:<x>}`，吟唱结束后自动转交给 `magic_<x>_chantover`。
+3. 写循环 `effection/<N>/loop/magic_loop_start`：玩家分配到该魔法时会被执行，用来启动该魔法需要的自循环与初始化数据。
+4. 在 `magic_properties.mcfunction` 的 `magic:data magic_base` 中加 `<N>` 条目：`cd1` 至 `cd3` 为冷却整数部分（秒）、`cd1d` 至 `cd3d` 为小数部分（0.1 秒）、`dmp1` 至 `dmp3` 为魔力消耗、`unlock_value` 为解锁解放术所需的 `witchProg`；同时填 `magicsort`、`name`、`role_name`、`role_color`、`difficulty`。
+5. 如需技能指示器，在 `api/pointer/<N>/magicX_pointer` 写逻辑，并在对应的 `api/pointer/magicX_pointer_assign` 中按 `MagicSort` 条件登记（照 `magica_pointer`）。
+6. 重置：新魔法的 `schedule clear`、临时标签与残留实体写进 `magic_reset.mcfunction`；玩家积分项写进 `player_reset.mcfunction`，积分项创建写进 `score_init.mcfunction`。这些函数已被 `manosaba:scoreboard/scoreboard_init` 直接调用。
+7. 登记编号：把 `datapacks/manosaba/data/manosaba/function/game/operation/magic/sort_random.mcfunction` 的 `random value 1..15` 改为新的最大编号，并同步 `sort_random_macro`。
+8. 旧版 `magics` 的 `use/…_ask`、`magic_give`、`magic_regive`、`advancement/<N>_<name>/` 写法均已废弃，不要再按旧路径新增。
+
+## 新增施术道具（magic_book）
+
+施术道具在 `magic_book` 命名空间，由 Tiroaw 制作，包含魔法书（`magic_books/<编号>/give`）与书页（`paper/<编号>/give`、`paper/<编号>/effection/main`、`loop`、`anchor`、`ray` 等）。书页与魔法的编号 `magic_sort` 对应，`paper/<N>/effection/main` 是激活魔法后的效果入口。
+
+1. 新增法术类型：在 `paper/<N>/give.mcfunction` 写书页的发放函数，在 `paper/<N>/effection/main.mcfunction` 写效果入口；可参考 `paper/1/effection/` 与 `paper/2/effection/`。
+2. 书页可改属性只有 `custom_data` 中的 `magic_sort`、`max_damage`（最大使用次数）、`dmp`（魔力消耗）和 `item_name`；施术道具可改 `max_capacity`、`cast_enhancement`、`mp_consume`，其余 `custom_data` 与 `item_name` 不可改，否则会出 bug。
+3. 接口与触发流程见 `datapacks/manosaba/data/magic_book/介绍.md` 与 `magic_book/function/api/`。
 
 ## 新增道具
 
-道具按作者拆分命名空间（`props`、`props_skadi`、`props_tiroaw`、`props_rain`、`props_mtiao` 等），结构一致。下表用 `props` 代表任一作者命名空间。
+道具按作者拆分命名空间（`props`、`props_skadi`、`props_tiroaw`、`props_rain`、`props_mtiao`、`props_xlan`、`props_wyy` 等），结构一致。下表用 `props` 代表任一作者命名空间；`props_xlan`、`props_wyy` 是 2.5 新增的包，已登记进 `props_reset`、`props_scoreboard_init`（`props_xlan` 另登记进 `tick_running`）。
 
 | 目录或文件 | 内容 |
 |---|---|
@@ -51,7 +62,7 @@
 6. 重置写进 `props:props_reset` 或 `props:reset`，并把该函数加进 `datapacks/manosaba/data/manosaba/tags/function/props_reset.json`。
 7. 损坏检测写进 `props:break_test`，并加进 `datapacks/manosaba/data/manosaba/tags/function/break_test.json`。现有写法是 `execute if items entity @s weapon.mainhand copper_sword[item_model="manosaba:foil",damage=9] run return run function props:break_give/foil_break`。
 8. 每刻逻辑写进 `props:props_tick`，并加进 `datapacks/manosaba/data/manosaba/tags/function/tick_running.json`。
-9. 进入物资池：不需要写函数，直接把成品放进世界里的桶。地点物资桶在 z 坐标 1000 至 1011、y=41，`supplies:supply_frame/supply_give` 用 `item_num` 取第 `item_num` 号槽位。稀有度档位由 `tasks:task_frame/reward_give/random` 掷出的 `item_num` 决定，0 至 8、9 至 17、18 至 26 各为一档。带 `item_name` 为 `unique` 的槽位另有 (1029, 44, posZ) 的桶参与替换，机制待确认。
+9. 进入物资池：不需要写函数，直接把成品放进世界里的桶。旧版坐标 (1029, 45) 已废弃；新快照物资桶在 x=1017，z=1000 至 1011：工作行 y=42–43（`simulate_mode=0`）与 y=54–55（`simulate_mode=1`），主池 y=48–49 与 y=60–61，备用行 y=45–46 与 y=57–58（备用 z 到 1013）。`supplies:supply_frame/supply_give` 用 `item_num` 取第 `item_num` 号槽位；`supplies:function/supply_frame/random.mcfunction` 按 `simulate_mode` 与档位从工作行取值，`supply_reset` 会把主池复制回工作行。修改前先读 `supplies/function/frame.md`，具体档位对应仍以源码为准。
 10. 自定义配方放在 `props/recipe/<名字>.json`。原版配方已被 `datapacks/manosaba/data/minecraft/recipe/` 下的空配方整体覆盖，现有 19 个配方见[合成表](../systems/props/recipes.md)。
 
 ## 新增天赋
@@ -106,7 +117,7 @@
 1. 建任务目录，写 `group<序号>_start`：录入任务名与说明、初始化点位或 bossbar、启动检测自循环。参数从 `task:data` 的 `num` 取。
 2. 登记群体任务：在 `datapacks/manosaba/data/tasks/function/group/grouptask_assign/grouptask_assign.mcfunction` 中把 `random value 1..3` 改为新上限，并加 `execute if score manosaba:data taskNum matches <序号> run function tasks:group/<目录>/group<序号>_start`。
 3. 登记个人任务：在 `datapacks/manosaba/data/tasks/function/private/privatetask_assign/privatetask_macro.mcfunction` 中把调查的 `random value 1..5` 或探索的 `random value 1..15` 改为新上限，并加 `execute as @a[tag=private_task_assign,scores={taskType=2,taskNum=<序号>}] run function tasks:private/survey/<目录>/survey<序号>_start with storage task:data`。探索任务把 `taskType` 改为 3、`survey` 改为 `explore`。
-4. 奖励：任务完成时调用 `tasks:task_frame/reward_give/random`，参数 `posZ` 为物资桶编号，`general_random` 决定 `item_num`。该函数按 `role` 分 1、2 至 3、4 以上三档，转给 `reward_give/1`、`/2`、`/3`。
+4. 奖励：任务完成时调用 `tasks:task_frame/reward_give/random`，参数 `posZ` 为物资桶编号；函数掷 `supply_level` 1 至 100，再取 `item_num`：1 至 60 取 0 至 8，61 至 90 取 9 至 17，91 至 100 取 18 至 26。按 `role` 分 1、2 至 3、4 以上三档，转给 `reward_give/1`、`/2`、`/3`，分别从 (1027/1025/1023, 41, posZ) 的桶取物品；这三列在 y=46 还各有一排 15 个桶（z=1000 至 1014），用途待确认。
 5. 失败惩罚用 `tasks:task_frame/fail_punish/punish_assign`，按 `general_random` 分档：40 以下加压力、41 至 50 扣道具、51 至 60 扣 1 点生命上限、61 至 80 以 `damage 2 starve` 扣血、81 至 90 给虚弱、91 以上给缓慢。
 6. 重置：`tasks:task_frame/task_reset` 已由主框架调用；任务自身的点位、bossbar 与临时标签在任务的结束函数里清。
 7. 积分项写进 `datapacks/manosaba/data/tasks/function/scoreboard/scoreboard_init.mcfunction`，已由主框架直接调用。框架说明见 `datapacks/manosaba/data/tasks/function/frame.md` 与 `datapacks/manosaba/data/tasks/function/scoreboard/task_score.md`。
@@ -152,12 +163,11 @@ execute as @s[x=..,y=..,z=..,dx=..,dy=..,dz=..] unless entity @s[scores={locatio
 
 ## 文件位置
 
-- 魔法：`datapacks/manosaba/data/magics/`、`datapacks/manosaba/data/manosaba/function/game/operation/magic/`
-- 道具：`datapacks/manosaba/data/props/`、`datapacks/manosaba/data/props_skadi/`、`datapacks/manosaba/data/props_tiroaw/`、`datapacks/manosaba/data/props_rain/`、`datapacks/manosaba/data/props_mtiao/`
+- 魔法：`datapacks/manosaba/data/magic/`、`datapacks/manosaba/data/magic_book/`、`datapacks/manosaba/data/manosaba/function/game/operation/magic/`
+- 道具：`datapacks/manosaba/data/props/`、`datapacks/manosaba/data/props_skadi/`、`datapacks/manosaba/data/props_tiroaw/`、`datapacks/manosaba/data/props_rain/`、`datapacks/manosaba/data/props_mtiao/`、`datapacks/manosaba/data/props_xlan/`、`datapacks/manosaba/data/props_wyy/` 等
 - 天赋：`datapacks/manosaba/data/talent/`、`datapacks/manosaba/data/guide/advancement/talent/`
 - 饰品：`datapacks/manosaba/data/plugins/`
 - 任务：`datapacks/manosaba/data/tasks/`
 - 小游戏：`datapacks/manosaba/data/minigames/`
 - 地点：`datapacks/manosaba/data/manosaba/function/location/`
 - 公共登记标签：`datapacks/manosaba/data/manosaba/tags/function/`
-

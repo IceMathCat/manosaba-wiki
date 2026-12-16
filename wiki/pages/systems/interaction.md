@@ -6,7 +6,7 @@
 
 | 种类 | 怎么触发 | 作用 |
 |---|---|---|
-| 物资点 | 放大镜对准 | 搜出一件随机物资 |
+| 物资点（随机物资车） | 右键矿车后保持对准 | 逐件搜索并解锁物资 |
 | 取餐点 | 空手右键 | 领一份食物 |
 | 交通点（两扇门） | 手持螺丝刀右键 | 开合垃圾滑槽门 |
 | 椅子 | 右键 | 坐下 |
@@ -32,30 +32,41 @@
 
 ## 物资点
 
-- 物资点是房间里可以搜出道具的点，用放大镜对准后随机给出一件物资，之后该点失效。
-- 各个房间的物资点数量、刷新节奏与物品档次见[物资点](supplies.md)。
-- 常见外形有 12 种：卫生工具、通常书柜、通常储物柜、通常桌面、药品柜、奢侈品架、更衣柜(浴室)、壁炉、接客室桌面、图书馆桌面、娱乐室桌面、医务室桌面。这 12 种名称分别对应哪个房间，资料里没有写清。
+- 新版物资点不再是固定在房间家具上的盔甲架。每个刷新点由一辆头顶「⍰ 随机物资点 ⍰」的玩家头颅外观矿车表示，**右键矿车**开始搜索；用放大镜对准长按右键仍主要用于调查普通交互点。
+- 右键后须保持视线朝着这辆车；搜索会逐件显示占位图标、倒计时并在最后变色提示，随后把真实物品解锁到车内。每件耗时取决于该物品名称颜色，从约 0.6 秒到 7.2 秒不等；转开视角会停止本人记录，重新右键可继续。
+- 物资车每 30 秒尝试补充，单次数量随在线存活人数变化；每车普通模式 2～4 件、模拟模式 6～8 件。物品按两张 27 格加权表逐件独立抽取，不再使用旧版逐房间家具列表、三档点数或旧物品池编号。
+- 刷新位置标在房间里，右键目标的车而不是脚下的刷新标记；未完成的车不会自动回收。完整规则、概率、搜索时长见[物资点](supplies.md)。
 
 ```dev
-- 物资点是盔甲架实体，标签为 `supply` 加房间标签，`surveyenable=1` 表示当前可取。用放大镜对准后由 `supplies:supply_frame/supply_reward` 给出一件随机物资，随后 `surveyenable` 置 0。
-- 房间标签同时决定物资池的索引（`posZ` 1000 至 1011）。
+- 新模块位于 `supplies:function/supply_frame/searching_chest/`。触发仍是 `player_interacted_with_entity`：`supplies:advancement/interaction_with_minecart.json` 只匹配 `type=chest_minecart` 且 `Tags` 含 `unfinish` 的实体，奖励 `monitor/click/start`。
+- 世界里的刷新标记是仅带 `chest_spawner` 的隐形盔甲架；`summon_chest/init` 在其位置生成 `chest_minecart` 并 `ride @s mount`，外观 `DisplayState:player_head`、`Silent:true`、`Invulnerable:true`、自定义名渐变橙色「⍰ 随机物资点 ⍰」。
+- 旧页的 `supply` 房间标签、`surveyenable`、`supply_reward` 与 12 种具名家具物资点均不再是新版入口；`interaction/markdown.md` 的 `rscP` 等标识在函数中也未引用。保留的旧 `chest/container_reset` 只作旧容器清理。
+```
 
-| 房间标签 | 所在房间 | 物资池索引 |
-|---|---|---|
-| `dining_table` | 食堂 | 1000 |
-| `storage_room` | 杂物处 | 1001 |
-| `outside` | 室外 | 1002 |
-| `atrium` | 中庭 | 1003 |
-| `shower_room` | 淋浴房 | 1004 |
-| `libaray` | 图书馆 | 1005 |
-| `play_room` | 娱乐室 | 1006 |
-| `lobby_table` | 大厅 | 1007 |
-| `burn_room` | 焚烧炉 | 1008 |
-| `noah_studio` | 诺亚的画室 | 1009 |
-| `infirmary` | 医务室 | 1010 |
-| `museum` | 展览厅 | 1011 |
+## 快捷功能键（快捷栏第 9 格）
 
-- `interaction/markdown.md` 另列出上述 12 种具名物资点，标签记为 `rscP`。该标签在函数中未出现，与房间标签的对应关系待确认；房间一列按标签名推断，实体实际位置以世界数据为准。
+游戏过程中，快捷栏最右侧的第 9 格是统一的**功能键**：外观按当前模式变化，物品名称统一为功能键类型；**把这一格的物品丢出去**即可切换到下一个可用功能。切换时有切石机选择音效，新按钮会立即补回同一格。
+
+| 内部序号 | 功能 | 图标外观 | 右键/持有作用 | 何时可切到 |
+|---:|---|---|---|---|
+| 0 | 放大镜（搜查） | 金色放大镜 | 对准普通可交互点长按右键调查；道具卡住时蹲下使用 | 始终可用；每局开始默认此项 |
+| 1 | 地图 | 铁锭外观的地图功能键 | 打开地图 | 始终可用 |
+| 2 | 跳过投票 | 铁锭／煤外观的跳过键 | 赞成时投跳过票；已投时显示取消跳过 | 仅当日流程允许跳过投票时；已投票时自动变为取消跳过 |
+| 3 | 个人档案 | 煤外观的档案键 | 右键打开个人档案 | 仅审判阶段可用 |
+| 4 | 发言 | 煤外观的发言键 | 发言 | 仅发言阶段可用 |
+| 5 | 打断 | 煤外观的打断键 | 打断他人发言 | 仅可打断阶段可用 |
+| 6 | 回绕 | — | 序号 6 只作循环边界，自动回到 0 | — |
+
+- 轮换顺序为 0 → 1 → 2 → 3 → 4 → 5 → 0；不可用的功能会被自动跳过。例如不能跳过时从地图直接到档案；非审判阶段跳过档案到发言；发言与打断互斥，只有一个会出现。
+- 系统也会直接切换：审判开始会把玩家切到个人档案，审判结束切回放大镜；发言或打断开放时分别切到对应功能，发言结束后回到档案。因此实际看到哪一项以当前流程为准。
+- 所有功能键都占快捷栏第 9 格，不会另占地图格或跳过格。丢出的是这一格的按钮；系统会清理附近落地的功能键并补发新按钮。该按钮是特殊功能道具，不是普通可自由丢弃的物资。
+
+```dev
+- 快捷栏槽位 `hotbar.8`；物品组件 `item_name="hotbar_function_button"`、`custom_data={noDrop:1b}`。放大镜本体为 coal + `item_model="manosaba:magnify"`，名称里写有「(丢出切换功能)」。地图/跳过/档案等也是 coal 或 iron_ingot + `item_name=hotbar_function_button`，由 `interactive_props/give/` 与 `interactive_props/regive/` 重发。
+- 切换入口：`framework/players/inventory/slot_limit/item_test.mcfunction` 第131行：对 `@a[tag=slot_testing]`，若附近存在 `@e[type=item,predicate=manosaba:is_function_button,limit=1]`，调用 `framework/players/inventory/inv_hotbar_function/hotbar_function_switch`。谓词 `manosaba:is_function_button` 检查 `Item.components."minecraft:item_name" == "hotbar_function_button"`；所以丢出按钮即触发。随后 `item_kill` 清掉落。
+- `hotbar_function_switch`：先播放 `ui.stonecutter.select_recipe`；`unless function_switch matches 6` 加 1；然后四道跳过条件：到2时若 `manosaba:data canSkip` 不为1再加1；到3时若 `judge_start` 不为1加1；到4时若 `canSpeech` 不为1加1；到5时若 `canSpeech` 不为2加1。到6则置0。再按最终值调用 give/regive：0→magnify；1→map；2→skip（若 `skip_vote=1` 则 unskip）；3→profile；4→speech；5→interrupt。
+- 初始与强制切换：`game/game_start` 把 ready 玩家 `function_switch=0`；`tribunal_start`→3，`tribunal_end`→0，`execution_start`→0；`interactive_props/effection/enable_speech`→4、`enable_interrupt`→5、`disable_speech`→3。`game_progress_1s` 对未赋值者补0。
+- `give/magnify` 使用 `coal[item_model="manosaba:magnify", item_name="hotbar_function_button", custom_data={"noDrop":1b}, consumable={animation:bow,consume_seconds:1.3,...}, !max_stack_size]`；名称固定「◈ 放大镜◈ (丢出切换功能)」，lore 写长按右键调查及蹲下使用。
 ```
 
 ## 取餐点
@@ -68,7 +79,7 @@
 | 会客厅取餐点 | 会客厅 | 空手右键 | 同上 |
 
 - 「不可名状的糊状物」是迷之炖菜，营养 6、饱和度 8。
-- 食用后获得 6 秒反胃，意志力下降。
+- 食用后获得 6 秒反胃，魔女化上升。
 - 手里拿着东西右键取餐点，会提示要空手右键。
 
 ```dev

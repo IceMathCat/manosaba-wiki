@@ -1,19 +1,22 @@
 """生成“按获取途径查道具”页（systems/props/by-source.md）。
 
-用法：python wiki/tools/gen_props_by_source.py
+用法：MANOSABA_WORLD=<世界存档目录> python wiki/tools/gen_props_by_source.py
 
 物资点表与任务奖励表直接读地图存档（region/ 里的方块实体），其余各节读现有页面，
 不改它们：
   pages/systems/props/*.md   各条目的“获取途径”行、index.md 的汇总表、recipes.md 的配方
   pages/gameplay/tasks.md    探索、调查任务的编号与名字
-  pages/systems/supplies.md  找不到存档时退回的旧物品池表
 
-世界存档目录默认为 wiki 的上一级，可用环境变量 MANOSABA_WORLD 覆盖。
-找不到存档时退回旧逻辑（读 supplies.md 的物品池表与道具页文字），并在页面顶部写一行说明。
+新物资点模板在 x=1017：普通/稀有池的 master 行是 y=49/48（万圣惊魂夜为 y=61/60），
+运行行由 supply_reset 从 master 克隆到 y=42/43（万圣节 54/55），替补行是 y=45/46、57/58。
+这里读 master 行，避免运行时被 unique 替换过。读不到存档时直接报错，不再静默退回旧文本。
+
+世界存档目录默认为 wiki 的上一级，可用环境变量 MANOSABA_WORLD 覆盖；换新快照时必须显式设置。
 """
 import glob
 import json
 import os
+import re
 import sys
 
 import mcworld
@@ -25,19 +28,31 @@ WORLD = os.environ.get("MANOSABA_WORLD") or os.path.dirname(WIKI)
 
 RARITY = ["红", "橙", "紫", "蓝", "绿", "白", "灰"]   # 排序用，稀有度高在前
 ROLES = ["预备魔女", "共犯", "魔女", "杀意魔女"]
-TIERS = ["低", "中", "高"]
+POOLS = ["普通", "稀有"]   # 新物资点两行：普通=旧低/中区段，稀有=高价值区段；无 低/中/高 档
 # 按身份提示时随机数的上限：下标超过上限就取不到。
 ROLE_MAX = {"预备魔女": 21, "共犯": 15, "魔女": 11, "杀意魔女": 20}
 # 任务提示走到通用提示时随机数是 1 至 16（八成）或 1 至 7（两成），与身份无关。
 GENERAL_MAX = 16
 
-# 物资点模板木桶：x 1029，y 45；同一 z 的 y 44 是备用行。
-SUPPLY_ROOMS = [(1000, "餐厅"), (1001, "杂物间"), (1002, "屋外"), (1003, "中庭"),
-                (1004, "淋浴间"), (1005, "图书馆"), (1006, "娱乐室"), (1007, "会客厅"),
-                (1008, "焚烧室"), (1009, "画室"), (1010, "医务室"), (1011, "博物馆")]
-POOL_X, POOL_MAIN_Y, POOL_BACK_Y = 1029, 45, 44
-# 图书馆与焚烧室抽到 100 级时改为在 1 至 26 号槽位里随机，26 号槽单独成行。
-TOP_ROOMS = ("图书馆", "焚烧室")
+# beta2.5.0 的物资点模板木桶：x=1017。z=1000 是演示池，不算实际物资房。
+SUPPLY_ROOMS = [(1001, "杂物间"), (1002, "中庭"), (1003, "浴室"),
+                (1004, "图书馆"), (1005, "娱乐室"), (1006, "大厅桌面"),
+                (1007, "焚烧室"), (1008, "画室"), (1009, "展览室"),
+                (1010, "医务室"), (1011, "餐桌")]
+POOL_X = 1017
+# 池名 -> (master 行, 替补行)。普通池是运行行 y=43 / 万圣节 y=55，稀有池是 y=42 / y=54。
+NORMAL_SUPPLY_LAYOUT = {"普通": (49, 46), "稀有": (48, 45)}
+HALLOWEEN_SUPPLY_LAYOUT = {"普通": (61, 58), "稀有": (60, 57)}
+# 房间名异写，写获取途径时可用“浴室”“浴室·普通”“浴室·普通池”等；旧“低/中/高档”不再接受。
+ROOM_ALIASES = {"杂物": "杂物间", "展览厅": "展览室", "大厅": "大厅桌面"}
+POOL_ALIASES = {"普通": "普通", "普通池": "普通", "普通行": "普通",
+                "基础": "普通", "基础池": "普通", "基础行": "普通",
+                "稀有": "稀有", "稀有池": "稀有", "稀有行": "稀有"}
+LEGACY_MARKERS = ("旧版", "旧页", "已停用", "已移除")
+NEGATIVE_MARKERS = ("没有查到", "没有发放", "没有正常获取", "无发放", "未查到",
+                    "没有获得", "找不到", "都没有", "不在本快照", "当前拿不到",
+                    "没有任何", "没有正常获取途径")
+LEGACY_TALENT = "旧版天赋（2.5.0 已移除）"
 
 # 任务木桶：y 41；探索 1 至 15 用 z 999+序号，调查任务与对应的探索任务共用一行。
 TASK_Y = 41
@@ -134,6 +149,8 @@ def read_sources():
     """[(道具页, 条目名, [片段…])]"""
     rows = []
     pages = ["common.md", "general.md"]
+    if os.path.isfile(os.path.join(PROPS, "food.md")):
+        pages.append("food.md")
     pages += [os.path.basename(p) for p in sorted(glob.glob(os.path.join(PROPS, "pack-*.md")))]
     for page in pages:
         cur = None
@@ -159,7 +176,10 @@ def frag_category(seg):
         return "武器点位"
     if seg.startswith("任务奖励的木桶里预置"):
         return "预置"
-    if seg.startswith("当前地图里没有查到发放途径"):
+    # 旧版口径（含旧页所列、旧天赋、停用配方）先归档，不能当作当前来源。
+    if seg.startswith("由天赋「") or any(k in seg for k in LEGACY_MARKERS):
+        return "旧版"
+    if any(k in seg for k in NEGATIVE_MARKERS):
         return "无"
     return "其他"
 
@@ -231,12 +251,22 @@ def bracketed(name):
     return "「%s」" % name
 
 
-def place_tier(slot):
-    if slot <= 8:
-        return "低"
-    if slot <= 17:
-        return "中"
-    return "高"
+def supply_prob(pool, slot):
+    """一次抽格命中该池该槽位的概率（百分数）。
+
+    来自 supply_frame/summon_chest/random.mcfunction 的 1..5000 区间：
+    普通池 0..14 号每格 4%、15..26 号每格 2%（共 84%）；
+    稀有池 0..2 号每格 2%、3..20 号每格 0.5%、21..24 号每格 0.24%、25..26 号每格 0.02%（共 16%）。
+    """
+    if pool == "普通":
+        return 4.0 if slot <= 14 else 2.0
+    if slot <= 2:
+        return 2.0
+    if slot <= 20:
+        return 0.5
+    if slot <= 24:
+        return 0.24
+    return 0.02
 
 
 def slots_of(be):
@@ -252,65 +282,84 @@ def items_of(be):
     return [mcworld.stack_info(it) for it in be.get("Items") or []]
 
 
+def read_supply_mode(blocks, layout):
+    """从 x=1017 的 master/替补块读出 {z: {池名: (master 槽位, 替补槽位)}}。"""
+    out = {}
+    for z, _ in SUPPLY_ROOMS:
+        pools = {}
+        for pool in POOLS:
+            master_y, back_y = layout[pool]
+            master_be = blocks.get((z, master_y))
+            back_be = blocks.get((z, back_y))
+            master = slots_of(master_be) if master_be else {}
+            if master:
+                pools[pool] = (master, slots_of(back_be) if back_be else {})
+        if pools:
+            out[z] = pools
+    return out
+
+
 def read_world():
-    """读物资点模板木桶与任务木桶；读不到时返回 None。"""
+    """读新物资点 master 桶（普通+万圣节）与任务桶；读不到返回 None。"""
     if not os.path.isdir(os.path.join(WORLD, "region")):
         return None
     mcworld.set_root(WORLD)
-    main, back = {}, {}
-    for _, _, be in mcworld.scan_blocks(POOL_X, 990, POOL_X, 1030):
-        if be.get("x") != POOL_X:
-            continue
-        if be.get("y") == POOL_MAIN_Y:
-            main[be.get("z")] = slots_of(be)
-        elif be.get("y") == POOL_BACK_Y:
-            back[be.get("z")] = slots_of(be)
-    if not main:
+    blocks = {}
+    for _, _, be in mcworld.scan_blocks(POOL_X, 1000, POOL_X, 1011):
+        if be.get("x") == POOL_X and be.get("id") == "minecraft:barrel":
+            blocks[(be.get("z"), be.get("y"))] = be
+    normal = read_supply_mode(blocks, NORMAL_SUPPLY_LAYOUT)
+    if not normal:
         return None
+    halloween = read_supply_mode(blocks, HALLOWEEN_SUPPLY_LAYOUT)
     task = {}
     x0, x1 = min(TASK_X.values()), max(TASK_X.values())
     for _, _, be in mcworld.scan_blocks(x0, 990, x1, 1030):
-        if be.get("y") == TASK_Y:
+        if be.get("y") == TASK_Y and be.get("id") == "minecraft:barrel":
             task.setdefault(be.get("x"), {})[be.get("z")] = items_of(be)
-    return main, back, task
+    return normal, halloween, task
 
 
-def supply_rows(main, back):
-    """物资点木桶 -> ([(房间, 档次, 名称, 槽位数, 备注)], 屋外物品名)。"""
-    rows, outdoor = [], []
+def supply_rows(pools):
+    """物资点 master 池 -> [dict(room, pool, name, p, count, note, replacement)]。
+
+    p 是该组槽位中每一格被一次抽取命中的概率（百分数）；count 是同概率槽位数。
+    稀有池里 item_name="unique" 的格被抽中后，store_macro 会把它临时换成替补行同槽位，
+    所以把两类行都列出：原格带“唯一…”备注，替补行标 replacement。概率按 master 原格计算。
+    """
+    rows = []
     for z, room in SUPPLY_ROOMS:
-        items = main.get(z) or {}
-        backup = back.get(z) or {}
-        if not items:
-            continue
-        if room == "屋外":
-            for slot in sorted(items):
-                name = item_name(items[slot])
-                if name not in outdoor:
-                    outdoor.append(name)
-            continue
-        groups = {}
-        repl = []
-        for slot in sorted(items):
-            info = items[slot]
-            name = item_name(info)
-            tier = place_tier(slot)
-            notes = []
-            if room in TOP_ROOMS and slot == 26:
-                notes.append("仅 100 级档（1 至 26 号槽位）")
-            if info["unique"] and slot in backup:
-                other = item_name(backup[slot])
-                notes.append("唯一：被搜走后该格换成%s" % bracketed(other))
-                repl.append((room, tier, other, 1, "%s被搜走后该格换成" % bracketed(name)))
-                REPL_PLACES.add((room, tier, canon(other)))
-            if notes:
-                rows.append((room, tier, name, 1, "；".join(notes)))
+        by_pool = pools.get(z) or {}
+        for pool in POOLS:
+            if pool not in by_pool:
                 continue
-            groups[(tier, name)] = groups.get((tier, name), 0) + 1
-        for (tier, name), count in groups.items():
-            rows.append((room, tier, name, count, ""))
-        rows.extend(repl)
-    return rows, outdoor
+            master, backup = by_pool[pool]
+            groups = {}
+            for slot in sorted(master):
+                info = master[slot]
+                name = item_name(info)
+                p = supply_prob(pool, slot)
+                notes = []
+                if info["unique"]:
+                    other = backup.get(slot)
+                    if other is not None:
+                        other_name = item_name(other)
+                        notes.append("唯一：被搜走后该格换成%s" % bracketed(other_name))
+                        rows.append({
+                            "room": room, "pool": pool, "name": other_name, "p": p,
+                            "count": 1, "note": "%s被搜走后该格换成" % bracketed(name),
+                            "replacement": True,
+                        })
+                    else:
+                        notes.append("唯一")
+                key = (name, p, "；".join(notes))
+                groups[key] = groups.get(key, 0) + 1
+            for (name, p, note), count in groups.items():
+                rows.append({
+                    "room": room, "pool": pool, "name": name, "p": p,
+                    "count": count, "note": note, "replacement": False,
+                })
+    return rows
 
 
 def task_label(kind, num, names):
@@ -433,8 +482,22 @@ def task_claims(sources, names):
     return out
 
 
+def normalize_room(room):
+    room = room.strip()
+    return ROOM_ALIASES.get(room, room)
+
+
+def delegates_to_by_source(segs):
+    """获取途径写成“见[来源与概率](by-source.md)”的条目，不再逐房间/任务抄写。"""
+    return any("来源与概率" in seg and "by-source.md" in seg for seg in segs)
+
+
 def supply_places(seg):
-    """物资点（…）片段 -> [(房间, 档次)]。片段后面还可能跟着一句说明，只取括号里的部分。"""
+    """物资点（…）片段 -> [(房间, 池 或 None)]。
+
+    beta2.5.0 起没有低/中/高档；写成“物资点（浴室·普通、浴室·稀有）”，也可“物资点（浴室·普通池）”。
+    只写“物资点（浴室）”表示该房间的普通+稀有池都算；兼容“浴室·基础池”→普通。
+    """
     rest = seg[len("物资点（"):]
     depth, inner = 1, ""
     for ch in rest:
@@ -447,12 +510,29 @@ def supply_places(seg):
         inner += ch
     out = []
     for part in split_top(inner, "、"):
-        room = part
-        for ch in ("（", "·"):
-            room = room.split(ch)[0]
-        tiers = [t for t in TIERS if t + "档" in part]
-        for t in tiers or ["高"]:
-            out.append((room.strip(), t))
+        # 页面常带说明：“图书馆·普通（100 级时全池）”“医务室·普通2%×6格”
+        # “图书馆（100 级时全池）”。括号内是概率/等级注释，不属于房间或池名。
+        part = re.sub(r"[（(][^（）()]*[）)]", "", part).strip()
+        if not part:
+            continue
+        room, pool = part, None
+        for sep in ("·", "•", "/"):
+            if sep in part:
+                room, _, tail = part.partition(sep)
+                tail = tail.strip().replace(" ", "")
+                for base in ("普通", "稀有"):
+                    if tail.startswith(base):
+                        tail = base
+                        break
+                if tail.endswith("池") or tail.endswith("行"):
+                    pool = tail[:-1]
+                else:
+                    pool = tail
+                break
+        room = normalize_room(room)
+        if pool is not None:
+            pool = POOL_ALIASES.get(pool, pool)
+        out.append((room, pool))
     return out
 
 
@@ -474,7 +554,7 @@ def parse_other(seg):
     for junk in ("，见[合成表](recipes.md)", "见[合成表](recipes.md)"):
         seg = seg.replace(junk, "")
     if seg.startswith("由天赋「") and seg.endswith("」发放"):
-        return "天赋", seg
+        return LEGACY_TALENT, seg
     if "任务系统" in seg:
         return "任务系统", seg
     if seg.startswith("存活玩家只剩"):
@@ -535,57 +615,26 @@ def read_task_names():
     return out
 
 
-def legacy_supply_rows():
-    """找不到存档时退回：读 supplies.md 的“可搜出的内容”表。"""
-    path = os.path.join(PAGES, "systems", "supplies.md")
-    try:
-        with open(path, encoding="utf-8") as f:
-            text = f.read()
-    except OSError:
-        return [], []
-    if "## 可搜出的内容" not in text:
-        return [], []
-    sec = text.split("## 可搜出的内容", 1)[1].split("```", 1)[0]
-    rows, outdoor = [], []
-    for line in sec.split("\n"):
-        line = line.strip()
-        if not line.startswith("|") or set(line) <= set("|- "):
-            continue
-        cells = [c.strip() for c in line.strip("|").split("|")]
-        if len(cells) < 4 or cells[0] == "房间":
-            continue
-        for tier, cell in zip(TIERS, cells[1:4]):
-            if cell in ("—", ""):
-                continue
-            for part in cell.split("；")[0].split("、"):
-                part = part.strip()
-                if not part:
-                    continue
-                name, cnt = part, 1
-                if "×" in part:
-                    head, _, tail = part.rpartition("×")
-                    if head.strip() and tail.strip().isdigit():
-                        name, cnt = head.strip(), int(tail)
-                if cells[0] == "屋外":
-                    if name not in outdoor:
-                        outdoor.append(name)
-                    continue
-                rows.append((cells[0], tier, name, cnt, ""))
-    return rows, outdoor
+def pct_text(p):
+    """概率百分数 -> 不带多余 0 的字符串。"""
+    s = ("%.4f" % p).rstrip("0").rstrip(".")
+    return s + "%"
 
 
-def legacy_task_rows(sources, names):
-    """找不到存档时退回：按道具页写的任务奖励出表。"""
-    claims = task_claims(sources, names)
-    out = []
-    for label in sorted(claims, key=task_key):
-        note = ""
-        key = task_key(label)
-        if key[0] == 1:
-            note = "与探索 %d 共用同一行木桶" % SURVEY_SHARE[key[1]]
-        cells = [(name, {r: "✓" for r in claims[label][name]}, note) for name in claims[label]]
-        cells.sort(key=lambda c: (rarity_key(c[0]), c[0]))
-        out.append((label, cells))
+def supply_table_lines(rows):
+    room_order = [name for _, name in SUPPLY_ROOMS]
+    ordered = sorted(rows, key=lambda r: (room_order.index(r["room"]), POOLS.index(r["pool"]),
+                                          -r["p"], -r["count"], rarity_key(r["name"]),
+                                          r["name"], r["replacement"]))
+    out = ["<!-- filter: 房间, 池, 稀有度 -->",
+           "| 房间 | 池 | 道具 | 稀有度 | 单次概率 | 格数 | 备注 |",
+           "|---|---|---|---|---|---|---|"]
+    for r in ordered:
+        cell, rar = resolve_item(r["name"], "物资点")
+        prob = "—" if r["replacement"] else pct_text(r["p"])
+        count = "×%d" % r["count"] if r["count"] > 1 else "1"
+        out.append("| %s | %s | %s | %s | %s | %s | %s |" % (
+            r["room"], r["pool"], cell, rar, prob, count, r["note"]))
     return out
 
 
@@ -596,36 +645,34 @@ def main():
     PAGE_MAP = {(page, name): segs for page, name, segs in sources}
     TASK_NAMES = read_task_names()
     world = read_world()
-    fallback = world is None
-    if fallback:
-        rows, outdoor = legacy_supply_rows()
-        task_list = legacy_task_rows(sources, TASK_NAMES)
-        preset = {}
-        task = {}
-    else:
-        main_barrels, back_barrels, task = world
-        rows, outdoor = supply_rows(main_barrels, back_barrels)
-        task_list = task_rows(task, TASK_NAMES)
-        preset = preset_items(task)
+    if world is None:
+        raise SystemExit("找不到 beta2.5.0 物资点模板（%s 下 x=1017）；请用 MANOSABA_WORLD 指向参考世界，"
+                         "例如 MANOSABA_WORLD=D:\\work\\AI\\manosaba-beta2.5.0-ref\\world" % WORLD)
+    normal_pools, halloween_pools, task = world
+    rows = supply_rows(normal_pools)
+    halloween_rows = supply_rows(halloween_pools)
+    task_list = task_rows(task, TASK_NAMES)
+    preset = preset_items(task)
     recipes = read_recipes()
 
     # 名字 -> 物资点位置，供“另有物资点来源”与核对使用。
     places = {}
-    for room, tier, name, count, note in rows:
-        pair = (room, tier)
-        if pair not in places.setdefault(canon(name), []):
-            places[canon(name)].append(pair)
+    for r in rows:
+        pair = (r["room"], r["pool"])
+        if pair not in places.setdefault(canon(r["name"]), []):
+            places[canon(r["name"])].append(pair)
     real_supply = set()
-    for room, tier, name, count, note in rows:
-        if room != "屋外":
-            real_supply.add(canon(name))
+    for r in rows:
+        real_supply.add(canon(r["name"]))
 
-    weapons, others = [], []
+    weapons, others, legacy_rows = [], [], []
     for page, name, segs in sources:
         for seg in segs:
             cat = frag_category(seg)
             if cat == "武器点位":
                 weapons.append((name, seg))
+            elif cat == "旧版":
+                legacy_rows.append((name, seg))
             elif cat == "其他" and "合成" not in seg:
                 others.append((name, seg))
     real_other = set()
@@ -638,30 +685,29 @@ def main():
             if name and marks:
                 task_source.add(canon(name))
 
-    out = ["# 按获取途径查道具", ""]
-    if fallback:
-        out += ["未找到地图存档，物资点与任务奖励两节取自道具页文字", ""]
-    out += ["本页由脚本生成，不要手改。物资点与任务奖励两节直接读自地图存档，"
-            "其余各节取自道具页与合成表。想知道某个物资点、某个任务或某个武器点位能拿到什么，"
-            "从这里查；每件道具链接到对应的道具页。", ""]
+    out = ["# 按获取途径查道具", "",
+           "本页由脚本生成，不要手改。物资点与任务奖励两节直接读自地图存档，"
+           "其余各节取自道具页与合成表。想知道某个物资点、某个任务或某个武器点位能拿到什么，"
+           "从这里查；每件道具链接到对应的道具页。", ""]
 
-    # 物资点
+    # 普通物资点
     out += ["## 物资点", "",
-            "每行是一件道具。槽位是它在房间物品池里占的格数，占得越多越容易搜到。"
-            "物资点的规则见[物资点](../supplies.md)。", "",
-            "<!-- filter: 房间, 档次, 稀有度 -->",
-            "| 房间 | 档次 | 道具 | 稀有度 | 槽位 | 备注 |", "|---|---|---|---|---|---|"]
-    room_order = [r for z, r in SUPPLY_ROOMS if r != "屋外"]
-    rows_sorted = sorted(rows, key=lambda r: (room_order.index(r[0]), TIERS.index(r[1]),
-                                             -r[3], rarity_key(r[2]), r[2]))
-    for room, tier, name, count, note in rows_sorted:
-        cell, rar = resolve_item(name, "物资点")
-        out.append("| %s | %s | %s | %s | %s | %s |" % (
-            room, tier, cell, rar, "×%d" % count if count > 1 else "1", note))
-    n_pool = len(rows_sorted)
-    out += ["", "图书馆与焚烧室抽到 100 级时改为在 1 至 26 号槽位里随机（0 号槽取不到）。", ""]
-    if outdoor:
-        out += ["屋外的物品池里还有 %s，但屋外没有放置物资点，实际搜不到。" % "、".join(outdoor), ""]
+            "每行是一个房间、一个池里同概率的一组槽位；同种道具落在不同概率的格位时会分列。"
+            "每次搜索从房间的普通池（84%）或稀有池（16%）抽一格，共抽 2–4 件（万圣惊魂夜 6–8 件），"
+            "每件独立重抽。“单次概率”是一抽命中该组任一格的概率，“格数”是同概率的槽位数；"
+            "两者相乘是一次搜索的期望件数。物资点的规则见[物资点](../supplies.md)。", ""]
+    out += supply_table_lines(rows)
+    n_pool = len(rows)
+    out += ["", "普通池前 15 格每格 4%、后 12 格每格 2%；稀有池的 2%、0.5%、0.24%、0.02% "
+                "四组分别有 3、18、4、2 格。", ""]
+
+    # 万圣惊魂夜物资点
+    out += ["## 万圣惊魂夜物资点", "",
+            "仅“万圣惊魂夜”模式启用；普通对局的物资点不会抽这一组池子。"
+            "池名、概率与格位的读法同上面的普通物资点；每次搜索抽 6–8 件。", ""]
+    out += supply_table_lines(halloween_rows)
+    n_event = len(halloween_rows)
+    out.append("")
 
     # 任务奖励
     out += ["## 任务奖励", "",
@@ -737,6 +783,24 @@ def main():
         out.append("| %s | %s | %s | %s |" % (kind, src, cell, rar))
     out.append("")
 
+    # 旧版来源：2.5.0 已移除的天赋、旧配方等只在这里留档，不算当前获取途径
+    legacy_seen, legacy_unique = set(), []
+    for name, seg in legacy_rows:
+        if (name, seg) in legacy_seen:
+            continue
+        legacy_seen.add((name, seg))
+        legacy_unique.append((name, seg))
+    legacy_unique.sort(key=lambda x: (rarity_key(x[0]), x[0], x[1]))
+    out += ["## 旧版来源（2.5.0 已移除）", "",
+            "这里仅保留旧页面提到的历史来源。2.5.0 已移除天赋系统并停用了这些旧配方／发放方式，"
+            "它们不计入当前获取途径。", "",
+            "| 道具 | 稀有度 | 旧版说明（当前不适用） |", "|---|---|---|"]
+    for name, seg in legacy_unique:
+        cell, rar = resolve_item(name, "其他")
+        out.append("| %s | %s | %s |" % (cell, rar, seg))
+    n_legacy = len(legacy_unique)
+    out.append("")
+
     # 任务木桶里预置但正常流程抽不到
     out += ["## 任务木桶里预置但正常流程抽不到", "",
             "这些道具在任务木桶里，但只排在第 1 格或第 24 至 27 格，正常流程抽不到。", "",
@@ -751,7 +815,7 @@ def main():
             why.append("第 24 至 27 格，只有随机数被惩罚或魔法改写时才可能取到")
         where = [p for p in places.get(canon(name), []) if p[0] != "屋外"]
         if where:
-            why.append("另有物资点来源：%s" % "、".join("%s·%s档" % p for p in where))
+            why.append("另有物资点来源：%s" % "、".join("%s·%s" % p for p in where))
         preset_rows.append((name, idxs, labels, why))
     preset_rows.sort(key=lambda p: (rarity_key(p[0]), p[0]))
     for name, idxs, labels, why in preset_rows:
@@ -765,7 +829,6 @@ def main():
             "这些道具在正常流程里没有来源。", "",
             "| 道具 | 稀有度 | 原因 |", "|---|---|---|"]
     preset_forms = {canon(name) for name in preset}
-    outdoor_forms = {canon(name) for name in outdoor}
     # 同一个名字可能出现在两个道具页，片段合起来判断。
     merged = {}
     for page, name, segs in sources:
@@ -776,17 +839,15 @@ def main():
     lost = []
     for name, segs in merged.items():
         key = canon(name)
+        if "已删除" in name:
+            continue   # 仅保留在来源包迁移说明里，不进当前拿不到表
         if key in preset_forms:
             continue
         if key in real_supply or key in task_source:
             continue
         unfixable = [s for s in segs if "实际拿不到" in s]
-        no_path = all(s.startswith("当前地图里没有查到发放途径") for s in segs)
-        claimed_outdoor = any(s.startswith("物资点（") and "屋外" in s for s in segs)
-        only_outdoor = key in outdoor_forms and key not in real_other
-        if only_outdoor and (unfixable or no_path or claimed_outdoor):
-            lost.append((name, "只在屋外的物品池里，屋外没有放置物资点"))
-        elif unfixable:
+        no_path = all(frag_category(s) in ("无", "旧版") for s in segs)
+        if unfixable:
             lost.append((name, unfixable[0]))
         elif no_path:
             lost.append((name, "当前地图里没有查到发放途径"))
@@ -800,25 +861,36 @@ def main():
     with open(os.path.join(PROPS, "by-source.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
 
-    print("已生成 by-source.md（%s）：" % ("读自地图存档 " + WORLD if not fallback else "未找到存档，退回旧逻辑"))
-    print("  物资点 %d 行" % n_pool)
+    print("已生成 by-source.md（读自地图存档 %s）：" % WORLD)
+    print("  物资点 %d 行（普通池）" % n_pool)
+    print("  万圣惊魂夜物资点 %d 行" % n_event)
     print("  任务奖励 %d 行" % n_task)
     print("  武器点位 %d 行" % len(weapon_rows))
     print("  合成 %d 行" % len(recipe_cells))
     print("  其他途径 %d 行" % len(other_rows))
+    print("  旧版来源 %d 行（2.5.0 已移除，不计入当前来源）" % n_legacy)
     print("  预置但抽不到 %d 行" % n_preset)
     print("  当前拿不到 %d 行" % len(lost))
-    check_supply(sources, rows, outdoor)
-    check_tasks(task_claims(sources, TASK_NAMES), task_list)
-    check_pages(rows, task)
+    check_supply(sources, rows)
+    delegated = {canon(name) for page, name, segs in sources if delegates_to_by_source(segs)}
+    check_tasks(task_claims(sources, TASK_NAMES), task_list, delegated)
+    check_pages(rows + halloween_rows, task)
     return 0
 
 
-def check_supply(sources, rows, outdoor):
+def check_supply(sources, rows):
     """道具页写的物资点与存档对不上的地方。"""
-    pool = {}
-    for room, tier, name, count, note in rows:
-        pool.setdefault((room, tier), set()).add(canon(name))
+    pool, original, room_names = {}, {}, {}
+    delegated = set()
+    for page, name, segs in sources:
+        if delegates_to_by_source(segs):
+            delegated.add(canon(name))
+    for r in rows:
+        room, label, nm = r["room"], r["pool"], canon(r["name"])
+        pool.setdefault((room, label), set()).add(nm)
+        room_names.setdefault(room, set()).add(nm)
+        if not r["replacement"]:
+            original.setdefault((room, label), set()).add(nm)
     total = 0
     print("道具页写的物资点与存档对不上：")
     said = {}
@@ -828,35 +900,45 @@ def check_supply(sources, rows, outdoor):
                 continue
             for place in supply_places(seg):
                 said.setdefault((canon(name), place), set()).add(page)
-    for (name, (room, tier)), pages in sorted(said.items()):
+    for (name, (room, label)), pages in sorted(
+            said.items(), key=lambda kv: (kv[0][1][0], kv[0][1][1] or "", kv[0][0])):
         who = "、".join(sorted(pages))
         if room == "屋外":
             print("  写了屋外：%s（%s）" % (name, who))
             total += 1
-        elif (room, tier) not in pool:
-            print("  写了物品池里没有的房间或档次：%s 在 %s·%s档（%s）" % (name, room, tier, who))
+        elif room not in room_names:
+            print("  写了不存在的房间：%s 在 %s（%s）" % (name, room, who))
             total += 1
-        elif name not in pool[(room, tier)]:
-            print("  %s·%s档 里没有 %s（%s）" % (room, tier, name, who))
+        elif label is None:
+            if name not in room_names[room]:
+                print("  %s 里没有 %s（%s）" % (room, name, who))
+                total += 1
+        elif (room, label) not in pool:
+            print("  写了不存在的池：%s 在 %s·%s（%s）" % (name, room, label, who))
+            total += 1
+        elif name not in pool[(room, label)]:
+            print("  %s·%s 里没有 %s（%s）" % (room, label, name, who))
             total += 1
     claimed = {}
-    for (name, place) in said:
-        claimed.setdefault(place, set()).add(name)
-    for (room, tier), names in sorted(pool.items()):
-        for form in sorted(names):
-            if form not in INDEX or room == "屋外":
+    for (name, (room, label)) in said:
+        for lab in (POOLS if label is None else [label]):
+            claimed.setdefault((room, lab), set()).add(name)
+    for (room, label), names in sorted(pool.items()):
+        for form in sorted(original.get((room, label), set())):
+            if form not in INDEX:
                 continue
-            if form in claimed.get((room, tier), set()):
+            if form in delegated:
+                continue   # 该页获取途径整体指向 by-source，不要求逐条抄房间
+            if form in claimed.get((room, label), set()):
                 continue
-            if (room, tier, form) in REPL_PLACES:
-                continue
-            print("  存档里 %s·%s档 有 %s，道具页没写" % (room, tier, form))
+            print("  存档里 %s·%s 有 %s，道具页没写" % (room, label, form))
             total += 1
     print("  共 %d 条" % total)
 
 
-def check_tasks(claims, task_list):
+def check_tasks(claims, task_list, delegated=None):
     """道具页写的任务奖励与存档对不上的地方，按身份提示的常规上限比较。"""
+    delegated = delegated or set()
     saved = {}
     for label, cells in task_list:
         for name, marks, note in cells:
@@ -878,6 +960,8 @@ def check_tasks(claims, task_list):
                 print("  页面写了 %s 的 %s 能拿到 %s，存档取不到" % (label, role, name))
                 total += 1
             for name in sorted(save_set - page_set):
+                if canon(name) in delegated:
+                    continue   # 获取途径指向 by-source 的条目视为已委托
                 print("  存档里 %s 的 %s 能拿到 %s，道具页没写" % (label, role, name))
                 total += 1
     print("  共 %d 条" % total)
@@ -886,8 +970,8 @@ def check_tasks(claims, task_list):
 def check_pages(rows, task):
     """物品池或任务木桶里有、但道具页没有条目的物品。"""
     names = set()
-    for room, tier, name, count, note in rows:
-        names.add(name)
+    for r in rows:
+        names.add(r["name"])
     for x, by_z in (task or {}).items():
         for z, items in by_z.items():
             for info in items:

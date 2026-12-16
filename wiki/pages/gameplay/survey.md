@@ -4,12 +4,12 @@
 
 ## 调查阶段怎样开始
 
-用放大镜对准还没有过期的遗体，聊天栏会出现「是否上报尸体?」与两个按钮。点「是」即上报，之后有一段约 20 s 的过场，典狱长在剩余 11 s、8 s、5 s、2 s 时各播报一句，过场结束后调查阶段开始。
+发现还没过期的未确认遗体后，聊天栏出现「要上报该尸体吗?」与【确定】/【取消】按钮；开庭前用放大镜对准遗体，或打开遗体容器点击「调查遗体」，都会触发这个询问。点【确定】即上报，之后有一段约 20 s 的过场，典狱长在剩余 11 s、8 s、5 s、2 s 时各播报一句，过场结束后调查阶段开始。
 
 ```dev
-- 上报判定：`manosaba:framework/corpse/corpse_check`。点「是」把 `corpse_report` 置 1。
-- `game_progress_5t` 每 5 刻检查到 `corpse_report=1` 时调用 `manosaba:framework/corpse/corpse_discovered`：`judging` 置 1、`discoverT` 置 20，尸体标记 `discovered=1`。
-- `corpse_display` 逐秒播报典狱长台词（剩余 11、8、5、2 s）。`discoverT` 减到 1 时调用 `manosaba:framework/corpse/survey_start`。
+- 上报判定：`manosaba:framework/corpse/corpse_check` 对首次发现启用 `/trigger corpse_report`；聊天栏的【确定】把它设为 1，【取消】设为 0。
+- `game_progress_5t` 每 5 刻检查到 `corpse_report=1` 时调用 `manosaba:framework/corpse/corpse_discovered`：`judging` 置 1、`discoverT` 置 23，尸体交 `corpse_discovered_operate` 标记 `discovered=1`、发光并设置定位栏。
+- `corpse_display` 逐秒播报典狱长台词（剩余 14、11、8、5、2 s）。`discoverT` 减到 1 时调用 `manosaba:framework/corpse/survey_start`。
 ```
 
 ## 调查阶段的时长与规则
@@ -23,10 +23,11 @@
 | 任务计时 | 调查阶段与审判期间任务倒计时暂停，见[任务系统](tasks.md) |
 | 背景音乐 | 开始 25 s 时切换为低沉的背景音乐 |
 | 现场保留 | 进入审判庭时，没有被发现的遗体 20 格范围内的血迹与线索掉落物保留，其余清除 |
+| 定位栏 | 调查阶段开启定位栏。已上报的遗体显示路径点，每 0.5 s 在白色与所在楼层色之间切换：B1F 灰绿、1F 红、2F 橙、3F 黄；其余玩家的路径点不显示 |
 | 结束 | 时间归零后进入魔女审判，见[魔女审判](tribunal.md) |
 
 ```dev
-- 计时：`survey_start` 把 `manosaba:data surveyT` 置 260，`manosaba:framework/corpse/survey_progress.mcfunction` 每秒减 1 自调用；减到 1 时调用 `manosaba:framework/tribunal/tribunal_start`。
+- 计时：`survey_start` 把 `manosaba:data surveyT` 置 260，并把所有玩家的 `waypoint_transmit_range` 设为 0、开启 `gamerule locatorBar true`、调用 `waypoint/flash_white`；`waypoint/flash_red` 与 `flash_white` 每 10 tick 交替，按 `waypoint/color_assign` 的楼层色刷新已发现遗体路标。`corpse_discovered_operate` 把上报遗体的 `waypoint_transmit_range` 设为 10000、发光 80 s、`discovered=1`。`survey_progress` 每秒减 1 自调用；减到 1 时调用 `manosaba:framework/tribunal/tribunal_start`。
 - 进度条：bossbar `survey`，`surveyT` 260 时显示、1 时隐藏；181 至 260 绿，91 至 180 黄，1 至 90 红。
 - 禁止攻击：`surveyT=235` 时给存活玩家加 `attack_damage` 修饰符 `survey:forbid_pvp`（-999.9），`surveyT=1` 时移除。
 - 跳过投票：`manosaba:interactive_props/effection/skip_condition.mcfunction` 在 `surveyT` 4 至 234 时统计票数，达到存活玩家的 2/3 后由 `skip_act.mcfunction` 把 `surveyT` 置 3。
@@ -47,6 +48,7 @@
 - 使用：`consumable={animation:bow,consume_seconds:1.3}`，触发进度 `manosaba:magnify`（`consume_item`），回调 `manosaba:framework/survey/magnify_used`。
 - 首次提示：`manosaba:cue/tips/magnify_text`。
 - 给予函数：`datapacks/manosaba/data/manosaba/function/interactive_props/give/magnify.mcfunction`。
+- 统一快捷栏：实际写入 `hotbar.8`（第 9 格），`item_name="hotbar_function_button"`，由 `function_switch=0` 时切为放大镜。
 ```
 
 ### 判定范围与顺序
@@ -57,7 +59,7 @@
 
 判定顺序（先命中先算）：物资点、任务调查点、团体任务点、武器展示、普通掉落物、线索掉落物。
 
-- 遗体优先：3 格内有遗体且视线指向它时，直接进入尸检流程。
+- 遗体优先：3 格内有遗体且视线指向它时，直接进入遗体调查流程（开庭前未确认遗体会询问是否上报）。
 - 打中本轮任务的调查点但不是自己的那一个，或者打中团体任务点但不是提交点时，提示「未发现有价值的信息/物品...」。
 - 打中其他可调查的调查点时，提示「似乎找错了地方...」。
 - 什么都没打中时没有提示。
@@ -75,7 +77,7 @@
 
 | 目标 | 在游戏里的样子 | 结果 |
 |---|---|---|
-| 物资点 | 被点亮的物资点 | 随机获得一件物资 |
+| 物资点 | 被点亮的物资点 | 打开搜索界面，随机获得 2 至 4 件物资（模拟模式 6 至 8 件） |
 | 任务调查点 | 本轮调查任务的目标点 | 完成本轮调查任务 |
 | 团体任务点 | 集体任务的提交点 | 计入集体任务进度 |
 | 武器展示 | 场景中展示的武器 | 拾取该武器 |
@@ -86,13 +88,13 @@
 ```dev
 | 目标 | 判定条件 | 结果 |
 |---|---|---|
-| 物资点 | 盔甲架 `tag=supply`、`surveyenable=1` | 由 `supplies:supply_frame/supply_reward` 随机给出一件物资 |
+| 物资点 | 盔甲架带 `tag=supply`、`surveyenable=1` | 由 `supplies:supply_frame/searching_chest` 的点击监听与更新函数执行新版物资搜索 |
 | 任务调查点 | 盔甲架 `tag=surveyN`（N 为 `taskNum`）且带 `surveyP` | 结算该调查任务 |
 | 团体任务点 | 盔甲架带 `groupP` | 结算团体任务 |
 | 武器展示 | `item_display` 带 `tag=weapon_display` | 调用 `manosaba:weapon/api/weapon_get` 拾取 |
 | 普通掉落物 | `item`，`PickupDelay` 不为 32767 且无 `surveyable:1b` | 掉落物被传送到玩家身上 |
 | 线索掉落物 | `item` 带 `custom_data={surveyable:1b}` | 调用 `clues:api/common/common_get` 生成线索 |
-| 遗体 | `mannequin` 带 `tag=Corpse` | 尸检 |
+| 遗体 | `mannequin` 带 `tag=Corpse`，3 格内 | 进入 `corpse_check`：生成报告并处理上报 |
 ```
 
 ## 线索的种类

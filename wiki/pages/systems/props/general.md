@@ -1,55 +1,36 @@
 # 物资池道具
 
-本页收录物资点里的道具，共 28 件。它们是通用道具与各道具包道具的简版：只保留简介，没有类型行与数值行。28 件里有 21 件出现在各房间的物资点，14 件出现在任务奖励，5 件在两者里都没有同名来源。集体任务「有备无患」成功时，全体玩家各随机得到一瓶未知的药水。地雷只在屋外的物品池里，屋外没有物资点，实际搜不到。同名道具的完整版见[通用道具](common.md)。任务奖励里“仅××”的身份按任务提示的随机数上限写；任务提示有一半概率改用通用提示，这时共犯能多取一格、魔女能取到第 13 至 17 格，见[任务系统](../../gameplay/tasks.md)。
+本页原先收录物资点发放的 30 行简版条目。按 beta2.5.0 的给予函数逐项核对后，其中 19 项与完整道具的底物、模型、耐久、消耗效果和触发条件相同，只差说明文字或展示（如名称颜色），已并入对应的正式道具页并在那里留下合并说明；本页删除这些重复条目。现在只保留 9 个名称、11 行：它们是物资池版本与同名道具确有机制差异的变体，或是没有重名的道具。下方「同名差异」列清楚同名但不同物的原因；同名道具的完整页可从道具大全或[通用道具](common.md)、各道具包页进入。任务奖励里“仅××”的身份按任务提示的随机数上限写；任务提示有一半概率改用通用提示，这时共犯能多取一格、魔女能取到第 13 至 17 格，见[任务系统](../../gameplay/tasks.md)。
+
+## 同名差异
+
+以下同名道具**没有合并**，因为它们在 beta2.5.0 中不是同一件道具：
+
+- **扫帚**（通用道具）：物资点给予函数没有给初发版本写入武器组件标记，首次使用或重给后才与完整版一致；其余消耗效果相同。初发时的武器识别／耐久行为确有差别，保留两页。
+- **绷带**（Tiroaw）：物资点版最大堆叠 16、使用耗时 1.5 s、0.5 s 生命恢复 I；Tiroaw 版最大堆叠 4、恢复量更高，两者都会触发止血。数值与堆叠不同，保留两页。
+- **蜡烛**（Skadi）：物资点版只是普通蜡烛，没有携带点燃用的专用数据标记，用完没有效果；Skadi 版带有该标记，配合副手空火柴盒可点燃并触发效果。是无效普通蜡烛与功能道具的区别，保留两页。
+- **未知的药水**（通用道具）：物资点版是铁锭底物的八种固定效果药水；通用版是钟底物、使用后随机进入六种完好效果或六档破损效果。底物、判定与效果表都不同，保留两页。
+- **匕首**（Tiroaw、Skadi）：三把同名匕首的底物、耐久、属性与右键献血效果不同；它们共用同一个物品模型，所以物资点版也会触发献血仪式。详见各道具页，三者均保留。
+- **妖刀**（通用道具、Tiroaw）：两把橙色钟底物妖刀共享 30 点饥饿伤害触发，但物资点版带 +6 攻击伤害／−2.4 攻击速度，通用版没有属性修饰；Tiroaw 红色妖刀是另一件主动流血道具。均保留；游戏内显示名同为「妖刀」的砖底物道具，本 Wiki 用「妖刀（染血）」区分。
+
+推一推的三种挡位是同一道具的状态切换，.357 Magnum 为无重名道具，故不属于同名合并。
 
 <!-- filter: 稀有度 -->
 | 名称 | 稀有度 | 效果摘要 |
 |---|---|---|
-| [扫帚头](#扫帚头) | 白 | 扫帚的合成材料 |
 | [推一推（挡位 0）](#推一推) | 白 | 攻击伤害 0.01，击退 -99% |
 | [推一推（挡位 1）](#推一推) | 白 | 攻击伤害 0.01，击退正常 |
 | [推一推（挡位 2）](#推一推) | 白 | 攻击伤害 0.01，击退 +100% |
 | [扫帚](#扫帚) | 绿 | 30% 概率获得 8 s 速度 III |
-| [绷带](#绷带) | 绿 | 使用后获得 0.5 s 生命恢复 I |
-| [扫帚棍](#扫帚棍) | 绿 | 击退 I 的木棍，耐久 30 |
-| [针线包](#针线包) | 绿 | 合成时按线计算，可用于合成 |
-| [灯笼](#灯笼) | 绿 | 使用后点亮，手持消耗耐久 |
+| [绷带](#绷带) | 绿 | 0.5 s 生命恢复 I，并减轻一层流血；最大堆叠 16 |
 | [书与笔](#书与笔) | 绿 | 成书可在樱花树附近永久保存 |
 | [蜡烛](#蜡烛) | 绿 | 使用后消耗，没有效果 |
-| [橘雪梨](#橘雪梨) | 蓝 | 恢复 2 点饱食度与 5 点饱和度 |
-| [未知的药水](#未知的药水) | 蓝 | 八种效果不明的药水 |
-| [地雷](#地雷) | 紫 | 丢弃部署，1.5 格内玩家触发爆炸 |
-| [镜子](#镜子) | 紫 | 三次隐身，第四次使用致死 |
-| [绳索](#绳索) | 紫 | 从背后勒住玩家并造成窒息伤害 |
-| [水晶吊坠](#水晶吊坠) | 紫 | 魔力值 +100 并与随机玩家换位 |
-| [巫毒娃娃](#巫毒娃娃) | 紫 | 绑定玩家，持有者死亡时连带其死亡 |
-| [坏掉的雨伞](#坏掉的雨伞) | 紫 | 可由涂蜡铜门加木棍合成 |
-| [稻草人](#稻草人) | 紫 | 合成假人的材料 |
-| [塔罗牌](#塔罗牌) | 橙 | 触发一种随机塔罗效果，冷却 4 s |
-| [肖像玩偶](#肖像玩偶) | 橙 | 前四次降低魔女化进度，第五次上升 |
-| [水晶球](#水晶球) | 橙 | 6 格内其他玩家发光 15 s |
-| [死亡警报指南针](#死亡警报指南针) | 橙 | 持有者死亡时提示 20 格内的玩家 |
+| [未知的药水](#未知的药水) | 蓝 | 八瓶固定效果药水，与通用版同名不同物 |
 | [匕首](#匕首) | 橙 | 攻击伤害 +3、交互距离 -1，耐久 12 |
 | [妖刀](#妖刀) | 橙 | 4 格内有人时对双方造成 30 点饥饿伤害 |
 | [.357 Magnum (125gr) FMJ](#357-Magnum-125gr-FMJ) | 橙 | 左轮枪弹药 |
-| [假人](#假人) | 橙 | 使用后生成与你外观相同的假人 |
-| [气泡水](#气泡水) | 红 | 隐身与缓降 180 s |
-| [死亡笔记](#死亡笔记) | 红 | 远程杀死一名指定玩家 |
 
 ## 白
-
-### 扫帚头
-
-游戏内标注为「tool」。也许是魔法扫帚的残骸，或许可以当作刷子使用。
-
-- 与[通用道具](common.md)里的扫帚头是同一个物品，只是说明更简。
-- 最大堆叠 1，没有主动效果。
-- 获取途径：物资点（杂物间·低档、焚烧室（低档，100 级时全池））。
-
-```dev
-- 物品本体 `minecraft:wheat`，没有使用函数。
-- 给予函数：`datapacks/manosaba/data/general_props/function/give/white/white1.mcfunction`
-```
 
 ### 推一推
 
@@ -61,7 +42,7 @@
 - 挡位 1：击退正常。
 - 挡位 2：击退 +100%。
 - 切换后物品的说明会换成带数值行的完整版，游戏内标注为「主动钝拙近战？」。
-- 获取途径：物资点（娱乐室·低档）。
+- 获取途径：物资点（娱乐室·普通）。
 
 ```dev
 - 挡位切换：`datapacks/manosaba/data/props_tiroaw/advancement/twitch_0.json`、`twitch_1.json`、`twitch_2.json` 分别匹配 `twitch` 为 2、0、1 的物品，奖励 `props_tiroaw:regive/common/twitch/twitch_0`、`twitch_1`、`twitch_2`。
@@ -78,10 +59,11 @@
 
 - 使用耗时 1 s。
 - 耐久 8 点，每次使用损耗 1 点。耗尽后散架，返还扫帚头与扫帚棍。
-- 获取途径：物资点（杂物间·中档、焚烧室（中档，100 级时全池））；合成（扫帚棍加扫帚头），见[合成表](recipes.md)。
+- 获取途径：物资点（杂物间·普通、焚烧室·普通（100 级时全池））；合成（扫帚棍加扫帚头），见[合成表](recipes.md)。
 
 ```dev
 - 物品本体 `minecraft:bone`，模型 `manosaba:broom`；进度 `props:broom` 按模型匹配，因此沿用 `props:regive/common/broom` 的重发与散架逻辑。
+- 与通用道具页的同名扫帚的机制差异：这份物资点给予函数没有 `weapon={}` 组件，初发版本没有武器标记；首次使用或重给后由 `props:regive/common/broom` 补上，之后与通用版一致。因此没有合并为同一页。
 - 给予函数：`datapacks/manosaba/data/general_props/function/give/green/green2.mcfunction`
 ```
 
@@ -91,53 +73,15 @@
 
 - 使用耗时 1.5 s，使用后消耗一个。
 - 实际效果是 0.5 s 的生命恢复 I，不显示粒子与图标。
+- 还会触发止血：流血 I 直接清除，流血 II 降为 I（与 Tiroaw 绷带共用同一止血效果）。
 - 最大堆叠 16。
-- 获取途径：物资点（医务室·低档、医务室·中档、医务室·高档、杂物间·低档）；任务奖励（探索 7「阴森之地」）。
+- 与 [Tiroaw 的同名绷带](pack-tiroaw.md#绷带)相比，堆叠更高但治疗量低、使用更慢；两者不是同一数值版本。
+- 获取途径：物资点（医务室·普通、医务室·稀有、杂物间·普通）；任务奖励（探索 7「阴森之地」）。
 
 ```dev
-- 物品本体 `minecraft:white_shulker_box`，`consumable.on_consume_effects` 给予 `regeneration` 10 tick（amplifier 0）。
+- 物品本体 `minecraft:white_shulker_box`，`consumable.on_consume_effects` 给予 `regeneration` 10 tick（amplifier 0），`custom_data` 为 `medicine:1`，`max_stack_size` 16。
+- 止血：进度 `props_tiroaw:advancement/bandage.json` 按 `consume_item` 与 `custom_data.medicine:1` 触发 `props_tiroaw:effection/medical_props/bandage`，降低 `bleed_degree` 1。
 - 给予函数：`datapacks/manosaba/data/general_props/function/give/green/green7.mcfunction`
-```
-
-### 扫帚棍
-
-游戏内标注为「tool」。也许是魔法扫帚的残骸，较长的木棍，能有效用来防身。
-
-- 附魔击退 I，耐久 30 点，每次攻击损耗 1 点。
-- 游戏内说明为「简易长矛 (1/5)」。
-- 获取途径：物资点（杂物间·低档、焚烧室（低档，100 级时全池））；任务奖励（探索 4「烈火熊熊」、调查 3「安全保障」、调查 5「焚烬鉴明」，仅预备魔女）。
-
-```dev
-- 物品本体 `minecraft:stick`，`weapon.item_damage_per_attack` 为 1，`max_damage` 30。
-- 给予函数：`datapacks/manosaba/data/general_props/function/give/green/green6.mcfunction`
-```
-
-### 针线包
-
-游戏内标注为「food」。一个被磨得有些发亮的小布包，像是用碎布头一点点拼凑缝制而成的。
-
-- 最大堆叠 1，不能食用；合成时按线计算。
-- 可以当作线用于需要线的合成，例如假人与雨伞，见[合成表](recipes.md)。
-- 获取途径：物资点（杂物间·中档、淋浴间·中档）；任务奖励（探索 3「沐雨流光」、调查 4「濯尘凝露」）。
-
-```dev
-- 物品本体 `minecraft:string`，模型 `manosaba:sewing_kit`，没有使用函数。
-- 配方：`datapacks/manosaba/data/props_tiroaw/recipe/standing.json`、`datapacks/manosaba/data/props_tiroaw/recipe/broken_umbrella_2.json`
-- 给予函数：`datapacks/manosaba/data/general_props/function/give/green/green5.mcfunction`
-```
-
-### 灯笼
-
-游戏内标注为「tool」。造型别致的灯笼，可以照亮黑暗。
-
-- 使用耗时 0.2 s，物品冷却 1 s。
-- 点亮后换成「点亮的灯笼」，手持时每秒损耗 1 点耐久，耐久上限 90。
-- 游戏内说明为「光照效果需要动态光源」。
-- 获取途径：物资点（杂物间·低档、淋浴间·中档、画室·中档）。
-
-```dev
-- 物品本体 `minecraft:redstone`，模型 `minecraft:soul_lantern`；进度 `props:lantern_on`、`props:lantern_off` 按模型匹配，沿用 `props` 的切换与耐久逻辑。
-- 给予函数：`datapacks/manosaba/data/general_props/function/give/green/green4.mcfunction`
 ```
 
 ### 书与笔
@@ -159,198 +103,31 @@
 
 - 使用耗时 0.8 s，使用后物品消耗。
 - 使用后没有任何效果。
-- 获取途径：物资点（会客厅·低档、图书馆（低档，100 级时全池）、画室·中档）；任务奖励（探索 12「午间小憩-4」、探索 13「午间小憩-5」，仅预备魔女、共犯、杀意魔女）。
+- 获取途径：物资点（大厅桌面·普通、图书馆·普通（100 级时全池）、画室·普通）；任务奖励（探索 12「午间小憩-4」、探索 13「午间小憩-5」，仅预备魔女、共犯、杀意魔女）。
 
 ```dev
-- 物品本体 `minecraft:candle`，`max_damage` 20；进度 `props:candle` 按物品 id 匹配，奖励的 `props:asks/common/candle` 不存在。
+- 物品本体 `minecraft:candle`，`max_damage` 20，没有 `custom_data`，也没有 `on_consume_effects`；进度 `props:candle` 按物品 id 匹配，奖励的 `props:asks/common/candle` 不存在，所以使用后只是消耗、没有效果。
+- 与 Skadi 道具页的同名蜡烛不同：那边带 `custom_data={candle:1b}`，是能配合副手空火柴盒点燃并触发效果的功能道具。
 - 给予函数：`datapacks/manosaba/data/general_props/function/give/green/green3.mcfunction`
 ```
 
 ## 蓝
 
-### 橘雪梨
-
-游戏内标注为「food」。一个奇怪的雪梨。
-
-- 使用耗时 4 s，使用后消耗一个。
-- 恢复 2 点饱食度与 5 点饱和度。
-- 免疫火焰伤害。
-- 最大堆叠 16。
-- 获取途径：物资点（会客厅·中档、餐厅·中档）。
-
-```dev
-- 物品本体 `minecraft:kelp`，`food` 组件为 `nutrition:2`、`saturation:5`，`damage_resistant` 为 `#is_fire`。
-- 给予函数：`datapacks/manosaba/data/general_props/function/give/blue/blue1.mcfunction`
-```
-
 ### 未知的药水
 
-八种名称与外观完全相同的药水。
+八瓶名称与外观相同的固定效果药水。
 
-- 使用耗时 1.6 s。
-- 八种实际效果与[通用道具](common.md)里的未知的药水相同。
-- 获取途径：物资点（医务室·低档、医务室·中档、医务室·高档）；集体任务「有备无患」成功时，全体玩家各随机得到一瓶。
+- 使用耗时 1.6 s，使用后消耗；底物为铁锭，直接触发各自的固定效果。
+- **与[通用道具](common.md)里的同名药水不是同一件道具**：通用版是钟底物、按物品名称随机进入六种完好效果或六档破损效果；这里的八瓶是另一套独立定义，底物、触发方式与效果表都不同，故同名但分别保留。
+- 八瓶各自的效果（依次对应第 1 至第 8 瓶）：失明 8 s；无效果；生命提升 II（无限时长）；隐身 15 s；反胃 20 s；中毒 III 5 s；饱和；无效果。
+- 获取途径：物资点（医务室·普通、医务室·稀有）；集体任务「有备无患」成功时，全体玩家各随机得到一瓶。
 
 ```dev
 - 给予函数：`datapacks/manosaba/data/general_props/function/give/blue/potion/potion1.mcfunction` 至 `potion8.mcfunction`，`custom_data.potion` 依次为 5、1、7、4、3、6、8、2。
 - 随机发放：`datapacks/manosaba/data/general_props/function/random/potion/random.mcfunction` 用 `random value 1..8` 取一瓶，由 `datapacks/manosaba/data/tasks/function/group/1_collect_drug/group1_success.mcfunction` 对全体玩家调用。
 ```
-## 紫
-
-### 地雷
-
-游戏内标注为「weapon」。丢弃以部署地雷，可以把人炸飞。
-
-- 丢到地上后变成一个标记，1.5 格内有存活玩家时爆炸。
-- 爆炸对 1.5 格内的玩家造成 6 点伤害，并附加 10 s 失明、15 s 缓慢 V、20 s 虚弱 V，范围包括丢出者自己。
-- 规则与[通用道具](common.md)里的地雷相同。
-- 获取途径：当前地图里没有查到发放途径（物品池里预置在屋外的高档，但屋外没有放置物资点）。
-
-```dev
-- 物品本体 `minecraft:flint`，模型 `manosaba:landmine`；`props:props_tick` 按模型匹配落地掉落物并触发 `props:effection/common/landmine`。
-- 给予函数：`datapacks/manosaba/data/general_props/function/give/purple/purple5.mcfunction`
-```
-
-### 镜子
-
-游戏内标注为「tool」。使用后可以隐身。
-
-- 使用耗时 1 s，物品冷却 1 s。
-- 每人可以使用 3 次，分别获得 10、15、20 s 隐身；第 4 次使用直接死亡。
-- 规则与[通用道具](common.md)里的镜子相同。
-- 获取途径：物资点（娱乐室·高档）；任务奖励（探索 3「沐雨流光」、调查 4「濯尘凝露」，仅预备魔女、杀意魔女；探索 6「阅读时光」；探索 10「欢隅逸趣」，仅杀意魔女）。
-
-```dev
-- 物品本体 `minecraft:quartz`，模型 `manosaba:mirror`；进度 `props:mirror` 按模型匹配，沿用 `props:asks/common/mirror`。
-- 给予函数：`datapacks/manosaba/data/general_props/function/give/purple/purple3.mcfunction`
-```
-
-### 绳索
-
-游戏内标注为「tool」。可以从背后勒住别人，直至窒息而亡。
-
-- 目标必须在正前方 1 格内并且背对使用者，使用者饱食度不低于 3。
-- 命中后每 2 至 5 s 结算一次 6 点窒息伤害，耐久 8 点。
-- 规则与[通用道具](common.md)里的绳索相同。
-- 获取途径：物资点（中庭·高档、杂物间·高档）；任务奖励（探索 1「庭中漫步」）。
-
-```dev
-- 物品本体 `minecraft:cactus_flower`；进度 `props:rope` 按物品 id 匹配，沿用 `props:asks/common/rope`。
-- 给予函数：`datapacks/manosaba/data/general_props/function/give/purple/purple6.mcfunction`
-```
-
-### 水晶吊坠
-
-游戏内标注为「magic props」。打碎后可以释放其蕴含的魔力。
-
-- 使用耗时 1 s，使用后即消耗。
-- 魔力值 +100，魔女化进度 +10，并与随机一名存活玩家互换位置。
-- 规则与[通用道具](common.md)里的水晶吊坠相同。
-- 获取途径：物资点（博物馆·高档、淋浴间·高档、画室·高档）；任务奖励（探索 6「阅读时光」）。
-
-```dev
-- 物品本体 `minecraft:bell`，模型 `manosaba:pendant`；进度 `props:pendant` 按名称匹配，沿用 `props:asks/common/pendant`。
-- 给予函数：`datapacks/manosaba/data/general_props/function/give/purple/purple4.mcfunction`
-```
-
-### 巫毒娃娃
-
-游戏内标注为「magical props」。造型奇怪的娃娃，散发着邪恶的气息。
-
-- 使用后聊天栏列出在线玩家，点击［诅咒］完成绑定。
-- 持有者死亡时，绑定目标受到 30 点饥饿伤害。
-- 同一玩家两次使用间隔不足 5 s 时本次无效。
-- 规则与[通用道具](common.md)里的巫毒娃娃相同。
-- 获取途径：任务奖励（探索 5「艺术鉴赏-1」，仅杀意魔女）。
-
-```dev
-- 物品本体 `minecraft:bell`，模型 `manosaba:doll`；进度 `props:doll` 按名称匹配，沿用 `props:asks/common/doll` 与 `props:regive/common/doll`。
-- 给予函数：`datapacks/manosaba/data/general_props/function/give/purple/purple2.mcfunction`
-```
-
-### 坏掉的雨伞
-
-游戏内标注为「magic props」。一把损坏的雨伞，已经不能使用，伞面上依稀可见精美的花纹。
-
-- 耐久已耗尽，不能使用。
-- 游戏内说明为「也许可以用木棍替代伞骨?」。
-- 物资点里的这一把不能直接修成雨伞：修复配方只接受加木棍合成出来的那一把。
-- 获取途径：物资点（中庭·中档、中庭·高档、杂物间·高档、焚烧室（中档，100 级时全池））；任务奖励（探索 1「庭中漫步」，仅预备魔女、杀意魔女；探索 4「烈火熊熊」、调查 3「安全保障」、调查 5「焚烬鉴明」）；合成（物资点里的坏掉的雨伞加木棍或扫帚棍），见[合成表](recipes.md)。
-
-```dev
-- 物品本体 `minecraft:waxed_copper_door`，`max_damage` 2、`damage` 2。
-- 配方：`datapacks/manosaba/data/props_tiroaw/recipe/broken_umbrella_1.json`
-- 给予函数：`datapacks/manosaba/data/general_props/function/give/purple/purple1.mcfunction`
-```
-
-### 稻草人
-
-游戏内标注为「magic_props」。用扫把拼出的稻草人，颇具人形。
-
-- 没有主动效果，只能当作合成材料。
-- 游戏内说明为「也许可以为它缝上一身衣服」。假人的配方是铜链加线，见[合成表](recipes.md)。
-- 获取途径：合成（扫帚 2），见[合成表](recipes.md)。
-
-```dev
-- 物品本体 `minecraft:copper_chain`，模型 `manosaba:scarecrow`。
-- 配方：`datapacks/manosaba/data/props_tiroaw/recipe/scarecrow.json`
-- 给予函数：`datapacks/manosaba/data/general_props/function/give/purple/purple7.mcfunction`
-```
 
 ## 橙
-
-### 塔罗牌
-
-游戏内标注为「magical props」。触发一个随机的塔罗牌效果。
-
-- 物品冷却 4 s，耐久 8 点，每次使用损耗 1 点。
-- 牌面与效果见[通用道具](common.md)里的塔罗牌。
-- 获取途径：物资点（图书馆（高档，100 级时全池）、娱乐室·高档）；任务奖励（探索 6「阅读时光」，仅预备魔女、共犯、杀意魔女）。
-
-```dev
-- 物品本体 `minecraft:bell`，模型 `manosaba:tarot_0`；进度 `props:tarot` 按名称匹配，沿用 `props:asks/common/tarot`。
-- 给予函数：`datapacks/manosaba/data/general_props/function/give/orange/orange8.mcfunction`
-```
-
-### 肖像玩偶
-
-游戏内标注为「magic props」。似乎可以与其沟通并减少些许压力。
-
-- 使用耗时 1 s。
-- 前 4 次使用各使魔女化进度下降 5。
-- 第 5 次使用使魔女化进度上升 30，并提示一名最近死亡的玩家；此后道具消失。
-- 获取途径：物资点（画室·高档）。
-
-```dev
-- 物品本体 `minecraft:bell`，模型 `manosaba:sculpture`；进度 `props:sculpture` 按名称匹配，沿用 `props:asks/common/sculpture` 与 `props:regive/common/sculpture`。
-- 给予函数：`datapacks/manosaba/data/general_props/function/give/orange/orange6.mcfunction`
-```
-
-### 水晶球
-
-游戏内标注为「magical props」。蕴含魔力的水晶球，附近的一切都将无处遁形。
-
-- 使用耗时 0.6 s，物品冷却 3 s。
-- 使 6 格内的其他存活玩家获得 15 s 发光。
-- 获取途径：物资点（博物馆·高档、图书馆（高档，100 级时全池）、娱乐室·高档、画室·高档）；任务奖励（探索 6「阅读时光」，仅预备魔女、杀意魔女）。
-
-```dev
-- 物品本体 `minecraft:bell`，模型 `manosaba:crystalball`；进度 `props:crystalball` 按模型匹配，沿用 `props:asks/common/crystalball`。
-- 给予函数：`datapacks/manosaba/data/general_props/function/give/orange/orange3.mcfunction`
-```
-
-### 死亡警报指南针
-
-游戏内标注为「magical props」。持有者死亡时会提示附近的人。
-
-- 持有者死亡时，20 格内的存活玩家收到提示「你听见了……她最后一声心跳」。
-- 触发一次后失效。
-- 获取途径：物资点（娱乐室·高档）；任务奖励（探索 8「艺术鉴赏-2」，仅预备魔女、杀意魔女）。
-
-```dev
-- 物品本体 `minecraft:bell`，模型 `minecraft:compass`；`props:dead_test/compass/check_compass` 按模型与磨损匹配。
-- 给予函数：`datapacks/manosaba/data/general_props/function/give/orange/orange2.mcfunction`
-```
 
 ### 匕首
 
@@ -358,13 +135,15 @@
 
 - 主手攻击伤害 +3、实体交互距离 -1、攻击速度 +1；副手持有时移动速度 +0.02。
 - 耐久 12 点。
-- 右键按住 1 s 会把这把匕首消耗掉，除此之外没有任何效果。
+- 右键按住 1 s 会把这把匕首消耗掉并触发献血仪式：获得一把 Tiroaw 橙色匕首，自身进入静脉出血（流血等级设为 3、计时设为 160）；创造模式下不会补发匕首。
+- 献血判定只检查物品模型，所以物资点版、Tiroaw 版与 Skadi 版三把同名匕首都会触发，但后续获得的 Tiroaw 匕首及其属性仍按 Tiroaw 定义。
 - 可与蒲公英溶液合成献祭匕首，见[合成表](recipes.md)。
 - 获取途径：当前地图里没有查到发放途径。
 
 ```dev
-- 物品本体 `minecraft:wooden_pickaxe`，模型 `manosaba:dagger`，`custom_data` 为 `immolate:2`；`props_tiroaw` 的献祭匕首进度要求 `immolate:1`，因此不会触发。
-- 配方：`datapacks/manosaba/data/props_tiroaw/recipe/immolate_dagger.json`
+- 物品本体 `minecraft:wooden_pickaxe`，模型 `manosaba:dagger`，`custom_data` 为 `immolate:2`，`max_damage` 12，没有 `weapon` 组件；主手攻击伤害 +3、攻击速度 +1、实体交互距离 -1，副手移速 +0.02。
+- 配方：`datapacks/manosaba/data/props_tiroaw/recipe/immolate_dagger.json`（`immolate:2` 不匹配献祭匕首的 `immolate:1` 进度）。
+- 右键 1 s 后仍会触发 `props_tiroaw:advancement/blood_sacrifice.json` → `props_tiroaw:asks/common/blood_sacrifice/detect`：只按 `item_model` 匹配，因此给一把 Tiroaw 匕首并设置 `bleed_degree=3`、`bleed_stat=160`。
 - 给予函数：`datapacks/manosaba/data/general_props/function/give/orange/orange4.mcfunction`
 ```
 
@@ -390,57 +169,11 @@
 - 使用耗时 0.5 s，物品冷却 0.2 s。
 - 由左轮枪的装填逻辑调用，主手或副手持有左轮枪时使用。
 - 没有持枪时使用会提示「仅可在主/副手持有枪械时进行装填」，弹药退回。
-- 获取途径：物资点（杂物间·高档、焚烧室（高档，100 级时全池））；任务奖励（探索 1「庭中漫步」、探索 9「午间小憩-2」，仅预备魔女、杀意魔女；探索 4「烈火熊熊」、调查 3「安全保障」、调查 5「焚烬鉴明」，仅共犯、魔女、杀意魔女）。
+- 获取途径：物资点（杂物间·稀有、焚烧室·稀有（100 级时全池））；任务奖励（探索 1「庭中漫步」、探索 9「午间小憩-2」，仅预备魔女、杀意魔女；探索 4「烈火熊熊」、调查 3「安全保障」、调查 5「焚烬鉴明」，仅共犯、魔女、杀意魔女）。
 
 ```dev
-- 物品本体 `minecraft:copper_nugget`，模型 `manosaba:357magnum`；进度 `props_myc:357magnum` 匹配后调用 `props_myc:asks/common/357magnum`，按主手或副手的左轮枪装填。
+- 物品本体 `minecraft:copper_nugget`，模型仍沿用 `manosaba:357magnum`；进度 `props_myc:38magnum` 匹配后调用 `props_myc:asks/common/38magnum`，按主手或副手的左轮枪装填。
 - 给予函数：`datapacks/manosaba/data/general_props/function/give/orange/orange1.mcfunction`
-```
-
-### 假人
-
-游戏内标注为「magic_props」。使用后在原地生成一个与你外观相同的假人。
-
-- 使用耗时 1 s，使用后消耗。
-- 假人体型 1.5 倍，生命值 4 点，不会发出声音。
-- 游戏内说明为「缝上了外套的假人，远看与真人无异」。
-- 合成出来的那一件游戏内标注为「主动道具」。
-- 获取途径：合成（1 个稻草人加 3 个针线包），见[合成表](recipes.md)。
-
-```dev
-- 物品本体 `minecraft:exposed_copper_chain`，模型 `manosaba:standing`，`custom_data` 为 `standing:2`；进度 `props_tiroaw:standing` 触发 `props_tiroaw:effection/standing/mannequin`，按使用者 UUID 与朝向召唤 mannequin（scale 1.5、max_health 4、Silent）。
-- 配方：`datapacks/manosaba/data/props_tiroaw/recipe/standing.json`
-- 给予函数：`datapacks/manosaba/data/general_props/function/give/orange/orange7.mcfunction`
-```
-
-## 红
-
-### 气泡水
-
-游戏内标注为「food」。获得 180 秒隐身和缓降。
-
-- 使用耗时 2.2 s，使用后即消耗。
-- 隐身与缓降都持续 180 s。
-- 获取途径：任务奖励（探索 3「沐雨流光」、调查 4「濯尘凝露」；探索 8「艺术鉴赏-2」、探索 12「午间小憩-4」、探索 13「午间小憩-5」，仅预备魔女、杀意魔女）。
-
-```dev
-- 物品本体 `minecraft:bell`，模型 `manosaba:sparklingwater`；进度 `props:sparklingwater` 按模型匹配，沿用 `props:asks/common/sparklingwater`。
-- 给予函数：`datapacks/manosaba/data/general_props/function/give/red/red2.mcfunction`
-```
-
-### 死亡笔记
-
-游戏内标注为「magical props」。传说中只要将名字写在上面，就会发生一些不好的事情。
-
-- 使用后聊天栏列出在线玩家，点击［杀死］即处死目标。
-- 目标受到 999 点伤害；容器里持有装饰雨伞的玩家免疫。
-- 同一玩家两次使用间隔不足 5 s 时本次无效。
-- 游戏内标注为「一次性」，但使用判定在开始使用时触发，物品不会被消耗。
-- 获取途径：物资点（图书馆（仅 100 级时全池））。
-
-```dev
-- 物品本体 `minecraft:bell`，模型 `manosaba:deathbook`；进度 `props:deathbook` 按名称匹配，沿用 `props:asks/common/deathbook` 与 `props:regive/common/deathbook`。
-- 给予函数：`datapacks/manosaba/data/general_props/function/give/red/red1.mcfunction`
 ```
 
 ```dev

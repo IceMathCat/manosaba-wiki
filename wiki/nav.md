@@ -19,31 +19,23 @@
   - [悖演间憩](gameplay/minigames.md)
 - 系统
   - [魔法](systems/magic/index.md)
-    - [](systems/magic/1-ice.md)
-    - [](systems/magic/2-doctor.md)
-    - [](systems/magic/3-hallucinate.md)
-    - [](systems/magic/4-cat.md)
-    - [](systems/magic/5-reflect.md)
-    - [](systems/magic/6-listen.md)
-    - [](systems/magic/7-fire-control.md)
-    - [](systems/magic/8-invisibility.md)
-    - [](systems/magic/9-turn.md)
-    - [](systems/magic/10-firework.md)
-    - [](systems/magic/11-ash.md)
-    - [](systems/magic/12-charge.md)
-    - [](systems/magic/13-power.md)
-    - [](systems/magic/14-gravity-control.md)
-    - [](systems/magic/15-curse.md)
-    - [](systems/magic/16-fly.md)
-    - [](systems/magic/17-vampire.md)
-    - [](systems/magic/18-spark.md)
-    - [](systems/magic/19-lantern.md)
-    - [](systems/magic/20-ghost.md)
-    - [](systems/magic/21-eye.md)
-    - [](systems/magic/22-red.md)
-    - [](systems/magic/23-reach.md)
-    - [](systems/magic/24-portal.md)
-    - [](systems/magic/101-majokiller.md)
+    - [冰塑师](systems/magic/1-ice-sculptor.md)
+    - [摄影家](systems/magic/2-photographer.md)
+    - [时司](systems/magic/3-timekeeper.md)
+    - [魔法使](systems/magic/4-magician.md)
+    - [反演枢机](systems/magic/5-inversion.md)
+    - [歌者](systems/magic/6-singer.md)
+    - [电磁学家](systems/magic/7-electromagnetist.md)
+    - [戏心人](systems/magic/8-heartplayer.md)
+    - [医者](systems/magic/9-healer.md)
+    - [汲血人](systems/magic/10-blood-drawer.md)
+    - [侦探](systems/magic/11-detective.md)
+    - [信使](systems/magic/12-courier.md)
+    - [霜弦使](systems/magic/13-froststring.md)
+    - [渊洄者](systems/magic/14-abyss.md)
+    - [挥鸿客](systems/magic/15-calligrapher.md)
+    - [YP-01调试拟构体](systems/magic/10000-yp01.md)
+    - [南瓜幽灵](systems/magic/10001-pumpkin-ghost.md)
   - [道具大全](systems/props/index.md)
     - [通用道具](systems/props/common.md) <!-- hidden -->
     - [物资池道具](systems/props/general.md) <!-- hidden -->
@@ -54,11 +46,14 @@
     - [道具包：Songbing](systems/props/pack-songbing.md) <!-- hidden -->
     - [道具包：Rain](systems/props/pack-rain.md) <!-- hidden -->
     - [道具包：Anan](systems/props/pack-anan.md) <!-- hidden -->
+    - [道具包：Xlan](systems/props/pack-xlan.md) <!-- hidden -->
+    - [道具包：Wyy](systems/props/pack-wyy.md) <!-- hidden -->
     - [合成表](systems/props/recipes.md) <!-- hidden -->
     - [按获取途径查道具](systems/props/by-source.md) <!-- hidden -->
   - [天赋](systems/talent.md)
   - [饰品](systems/accessories.md)
   - [武器](systems/weapons.md)
+  - [附魔](systems/enchantments.md)
   - [物资点](systems/supplies.md)
   - [伤害与异常状态](systems/damage.md)
   - [图鉴](systems/compendium.md)

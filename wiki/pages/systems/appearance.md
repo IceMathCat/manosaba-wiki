@@ -48,14 +48,14 @@
 ## 穿戴表现
 
 - 装饰戴在头部时，头部物品的外观会替换成装饰模型，防护数值不变。
-- 没戴装饰模型、也没有隐身时，头顶会显示一块名为「装饰物」的淡灰色玻璃板，用来挡住原头盔的外观。
+- 没戴装饰模型、也没有隐身时，会用一个名为「装饰物」的屏障物品占住头部槽位，用来挡住原头盔的外观。
 - 处于隐身状态时不显示这块占位物。
 - 评判是否戴着装饰，看的是头部物品的外观模型。
 
 ```dev
 - 背包变化时（带 `appearance` 标签）由 `appearance:appearance` 进度触发 `appearance_detect`，按 `appearance_type` 分派到 `appearance_data/private_assign` 或 `appearance_data/hat_assign`。
 - 穿戴动作由 `appearance_wear` 完成：对头部物品执行 `set_components`，把 `item_model` 换成装饰模型、补上 `equippable: {slot: head}`，并写入 `custom_data: {appearance: 1}`。实际参与判定的是 `item_model`。
-- 占位物同样是可装备在头部的物品，名为「装饰物」。隐身时 `appearance_detect` 会清除多余的占位物品。
+- 占位物是可装备在头部的屏障物品（`barrier`），名为「装饰物」；`appearance_detect` 与各装饰函数都按这个物品清除或写入占位物，隐身时同样会清理多余的占位物品。
 ```
 
 ## 拾取与复位

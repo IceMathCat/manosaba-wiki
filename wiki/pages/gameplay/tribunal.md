@@ -24,8 +24,11 @@
 | 自由辩论 | 自由辩论 | 900 s（15 min） | 发放发言道具，可发起发言或打断；计时结束进入最终投票 |
 | 发言 | 发言 · 审问、梳理、推论 | 90 s | 发起者发言，剩 30 s 时投票 |
 | 打断 | 打断 · 反驳、驳论 | 60 s | 终止当前发言环节，改由打断者发言，剩 30 s 时投票 |
+| 认罪坦白 | 坦白环节 | 60 s | 被票出处刑的玩家选择认罪后进入；可投票跳过 |
 | 处刑环节 | 处刑环节 | 55 s | 装置出现、开始处刑、轮流处刑 |
 | 处刑 | 处刑 · 装置名 | 600 刻（30 s） | 具体装置演出，见下文「处刑装置」 |
+
+- 投票产生被处刑者后先询问是否认罪；不认罪时直接进入处刑环节，认罪时插入 60 s 的坦白环节。
 
 - 投票出现在讨论环节、初次审问、每次发言与打断环节的最后 30 s，以及自由辩论计时结束时的最终投票。
 - 初次审问结束后若已触发处刑，则不进入自由辩论。
@@ -80,18 +83,31 @@
 
 - 常规投票：被投为最高票的玩家最高票计数加 1；计数达到 2 的玩家被处刑，99 刻后进入处刑环节。
 - 最终投票：本次得票最多的玩家直接被处刑。
-- 全员弃票时，常规投票继续下一环节；最终投票则所有存活玩家受到 6 点荆棘伤害并额外损失 6 点生命值，6 s 后闭庭。
+- 全员弃票时，常规投票继续下一环节；最终投票则所有存活玩家受到 6 点荆棘伤害并额外损失 6 点生命值，6 s 后闭庭。若本次庭审期间有玩家离线，则取消终审弃票的惩罚，提示后 6 s 直接闭庭。
 - 佩戴「典狱长的残骸」饰品的玩家在处刑判定时会被饰品拦截。
 
 ```dev
 - 常规投票（`finalvote` 为 0）：`votemax` 玩家的 `voteMS` 加 1，达到 2 的玩家被标记 `executed`。
 - 最终投票（`finalvote` 为 1）：本次得票最多的玩家直接被处刑。
-- 全员弃票（`voteM` 为 0）：常规投票时继续下一环节；最终投票时执行一次 thorns 6 伤害与一次 -6 的生命值操作，6 s 后闭庭。
+- 全员弃票（`voteM` 为 0）：常规投票时继续下一环节；最终投票时执行一次 thorns 6 伤害与一次 -6 的生命值操作，6 s 后闭庭。源码以 `#tribunal:pass_agree alive` 记录本次庭审期间是否有玩家离线；为 1 时跳过 `vote_punish` 的惩罚并提示取消，6 s 后闭庭。
+```
+
+### 认罪与坦白环节
+
+- 投票结果公布 5 s 后，被处刑者若仍存活，会收到「你已被众人票选为『魔女』，是否认罪？」以及可点击的【是】/【否】；认罪会进入坦白环节。
+- 被询问者约 10 s 内未选择认罪即进入处刑环节。
+- 选择【是】后公告认罪者，3 s 后进入 60 s 的「坦白环节」，开始时播放入场音效；进度条在剩 55 s 时初始化并开始检测跳过投票，剩 5 s 后关闭跳过。
+- 坦白环节中不能发言、打断；60 s 结束后 3 s 进入处刑环节。
+
+```dev
+- 询问：`vote/vote_result.mcfunction` 在产生 `executed` 标签后 5 s 调用 `guilty/guilty_msg.mcfunction`。它关闭发言与打断、对存活且带 `executed` 的玩家执行 `/trigger guilty_trigger` 并显示可点击文本，同时把 `guilty_askT` 设为 11，调用 `guilty_ask_loop.mcfunction` 每秒递减。
+- 认罪分支：`guilty_ask_loop` 发现有存活玩家 `guilty_trigger=1` 时调用 `guilty_start.mcfunction`；无人认罪时把 `guilty_askT` 设为 1，并在其为 1 时预约 3 s 后的 `execution/execution_start`。
+- 坦白：`guilty_start` 公告并播放声音，显示 `guilty` 进度条，设 `guiltyT=60`，3 s 后开始 `guilty_loop`。`guilty_loop` 每秒递减 `guiltyT`，期间处理 `skip_reset`/`skip_condition_calc`/`skip_condition`；`guiltyT=1` 时 3 s 后调用 `execution_start`。
 ```
 
 ### 跳过投票
 
-- 道具「投票跳过」在快捷栏第 6 格，使用冷却 5 s。仅在本环节可以跳过且不在投票中时有效。
+- 道具「投票跳过」统一放在快捷栏第 9 格快捷功能栏，可通过丢弃该格物品切换功能，使用冷却 5 s。仅在本环节可以跳过且不在投票中时有效。
 - 所需人数为存活人数乘 2 除 3，取整数部分。
 - 达到人数时提示「存活玩家跳过环节投票数已超总数2/3，本环节将被跳过...」，当前环节直接跳到投票：讨论环节与初次审问的计时设为 35，自由辩论的计时设为 10，各发言与打断环节的计时设为 1。
 - 自由辩论被跳过时进入最终投票。
@@ -100,13 +116,13 @@
 - 每个可跳过的环节开始时重新发放「投票跳过」。
 
 ```dev
-- 跳过票按 `canSkip` 判定，只有 `canSkip` 为 1 且不在投票中时有效。道具位于 `hotbar.5`。
+- 跳过票按 `canSkip` 判定，只有 `canSkip` 为 1 且不在投票中时有效。道具位于 `hotbar.8`，`item_name="hotbar_function_button"`，物品模型为 `minecraft:bell`。
 - 查看投票执行 `/trigger skipvote_list set 1`。
 ```
 
 ## 发言与打断
 
-- 自由辩论进度条开始 10 s 后向存活玩家发放「发言」道具（快捷栏第 5 格），此时可以发言。
+- 自由辩论进度条开始 10 s 后向存活玩家发放「发言」道具（快捷栏第 9 格快捷功能栏），此时可以发言。
 - 右键「发言」后选择一类发言：
 
 | 选项 | 环节 | 标题 |
@@ -129,7 +145,7 @@
 - 投票结束后 100 刻，若仍在自由辩论且没有进入处刑，重新发放「发言」道具。
 
 ```dev
-- 三档发言写入 `speeched` 为 -1、-2、-3，分别对应审问、梳理、推论；发言道具位于 `hotbar.4`。
+- 三档发言写入 `speeched` 为 -1、-2、-3，分别对应审问、梳理、推论；发言道具位于 `hotbar.8`。
 - 打断写入 `interrupted` 为 -1、-2，分别对应反驳、驳论。
 - 发放「发言」道具时把 `canSpeech` 设为 1。
 - 发言环节计时到 75（开始后 20 s）发放「打断」，计时到 36 时回收。
@@ -140,7 +156,7 @@
 
 ### 流程
 
-- 处刑开始时关闭跳过与发言，把存活玩家的物品栏恢复为地图显示器与放大镜，各环节计时归零，随机选择装置，演出 55 s。
+- 处刑开始时关闭跳过与发言，把存活玩家的快捷功能栏切换为放大镜，各环节计时归零，随机选择装置，演出 55 s。
 
 | 剩余时间 | 事件 |
 |---|---|
@@ -156,7 +172,7 @@
 - 轮流处刑：重新随机装置，把处刑交给下一名被标记的玩家，演出重新计时 51 s。
 
 ```dev
-- `execution_start`：关闭跳过与发言，把存活玩家的道具栏恢复为地图显示器与放大镜，`finalvote` 归零，各环节计时设为 1，随机装置，`isExecuting` 设为 1，`executeT` 设为 55 s，随机一名带 `executed` 标签的存活玩家获得 `isExecuting` 标签。
+- `execution_start`：关闭跳过与发言，执行 `function_switch=0` 并调用 `interactive_props/give/magnify`，`finalvote` 归零，各环节计时设为 1，随机装置，`isExecuting` 设为 1，`executeT` 设为 55 s，随机一名带 `executed` 标签的存活玩家获得 `isExecuting` 标签。
 - `execution_progress` 每秒运行，按剩余时间推进上表。
 - `execution_start_again` 把 `isExecuting` 标签交给下一名 `executed` 玩家，`executeT` 设为 51 s。
 ```
@@ -224,6 +240,7 @@
   - 投票：`datapacks/manosaba/data/manosaba/function/framework/tribunal/vote/`
   - 处刑：`datapacks/manosaba/data/manosaba/function/framework/tribunal/execution/`
   - 审判记录：`datapacks/manosaba/data/manosaba/function/framework/tribunal/logs/`
+  - 认罪与坦白：`datapacks/manosaba/data/manosaba/function/framework/tribunal/guilty/`
   - 进度条定义：`datapacks/manosaba/data/manosaba/function/framework/bossbar/bossbar_init.mcfunction`
   - 发言、打断与跳过道具：`datapacks/manosaba/data/manosaba/function/interactive_props/`
   - 模块说明：`datapacks/manosaba/docs/开发必读.md`

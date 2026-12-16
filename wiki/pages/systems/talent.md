@@ -1,10 +1,30 @@
 # 天赋
 
-天赋是每位玩家在开局时随机获得的一项身份特性，一人一个，同一局不会重复。当前版本共有 23 个编号，其中 1 至 21 参与抽取；22 与 23 抽不到，只作为编号 13、20 的载体存在。
+> **beta 2.5.0 起，天赋模块已暂时移除。** 当前版本开局不会抽取或发放任何天赋，天赋编号始终为 0，所有依赖天赋编号的效果都不会触发。本页以下内容记录的是 2.4.4（重制后）的资料，仅供回顾；若其他页面提到天赋，以「2.5.0 已移除」为准。
+
+在 2.4.4 及以前，天赋曾是每位玩家在开局时随机获得的一项身份特性，一人一个，同一局不会重复。彼时共有 23 个编号，其中 1 至 21 参与抽取；22 与 23 抽不到，只作为编号 13、20 的载体存在。
 
 天赋分两类：道具类的天赋开局发一件指定道具，能力类直接给出被动或主动的能力。天赋图标是一件固定占背包一格的物品，图标名称就是天赋名；没有天赋时显示「无天赋」。
 
-## 抽取
+## 2.5.0 的当前状态
+
+- beta 2.5.0-pre 1 第 18 条：暂时移除了天赋模块。开局演出不再抽取天赋，首次集会后也不再发放天赋道具或能力。
+- 因此旧天赋带来的所有改动（如编号 6 的魔女化减免与免转化、编号 15 的解放技解锁与突破上限、编号 16 的越狱进度播报等）在当前版本都不会生效。
+- 天赋绘卷的使用时机也在 2.5.0-pre 1 调整：不再能够于典狱长讲话任务时释放。
+- 数据包中的天赋函数与相关记录仍在，重置流程也仍会把编号清零；但抽取与发放的调用已被注释。2.4.4 的老存档若残留非零编号，按数据包逻辑仍可能命中旧分支，这属于残留状态而非当前正常玩法。
+
+```dev
+- 2.5.0-pre 1 的变更见 `更新日志2.5+.txt` 第 9、18 条。
+- 抽取入口：`manosaba:game/game_start_display` 中 `# execute if score manosaba:data start_displayT matches 5 run function talent:start` 已注释。
+- 发放入口：`tasks:frist_day_task/gather` 中 `# schedule function talent:talent_give/give 1t` 已注释。
+- 减免分支：`always_title/wcpplus_title` 中 `# execute if score @s TalentSort matches 6 if score @s dwitchProg matches 1.. run return run function talent:effection/6_ability_insensitive/dwitchprog_set` 已注释；`trans_killer` 里 `TalentSort matches 6` 的提示仍保留，但已无人能持有编号 6。
+- `framework/reset/player_reset` 仍调用 `talent:reset`；该函数把 `TalentSort` 设为 0，并清理 `talent_alert`、`vacummcd`、`talent_pharmacy`、`talent_draw` 等标签与相关计时。
+- 其余 `TalentSort` 判断（武器道具、染色、画家技能、夜间提示、`item_drop34` 等）还在数据包中，但没有正常途径获得非零编号。
+```
+
+## 抽取（2.4.4 及以前）
+
+以下为模块停用前的流程：
 
 | 步骤 | 说明 |
 |---|---|
@@ -16,11 +36,12 @@
 | 重置 | 新一局开始时清空编号与相关计时 |
 
 - 不是三选一：没有候选列表、选择界面或确认步骤，编号直接由随机数决定。
-- 旧设计里按概率授予天赋，概率不够就没有天赋。这套判定已经整段停用，当前每人都会拿到天赋。
+- 旧设计里按概率授予天赋，概率不够就没有天赋。这套判定在 2.4.4 时已经整段停用，当时每人都会拿到天赋。
 - 22 与 23 不在抽取范围内，只有编号 13、20 会把自己的编号改写成它们。
 - 道具类天赋只负责发道具；同一件道具在没有对应天赋的玩家手上效果不同或失效，例如「摄魂角弓」在非编号 3 的玩家手里会给负面效果。
 
 ```dev
+- 以下均为 2.4.4 时的实现，2.5.0 中相关调用已注释：
 - 分配：开局演出 `start_displayT` 为 5 时执行 `talent:start`，进而调用 `select/talent_assign`，对 `ready=1、dead=0、TalentSort=0` 的玩家逐个抽取。
 - 随机与去重：`select/talent_random` 用 `random value 1..21` 写入变量，再由 `select/random_macro` 写成 `TalentSort`；已有其他玩家持有该编号时 `return fail`，`talent_assign` 每 1 tick 重抽一次。
 - 播报：`start_displayT` 为 4 时播报名称，为 1 时播报背景文本。
@@ -35,7 +56,9 @@
 - 播报文本：`datapacks/manosaba/data/talent/function/api/descript/`
 ```
 
-## 汇总
+## 汇总（2.4.4 资料）
+
+以下编号与效果均为模块停用前的资料，2.5.0 当前不会发放或生效。
 
 | 编号 | 名称 | 类型 | 效果摘要 |
 |---|---|---|---|
@@ -44,7 +67,7 @@
 | 3 | 注魂夷羿 | 道具类 | 开局获得「摄魂角弓」，以血量上限换取各阶段的威力，最后一箭可能致死 |
 | 4 | 血族亲信 | 道具类 | 开局获得「吸血鬼之牙」，另有诡血结晶护盾（这部分没有搬进当前版本） |
 | 5 | 知味雅士 | 能力类 | 吃正常食物有概率获得永久增益，吃异常食物有概率获得负面效果 |
-| 6 | 理工英才 | 能力类 | 意志力上升幅度大幅减小，且不会转为杀意魔女 |
+| 6 | 理工英才 | 能力类 | 魔女化上升幅度大幅减小，且不会转为杀意魔女 |
 | 7 | 魔能熔炉 | 能力类 | 潜行时吸取周围玩家的魔力，按吸取量获得增益，冷却 60 s |
 | 8 | 离群本能 | 能力类 | 12 格内无人满 5 s 后获得移速加成 |
 | 9 | 药构感铸 | 能力类 | 副手持有药物类道具时提示它的效果 |
@@ -53,7 +76,7 @@
 | 12 | 藏珍纳奇 | 能力类 | 按持有遗物的数量获得不同属性加成 |
 | 13 | 踵武前贤 | 道具类 | 开局获得全局唯一的「配剑」，实际执行编号 22 的效果 |
 | 14 | 不渝不屈 | 能力类 | 生命值 ≤5 时用 4 点血量上限换 2 s 抗性 V 与 4 点治疗（该效果当前没有接进游戏） |
-| 15 | 魔女因子 | 能力类 | 解锁解放技，且意志力不受阶段上限限制 |
+| 15 | 魔女因子 | 能力类 | 解锁解放技，且魔女化不受阶段上限限制 |
 | 16 | 运筹帷幄 | 能力类 | 越狱进度变化时播报详细数值 |
 | 17 | 澈圭难觅 | 能力类 | 站定 7 s 隐身，之后每 7 s 放出粒子，移动显形 |
 | 18 | 循梭微步 | 能力类 | 持续移动提升移速与攻击力，停止移动时恢复饱食度 |
@@ -176,13 +199,13 @@
 
 游戏内说明：身为高智商的你能轻松解决很多常人难以想象的问题；对于因为别人对自己的恐惧而产生的威压，有很强的抗性。压力值上升幅度大幅减小，若你为预备魔女，则你无法变为杀意魔女。
 
-- 意志力的上升幅度被压缩：平时每一点待结算的压力都会折成意志力，这个天赋下每 5 点压力才折成 1 点意志力。
+- 魔女化的上升幅度被压缩：平时每一点待结算的压力都会折成 1 点魔女化，这个天赋下每 5 点压力才折成 1 点魔女化。
 - 不足 5 点的零头按 1:1 结算，不会留到下一次。
-- 作为预备魔女时不会因为意志力超限变成杀意魔女，只会收到一句提示。
+- 作为预备魔女时不会因为魔女化超限变成杀意魔女，只会收到一句提示。
 
 ```dev
-- 结算由 `wcp_operate` 执行，`game_progress_3t` 每 3 tick 调用一次；正常结算把 `dwitchProg` -1、意志力（`witchProg`）加 `dwitchProgMulti`（1–3）点。
-- 编号 6 时改为执行 `dwitchprog_set`：意志力 +1，然后 `dwitchProg` 在 1–4 时清零、≥5 时减 5。是否为设计意图待确认。
+- 结算由 `wcp_operate` 执行，`game_progress_3t` 每 3 tick 调用一次；正常结算把 `dwitchProg` -1、魔女化（`witchProg`）加 `dwitchProgMulti`（1–3）点。
+- 编号 6 时改为执行 `dwitchprog_set`：魔女化 +1，然后 `dwitchProg` 在 1–4 时清零、≥5 时减 5。是否为设计意图待确认。
 - `trans_killer`（魔女化超限转为杀意魔女）中对该天赋直接 `return`，只发一句提示。
 - 文件位置：`datapacks/manosaba/data/talent/function/effection/6_ability_insensitive/`、`datapacks/manosaba/data/manosaba/function/framework/players/always_title/wcpplus_title.mcfunction`、`datapacks/manosaba/data/manosaba/function/framework/players/witchprog/ultra_check/trans_killer/trans_killer.mcfunction`
 ```
@@ -334,17 +357,17 @@
 
 游戏内说明：现在，你就是魔女了；初始解锁解放技。
 
-悬浮提示：初始意志力变为 60；你在任何时候都没有意志力下限；如果你是魔女或共犯，你将额外获得 1 点武器获取进度。
+悬浮提示：初始魔女化变为 60；你在任何时候都没有魔女化上限；如果你是魔女或共犯，你将额外获得 1 点武器获取进度。
 
 - 开局即解锁解放技。
-- 首日任务结束时意志力被设为 50。
-- 意志力到达阶段上限（案 1 为 20、案 2 为 60）时，其他玩家的增量会被逐个吞掉；这个天赋不受该上限限制，可以继续上升。
-- 悬浮提示写「初始意志力变为 60」，实际在首日任务结束时设为 50，两者不一致，以游戏内为准。
+- 首日任务结束时魔女化被设为 50。
+- 魔女化到达阶段上限（案 1 为 20、案 2 为 60）时，其他玩家的增量会被逐个吞掉；这个天赋不受该上限限制，可以继续上升。
+- 悬浮提示写「初始魔女化变为 60」，实际在首日任务结束时设为 50，两者不一致，以游戏内为准。
 - 「额外获得 1 点武器获取进度」在当前版本里没有实现，游戏里不会出现。
 
 ```dev
 - 给予：`TalentSort 15`、`reverse` 把 `magic2` 设为 1，即解锁解放技。
-- 首日任务结束（`tasks:frist_day_task/frist_task_finish`）时把编号 15 玩家的意志力（`witchProg`）设为 50。
+- 首日任务结束（`tasks:frist_day_task/frist_task_finish`）时把编号 15 玩家的魔女化（`witchProg`）设为 50。
 - 阶段上限判定在 `wcpplus_title` 中，`TalentSort=15` 不被该限制吞掉。
 - 文件位置：`datapacks/manosaba/data/talent/function/effection/15_ability_reverse/`、`datapacks/manosaba/data/tasks/function/frist_day_task/frist_task_finish.mcfunction`、`datapacks/manosaba/data/manosaba/function/framework/players/always_title/wcpplus_title.mcfunction`
 ```

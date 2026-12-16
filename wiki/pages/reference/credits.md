@@ -26,6 +26,8 @@
 
 「审 判」的署名来自物品 lore 的“Annann_OVO的随身之物”（`datapacks/manosaba/data/props_anan/function/give/common/red/judge.mcfunction`）。
 
+施术道具模块 `magic_book` 的介绍文档末尾写有 `made by Tiroaw`（`datapacks/manosaba/data/magic_book/介绍.md`）。
+
 ## 道具包
 
 道具包按命名空间分目录。只有 `props_anan` 在物品 lore 中留下了作者署名，其余按命名空间与天赋表比对，确切归属待确认。
@@ -39,14 +41,16 @@
 | `props_myc` | 道具包 | 待确认 |
 | `props_songbing` | 道具包 | 待确认 |
 | `props_rain` | 道具包，含染血的铃铛 | 待确认 |
+| `props_xlan` | 道具包 | 待确认 |
+| `props_wyy` | 道具包 | 待确认 |
 
-其余命名空间（`manosaba`、`magics`、`props`、`general_props`、`talent`、`plugins`、`tasks`、`clues`、`damage`、`minigames`、`appearance`、`guide`、`lobby`、`supplies`、`destructible`、`wreckage`、`api`、`enchantment_skadi`、`magic`）在源码与文档中没有署名，作者待确认。
+其余命名空间（`manosaba`、`magic`、`magic_book`、`food`、`props`、`general_props`、`talent`、`plugins`、`tasks`、`clues`、`damage`、`minigames`、`appearance`、`guide`、`lobby`、`supplies`、`destructible`、`wreckage`、`api`、`enchantment_skadi`、`enchantment_lamiris`、`enchantment_myc`）在源码与文档中没有署名，作者待确认（`magic_book` 的署名见上文）。旧版的 `magics` 命名空间已删除。
 
 ## 音乐数据包
 
 | 包名 | 作者 | 说明 |
 |---|---|---|
-| `aegleseeker.zip`、`amnehilesie.zip`、`andorxor.zip`、`testify (1).zip` | 待确认 | 曲目由 Note Block Studio 导出，再由与命名空间同名的 `skadi_nbs` 脚本转换成音符函数；转换脚本的作者待确认 |
+| `skadi_nbs_combined.zip` | 待确认 | 七首曲目 1f1e33、aegleseeker、amnehilesie、andorxor、desive、megalovania_camellia_remix、testify 的合并数据包；曲目由 Note Block Studio 导出，再由与命名空间同名的 `skadi_nbs` 脚本转换成音符函数，转换脚本的作者待确认 |
 
 ## 第三方模组与工具
 
@@ -58,12 +62,12 @@
 | Ok Zoomer | 视角缩放 |
 | Voxy | 远景渲染 |
 | Syncmatica | 结构投影同步 |
-| Xaero's Minimap | 小地图 |
 | MC WiFi PnP | 局域网开放 |
 | Note Block Studio | 把 NBS 曲目导出为数据包 |
 | `skadi_nbs` | 把 NBS 曲目转换成音符函数的数据包脚本 |
 
 各模组在存档中留下的痕迹见[第三方内容](../dev/third-party.md)。
+旧快照世界目录曾有 `xaeromap.txt`，据此列过 Xaero's Minimap；新快照中该文件不存在，是否仍在使用待确认。
 
 ## 设定来源
 
