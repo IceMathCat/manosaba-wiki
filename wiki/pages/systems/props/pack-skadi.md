@@ -1238,16 +1238,17 @@ beta2.5.0 的物资池改为普通、稀有池，不再分低、中、高档；�
 - 获取途径：由创造性AI第 8 次使用后损毁并变成。
 - 攻击伤害 3.5、攻击速度 1.6、攻击距离 3.0 格。
 - 耐久耗尽后会留下电子垃圾线索。
-- 最大耐久 14
+- 最大耐久 9
 - 它卸下了所有跟帮助人类有关的模块。
 - 剑刃由内存条和固态硬盘重组而成，十分锋利。
 - 逆模因圣剑（雾。
 
 ```dev
-- 物品为 `minecraft:netherite_sword`，`item_model` 为 `manosaba:destructive_ai`，`item_name` 为 `（未设置）`，`max_damage` 为 14。
+- 物品为 `minecraft:netherite_sword`，`item_model` 为 `manosaba:destructive_ai`，`item_name` 为 `（未设置）`，实际发放版本的 `max_damage` 为 9（`regive/common/destructive_ai/mainhand.mcfunction` L8、L19；`offhand` 同为 9）。
 - 附魔：`enchantment_skadi:sharp` 5 级、`enchantment_skadi:fragile` 1 级。
 - 带 `attribute_modifiers` 组件，并用 `tooltip_display` 隐藏属性提示。
-- 给予函数：`datapacks/manosaba/data/props_skadi/function/give/common/red/destructive_ai.mcfunction`。
+- 实际发放：创造性AI第 8 次触发 `effection/common/creative_ai/creative_ai_destroy.mcfunction` L7–8，按手位调度 `regive/common/destructive_ai/mainhand` 或 `offhand`。
+- `give/common/red/destructive_ai.mcfunction` 另定义一个 `max_damage=14` 的版本，但新快照中没有文件调用它，不是实际获得路径。
 ```
 
 ### 晶蔓

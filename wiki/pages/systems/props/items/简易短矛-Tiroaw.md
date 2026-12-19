@@ -4,12 +4,11 @@
 
 [← 返回道具大全](../index.md)
 
-从背后攻击时造成高额伤害，命中后折断。
+词条为 4.0 攻击、4.0 攻速、2.0 攻击距离的普通近战武器；旧版「背刺」特化在当前快照中已停用。
 
 - 词条为 4.0 攻击、4.0 攻速、2.0 攻击距离。
-- 背刺命中造成 16 点伤害，随后短矛变成「断裂的简易短矛」。
-- 耐久 7 点，降到 6 点时同样折断。
-- 游戏内说明：「从背后发动攻击时造成16点伤害」。
+- 旧版「背刺命中造成 16 点伤害并折断」已不再触发；物品说明仍保留「从背后发动攻击时造成16点伤害」的文案。
+- 最大耐久 7 点，耐久耗尽后变成「断裂的简易短矛」。
 - 合成表文件未启用，简易短矛当前没有生效的合成表。
 
 ## 获取途径
@@ -26,8 +25,8 @@
 
 ```dev
 - 物品为 `minecraft:breeze_rod`，`custom_data` 为 `sharp:1b`，最大耐久 7，主手 `attack_damage` +3、`entity_interaction_range` -1。
-- `advancement/simple_short_spear.json`（`player_hurt_entity`）调用 `effection/additional_damage/simple_short_spear.mcfunction`，经 `asks/common/attack_detect/backstab` 取背后目标并造成 16 点 `player_attack` 伤害，命中即换成「断裂的简易短矛」。
-- `function/break_test.mcfunction` 在 `damage=6` 时替换为同一件破损物品。
+- `advancement/simple_short_spear.json`（`player_hurt_entity`）的 `item_model` 条件已改为不存在的 `manosaba:simple_short_spear1111`，且 `effection/additional_damage/simple_short_spear.mcfunction` 第 1 至 12 行（取背刺目标、16 点 `player_attack` 伤害、折断替换）已整体注释，因此实际物品不会触发背刺效果。
+- 新损坏流程在耐久耗尽（`damage` 等于 `max_damage`）时按 `item_model="manosaba:simple_short_spear"` 调用 `props_tiroaw:function/break_test.mcfunction`（L2–7）替换为同一件破损物品；旧的 `damage=6` 阈值已不适用。
 - `recipe/simple_short_spear.暂注` 不是 `.json`，不会被加载；其中配方为木棍加燧石。
 - 给予函数：`datapacks/manosaba/data/props_tiroaw/function/give/common/blue/simple_short_spear.mcfunction`
 ```

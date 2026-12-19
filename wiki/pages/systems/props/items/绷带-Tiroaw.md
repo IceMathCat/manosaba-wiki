@@ -35,7 +35,7 @@
 按房间/任务反查见[按获取途径查道具](../by-source.md)；任务规则见[任务系统](../../../gameplay/tasks.md)。
 
 ```dev
-- 物品为 `minecraft:white_shulker_box`，`custom_data` 为 `medicine:1`，最大堆叠 16。
+- 物品为 `minecraft:white_shulker_box`，`custom_data` 为 `medicine:1`，最大堆叠 4。
 - `consumable` 的 `on_consume_effects` 施加 `regeneration` 6 刻、amplifier 4（生命恢复 V），每 3 刻回复 1 点，共 2 点，与游戏内说明一致。
 - `advancement/bandage.json` 调用 `effection/medical_props/bandage.mcfunction`，按 `bleed_degree` 分支处理。
 - 外部调用：`datapacks/manosaba/data/props_skadi/function/effection/common/creative_ai/creative_ai_regular.mcfunction`

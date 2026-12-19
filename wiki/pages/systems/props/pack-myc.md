@@ -74,7 +74,7 @@
 
 钝拙近战，攻击伤害 4.0、攻击速度 0.3、攻击距离 3.0 格，移动速度 -8%，命中后使目标 5 秒内无法举盾。
 
-- 耐久 2 点，每次攻击消耗 1 点。耐久只剩 1 点时在脚下掉出线索物品「打碎的花盆」，所以只能攻击 1 次。
+- 耐久 2 点，每次攻击消耗 1 点，附魔易碎 II 会在攻击后额外损耗 1 点耐久；因此第一次攻击后耐久耗尽，在脚下掉出线索物品「打碎的花盆」，同时清空主手，所以只能攻击 1 次。
 - 游戏内说明：「宅邸中精美的装饰花盆，较为沉重，但看起来十分易碎」。
 - 获取途径：见[来源与概率](by-source.md)（物资点与任务奖励已按 beta2.5.0 重排）。
 
@@ -83,7 +83,7 @@
 - `weapon` 组件：`disable_blocking_for_seconds:5`、`item_damage_per_attack:1`；`max_damage` 为 2，新增附魔 `enchantment_skadi:fragile` 2 级。
 - 主手属性：攻击伤害 +3、攻击速度 -3.7、移动速度 -0.008。
 - 没有 `item_name="weapon"`。
-- 损坏替换：`function/break_test.mcfunction` 在 `damage=1` 时调用 `props_myc:break_give/flowerpot_break`，用 `clues:api/broken_item/broken_summon` 在脚下生成线索物品。
+- 损坏替换：`function/break_test.mcfunction` 按 `item_model="manosaba:flowerpot"` 匹配（L14），在耐久耗尽（`damage` 达到 `max_damage`）时调用 `props_myc:break_give/flowerpot_break`，用 `clues:api/broken_item/broken_summon` 在脚下生成线索物品（L4–9），并执行 `item replace entity @s weapon.mainhand with air` 清空主手（L10）。
 - 给予函数：`datapacks/manosaba/data/props_myc/function/give/common/white/flowerpot.mcfunction`
 ```
 
@@ -434,18 +434,18 @@
 游戏内标注为「独特远程」。发射 .38 口径子弹的左轮，右键射击，冷却 0.3 秒。
 
 - 拿到时枪内已有 3 发子弹。
-- 每射一发生成一支可穿透 4 个目标的箭，箭的伤害值为 1.5；游戏内说明显示攻击伤害 16.0，两者不一致，实际伤害计算未验证。
-- 射击后视角上抬到前方 10 格、上方 0.4 格的位置。
+- 每射一发生成一支可穿透 4 个目标的箭，箭的伤害值为 1.2；游戏内说明显示攻击伤害 13.0，两者不一致，实际伤害计算未验证。
+- 射击后视角上抬到前方 10 格、上方 0.4 格的位置，并触发镜头震动。
 - 弹药打空后不能再射击，需要用新版「子弹」装填。
 - 创造模式下射击不消耗弹药。
 - 游戏内说明改为介绍 S&W Model 10 及其 .38 口径子弹：
 - 获取途径：场景里的武器点位，固定 1 处，消耗 4 点武器点数，见[武器](../weapons.md)。
 
 ```dev
-- 物品为 `iron_ingot`，`item_model` 为 `manosaba:revolver`，`max_damage` 为 6（已用弹药数），给予时 `damage` 为 3，`use_cooldown` 组 `manosaba:revolver`、0.3 s。
+- 物品为 `iron_ingot`，`item_model` 为 `manosaba:revolver`，`item_name=["weapon"]`，`max_damage` 为 6（已用弹药数），给予时 `damage` 为 3，`use_cooldown` 组 `manosaba:revolver`、0.3 s。
 - 进度 `advancement/realgun.json` 调用 `asks/unique/realgun.mcfunction`，主手不是手枪时改用副手。
-- `effection/unique/realgun/mainhand`：`RGammo` 为 6 及以上时不射击；生成 `damage:1.5`、`PierceLevel:4`、`life:1199`、`Invulnerable` 的箭，乘客是 `bamboo_button` 的物品展示；后坐力为 `positioned ^ ^0.4 ^10 run rotate @s facing ~ ~ ~`；创造模式不计数。
-- 射击与装填后由 `regive/unique/realgun/mainhand_delay` 或 `offhand_delay` 重新给予；重新给予的版本没有 `item_name="weapon"`。
+- `effection/unique/realgun/mainhand`：`RGammo` 为 6 及以上时不射击；生成 `damage:1.2`、`PierceLevel:4`、`life:1199`、`Invulnerable` 的箭，乘客是 `bamboo_button` 的物品展示（副手 `offhand` 分支的箭同为 `damage:1.2`）；后坐力为 `positioned ^ ^0.4 ^10 run rotate @s facing ~ ~ ~`；创造模式不计数。两个分支都新增 4 层 `props:gunshot` 与 2 层烟花音效，并调用 `api:camera_shaking/camera_shaking_core {x_yaw:3000,y_yaw:0}`。
+- 射击与装填后由 `regive/unique/realgun/mainhand_delay` 或 `offhand_delay` 重新给予；新版重新给予的版本也带 `item_name=["weapon"]`（`regive/.../mainhand.mcfunction` L2）。
 - 武器点位版本定义在 `datapacks/manosaba/data/manosaba/function/weapon/main/summon/revolver/revolver_all.mcfunction`。
 - 给予函数：`datapacks/manosaba/data/props_myc/function/give/unique/real_gun/realgun_give.mcfunction`
 ```
@@ -509,13 +509,13 @@
 未激活形态「仪礼剑(未激活)」：
 
 - 右键使用后激活，激活瞬间攻击冷却被重置，可以立刻挥砍。
-- 使用后进入冷却，冷却按本局参与人数：4 至 6 人 400 秒、7 至 9 人 350 秒、10 至 12 人 300 秒、13 至 15 人 250 秒、16 至 18 人 200 秒、19 至 20 人 180 秒。
+- 使用后进入冷却，冷却按本局参与人数：1 至 6 人 400 秒、7 至 9 人 350 秒、10 至 12 人 300 秒、13 至 15 人 250 秒、16 至 18 人 200 秒、19 至 20 人 180 秒。
 - 游戏内说明：「变化为剑形态持续10秒 ,可作为致命武器使用」「在未激活时手持该物品其他玩家不可见」。后一句在本包数据包里没有对应实现。
 
 已激活形态「仪礼剑[已激活]」：
 
 - 激活后快捷栏第 5 格换成一把不可损坏的剑，持续 10 秒；期间经验等级被设为 10 级并每秒减 1 级，10 秒后换回未激活形态。
-- 攻击伤害 21.0、攻击速度 1.0、攻击距离 3.0 格，带「横扫之刃 III」。
+- 攻击伤害 21.0、攻击速度 1.0、攻击距离 3.0 格，附魔锋利 I（不再带「横扫之刃 III」说明）。
 - 已激活的仪礼剑必须留在快捷栏第 5 格，移到其他格子或同时持有两把时会被清除。
 - 获取途径：第 1 天第 2 轮任务结束时由任务系统发给所有存活的魔女。
 
@@ -523,8 +523,9 @@
 - 未激活形态为 `breeze_rod`，`item_model` 为 `manosaba:ceremonial_deactived`，`unbreakable`，`custom_data` 为 `noDrop:1b`，`use_cooldown` 组 `manosaba:ceremonial`，秒数由 `give/unique/ceremonial_sword/ceremonial_give.mcfunction` 按 `manosaba:data ready` 分档传入。
 - 解锁：`datapacks/manosaba/data/tasks/function/task_frame/task_end.mcfunction` 在 `day=1`、`taskC=2` 时对 `role=3`、`dead=0` 的玩家调用 `props_myc:effection/unique/ceremonial/ceremonial_unlock`，提示后置 `cereUnlock=1`、重新给予，并执行 `effect clear @a resistance`。
 - 进度 `advancement/ceremonial.json` 调用 `asks/unique/ceremonial.mcfunction`：`cereUnlock` 为 0 时直接返回；否则把攻击速度基础值先置 100 再置 4 以重置攻击冷却，并调用 `ceremonial_actived`。
+- 冷却档：`give/unique/ceremonial_sword/ceremonial_give.mcfunction` L3–13 与 `regive/unique/ceremonial/ceremonial_regive.mcfunction` L4–14 的第一档均为 `matches ..6` → 400 秒（覆盖 1 至 6 人）；旧版 1 至 3 人的调试档 `cd:1` 已在 `ceremonial_regive.mcfunction` L1–2 注释。
 - `ceremonial_actived` 把 `cereT` 置 11、把经验设为 10 级，并由 `regive/unique/ceremonial/ceremonial_actived_regive.mcfunction` 把快捷栏第 5 格换成 `netherite_sword`。
-- 已激活形态：`item_model` 为 `manosaba:ceremonial_sword`，`custom_data` 为 `noDrop:1b` 与 `sharp:1b`，`unbreakable`，属性为攻击伤害 +20、攻击速度 -3.0、横扫伤害比例 +0.65（说明显示 21.0、1.0、横扫之刃 III）。
+- 已激活形态：`item_model` 为 `manosaba:ceremonial_sword`，`custom_data` 只有 `noDrop:1b`，附魔 `enchantment_skadi:sharp` 1 级，`unbreakable`，属性为攻击伤害 +20、攻击速度 -3.0、横扫伤害比例 +0.65；lore 已删去「横扫之刃 III」行（说明显示 21.0、1.0，不再显示该行）。
 - `ceremonial_minus` 每秒把 `cereT` 与经验等级各减 1，`cereT` 为 1 时调用 `ceremonial_regive` 换回未激活形态。
 - `function/props_tick.mcfunction` 每刻检查：持有两把及以上已激活形态时全部清除；已激活形态不在快捷栏第 5 格时清除。
 - 给予函数：`datapacks/manosaba/data/props_myc/function/give/unique/ceremonial_sword/ceremonial_give_macro.mcfunction`
@@ -682,9 +683,9 @@
 
 ## 既有道具的 beta2.5.0 改动
 
-- **武器数值与附魔重做：**粗树枝攻击 2.0、去掉自定义钝器标签；花盆攻击 4.0 并附魔易碎 II；凿刻刀攻击 1.5、距离 2.4、耐久 14、附魔锋利 X；烛台攻击 3.0、攻速 1.1、耐久 8，去掉移速惩罚并改为沉重 V；消防斧攻击 2.0、攻速 1.0、耐久 13，附魔沉重 IV 与锋利 VIII，去掉移速惩罚；练习木剑由蓝升为紫，攻击 3.7、耐久 14，新增双持 I。旧段落中的旧数值以此为准。
-- **真正的手枪：**改用 S&W Model 10 外观说明，发射 .38 口径子弹，使用冷却由 0.5 秒降为 0.3 秒；旧 .357 弹药被新「子弹」取代。旧弹药 .357 Magnum 条目不属于新版 Myc 包；是否在其他分类另行收录以对应页面为准。
+- **武器数值与附魔重做：**粗树枝攻击 2.0、去掉自定义钝器标签；花盆攻击 4.0 并附魔易碎 II，碎裂时改为清空主手；凿刻刀攻击 1.5、距离 2.4、耐久 14、附魔锋利 X；烛台攻击 3.0、攻速 1.1、耐久 8，去掉移速惩罚并改为沉重 V；消防斧攻击 2.0、攻速 1.0、耐久 13，附魔沉重 IV 与锋利 VIII，去掉移速惩罚；练习木剑由蓝升为紫，攻击 3.7、耐久 14，新增双持 I。旧段落中的旧数值以此为准。
+- **真正的手枪：**改用 S&W Model 10 外观说明，发射 .38 口径子弹；使用冷却由 0.5 秒降为 0.3 秒，说明中的攻击伤害由 16.0 改为 13.0，子弹箭伤由 1.5 降为 1.2，并新增多层枪声与镜头震动；旧 .357 弹药被新「子弹」取代。旧弹药 .357 Magnum 条目不属于新版 Myc 包；是否在其他分类另行收录以对应页面为准。
 - **探测仪：**给予函数、说明和 UI 未变，内部检测与蜂鸣逻辑有调整；以旧段落描述的功能为准。
-- **仪礼剑：**发放函数与激活/计时逻辑有小幅调整；仍为任务解锁、右键激活 10 秒。旧段落若与实测不同，以激活后的属性面板为准。
+- **仪礼剑：**发放函数与激活/计时逻辑有小幅调整；仍为任务解锁、右键激活 10 秒。已激活形态删掉「横扫之刃 III」说明行与旧的 sharp 自定义标签，改为附魔锋利 I（横扫伤害比例 +0.65 仍在）；1 至 6 人冷却档改为 400 秒，旧版 1 至 3 人的调试冷却 1 秒已注释。旧段落若与实测不同，以激活后的属性面板为准。
 - **移除：**锐利石子、.357 Magnum (125gr) FMJ 的给予文件和旧条目均不在新版 Myc 包中。
 - **其他旧道具：**本页未改动的灰/绿/蓝/紫/橙/红条目仍按旧版数据保留；本次审计只报告上述变更，未发现其余旧药剂的数值变化。

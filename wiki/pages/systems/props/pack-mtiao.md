@@ -12,8 +12,8 @@
 | [孙子兵法](#孙子兵法) | 绿 | 永久伤害吸收 II，攻击或受伤时消失 |
 | [「贝多芬」](#「贝多芬」) | 紫 | 获得 5 s 力量 I，冷却 20 s |
 | [「毕加索」](#「毕加索」) | 紫 | 获得 5 s 速度 II，冷却 20 s |
-| [恐惧袖箭](#恐惧袖箭) | 紫 | 命中后禁锢 3 s |
-| [瓶封寒酥](#瓶封寒酥) | 紫 | 4 点冰冻伤害并定身 3 s |
+| [恐惧袖箭](#恐惧袖箭) | 紫 | 命中后禁锢 2 s，并打断吟唱 |
+| [瓶封寒酥](#瓶封寒酥) | 紫 | 2.5 格内 4 点冰冻伤害并定身 1 s |
 | [瓶封阳燧](#瓶封阳燧) | 紫 | 4 格内玩家每秒 1 点火焰伤害，持续 6 s |
 | [癫狂之触](#癫狂之触) | 紫 | 把天赋「狂嗜无度」切换为「癫狂」状态 |
 | [「杰作」](#「杰作」) | 紫 | 10 s 力量 I、速度 I、伤害吸收 I，冷却 45 s |
@@ -91,7 +91,7 @@
 
 ## 蓝 → 紫（beta2.5.0 稀有度调整）
 
-> 新版把「贝多芬」「毕加索」、恐惧袖箭、瓶封寒酥、瓶封阳燧五项从蓝稀有度升为紫，给予文件也迁入紫色组。下面五项仍列在原来的顺序中，稀有度以总览表为准；其效果、冷却和获取途径未变。
+> 新版把「贝多芬」「毕加索」、恐惧袖箭、瓶封寒酥、瓶封阳燧五项从蓝稀有度升为紫，给予文件也迁入紫色组。下面五项仍列在原来的顺序中，稀有度以总览表为准；「贝多芬」「毕加索」「瓶封阳燧」的效果与冷却未变，恐惧袖箭与瓶封寒酥的效果有调整，见各自条目。
 
 ### 「贝多芬」
 
@@ -105,7 +105,7 @@
 - 使用：进度 `props_mtiao:beethoven` 触发 `effection/beauty/beethoven`，给予 5 s 力量（amplifier 0），设置 `paint_time` 为 100 并每 tick 播放粒子。
 - 重新给予：`regive/common/beethoven_mainhand.mcfunction`、`beethoven_offhand.mcfunction`
 - 配方：`datapacks/manosaba/data/props_mtiao/recipe/master.json`
-- 给予函数：`datapacks/manosaba/data/props_mtiao/function/give/common/blue/beethoven.mcfunction`
+- 给予函数：`datapacks/manosaba/data/props_mtiao/function/give/common/purple/beethoven.mcfunction`
 ```
 
 ### 「毕加索」
@@ -120,35 +120,36 @@
 - 使用：进度 `props_mtiao:picasso` 触发 `effection/beauty/picasso`，给予 5 s 速度（amplifier 1），设置 `music_time` 为 100 并每 tick 播放音符粒子。
 - 重新给予：`regive/common/picasso_mainhand.mcfunction`、`picasso_offhand.mcfunction`
 - 配方：`datapacks/manosaba/data/props_mtiao/recipe/master.json`
-- 给予函数：`datapacks/manosaba/data/props_mtiao/function/give/common/blue/picasso.mcfunction`
+- 给予函数：`datapacks/manosaba/data/props_mtiao/function/give/common/purple/picasso.mcfunction`
 ```
 
 ### 恐惧袖箭
 
-发射一根恐惧箭矢，使被击中的玩家被禁锢 3 秒。
+发射一根恐惧箭矢，使被击中的玩家被禁锢 2 秒。
 
-- 箭矢伤害 1，命中玩家后使其无法移动与跳跃 3 s，视角被固定朝向前方。
+- 箭矢伤害 1，命中玩家后使其无法移动与跳跃 2 s，视角被固定朝向前方。
 - 命中时同时施加 5 s 虚弱。
+- 命中时还会打断吟唱。
 - 未命中的箭矢约 4 s 后消失。
 - 使用后主手物品换成线索物品「袖箭残骸」。
 - 获取途径：见[来源与概率](by-source.md)（物资点与任务奖励已按 beta2.5.0 重排）。
 
 ```dev
 - 发射：进度 `props_mtiao:fear_shooter` 触发 `effection/dart/fear/summon_dart`，召唤 `fear_carrier` 标签的箭（`damage:1`、`custom_data.fear`），并在前方 50 格召唤 `fear_stand` 盔甲架。
-- 命中：进度 `props_mtiao:fear_target`（`entity_hurt_player`，来源为 `fear_carrier` 箭）触发 `target`，给予 5 s 虚弱（amplifier 20）并把 `fear_time` 设为 60。
+- 命中：进度 `props_mtiao:fear_target`（`entity_hurt_player`，来源为 `fear_carrier` 箭）触发 `target`，给予 5 s 虚弱（amplifier 20），设置 `blockChanting` 4 打断吟唱，并把 `fear_time` 设为 40（2 s）。
 - 禁锢：`fear_tick` 每 tick 把 `fear_time` 减 1，期间把移速与跳跃力设为 0，并把视角转向 `fear_stand`；归零后 `fear_remove` 恢复移速 0.1、跳跃力 0.42 并清除虚弱。
 - 清理：`fear_check` 在 1 s 后执行并排入 3 s 后的 `arrow_kill`；`clue_replace` 在 1 tick 后把射手主手换成线索物品「袖箭残骸」。
 - 粒子：`arrow_fly` 每 tick 在箭矢位置播放灵魂粒子与孢子花空气粒子。
-- 给予函数：`datapacks/manosaba/data/props_mtiao/function/give/common/blue/fear_dart.mcfunction`
+- 给予函数：`datapacks/manosaba/data/props_mtiao/function/give/common/purple/fear_dart.mcfunction`
 ```
 
 ### 瓶封寒酥
 
 丢出一个寒冰瓶，对被击中的玩家造成 4 点冰冻伤害并让其无法移动。
 
-- 落地后对 4 格内的玩家生效，包括投掷者自己。
-- 造成 4 点冰冻伤害，移速与跳跃力被压到接近 0，持续 3 s。
-- 同时施加 3 s 缓慢与 8 s 挖掘疲劳。
+- 落地后对 2.5 格内的玩家生效，包括投掷者自己。
+- 造成 4 点冰冻伤害，移速与跳跃力被压到接近 0，持续 1 s；同时打断吟唱。
+- 同时施加 1 s 缓慢（IV）；旧版的 8 s 挖掘疲劳已删除。
 - 游戏内说明为「[冻伤]：攻击速度降低」，数据包里没有对应实现。
 - 4 格内的非玩家实体会被冰冻 15 s。
 - 破碎处生成线索物品「附霜碎片」。
@@ -157,10 +158,10 @@
 
 ```dev
 - 投掷：进度 `props_mtiao:bottled_ice` 触发 `effection/thrown_object/ice/summon_snow`，召唤载有药水外观雪球的 `frozen_carrier` 盔甲架，`circle` 每 tick 检测落地。
-- 落地：`on_landing_armor_stand` 对 4 格内玩家把移速基础值设为 0.01、跳跃力设为 0，给予 3 s 缓慢（amplifier 4）、8 s 挖掘疲劳（amplifier 4）、`frozen_time` 60，并造成 4 点 `freeze` 伤害。
-- 计时：`frozen_tick` 每 tick 把 `frozen_time` 减 1，即 60 刻 3 s；归零后 `remove_freezze` 恢复移速 0.1、跳跃力 0.42 并清除缓慢。
-- 其他实体：`TicksFrozen` 设为 300。线索：`clue_summon` 生成「附霜碎片」。
-- 给予函数：`datapacks/manosaba/data/props_mtiao/function/give/common/blue/bottled_ice.mcfunction`
+- 落地：`on_landing_armor_stand` 对 2.5 格内玩家把移速基础值设为 0.01、跳跃力设为 0，设置 `blockChanting` 4 打断吟唱，给予 1 s 缓慢（amplifier 4）、`frozen_time` 20，并造成 4 点 `freeze` 伤害；旧版的 8 s 挖掘疲劳（amplifier 4）已删除。
+- 计时：`frozen_tick` 每 tick 把 `frozen_time` 减 1，即 20 刻 1 s；归零后 `remove_freezze` 恢复移速 0.1、跳跃力 0.42 并清除缓慢。
+- 其他实体：4 格内 `TicksFrozen` 设为 300（范围未变）。线索：`clue_summon` 生成「附霜碎片」。
+- 给予函数：`datapacks/manosaba/data/props_mtiao/function/give/common/purple/bottled_ice.mcfunction`
 ```
 
 ### 瓶封阳燧
@@ -180,7 +181,7 @@
 - 落地：`on_landing_armor_stand` 对 4 格内玩家把 `burning_time` 设为 6，并把 4 格内非玩家、非雪球、非盔甲架实体的 `Fire` 设为 100。
 - 燃烧：`burning_tick` 每秒造成 1 点 `in_fire` 伤害并把 `burning_time` 减 1。
 - 线索：`clue_summon` 生成「余灼碎片」。
-- 给予函数：`datapacks/manosaba/data/props_mtiao/function/give/common/blue/bottled_fire.mcfunction`
+- 给予函数：`datapacks/manosaba/data/props_mtiao/function/give/common/purple/bottled_fire.mcfunction`
 ```
 
 ## 紫

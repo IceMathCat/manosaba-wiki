@@ -17,13 +17,13 @@ Tiroaw 是道具主线数据包之一，收录武器、药物、材料和一批�
 | [能量水晶](#能量水晶) | 绿 | 为电棍、快速谐振步枪等充能 |
 | [针线包](#针线包) | 绿 | 合成雨伞、假人、简易莫洛托夫 |
 | [鲁米诺试剂](#鲁米诺试剂) | 蓝 | 使 3 格内沾血的玩家发出荧光 |
-| [简易短矛](#简易短矛) | 蓝 | 背刺造成 16 点伤害后折断 |
+| [简易短矛](#简易短矛) | 蓝 | 攻击 4.0、攻速 4.0、攻击距离 2.0 格；背刺特化当前未生效 |
 | [烧火棍](#烧火棍) | 蓝 | 命中追加火焰伤害，附带灼伤 |
 | [台球杆](#台球杆) | 蓝 | 攻击 3.0、攻速 1.6、攻击距离 3.7 格，耐久 14，附魔沉重 II |
 | [橘雪梨](#橘雪梨) | 蓝 | 回复 2 点饱食度与 5 点饱和度 |
 | [焗雪梨](#焗雪梨) | 蓝 | 回复 10 点饱食度，食用后着火 5 秒 |
-| [医疗包](#医疗包) | 紫 | 恢复 8 点生命值，清除大出血以下的出血 |
-| [万用修补剂](#万用修补剂) | 紫 | 修复另一只手物品一半耐久，移除易碎并附魔脆弱 I |
+| [医疗包](#医疗包) | 紫 | 给予版恢复 12 点、配方版 8 点，清除大出血以下的出血 |
+| [万用修补剂](#万用修补剂) | 紫 | 让另一只手物品恢复最大耐久一半的耐久值，移除易碎并令脆弱等级 +1 |
 | [雨伞（紫）](#雨伞) | 紫 | 手持加 4 护甲值，使用时缓降 |
 | [加压止血带](#加压止血带) | 紫 | 清除全部出血，不再给予抗性提升 |
 | [坏掉的雨伞](#坏掉的雨伞) | 紫 | 修复链的材料，自身不能使用 |
@@ -155,7 +155,7 @@ Tiroaw 是道具主线数据包之一，收录武器、药物、材料和一批�
 
 游戏内标注为「主动钝拙近战」。按住使用键向前重击，命中后碎裂。
 
-- 词条为 5.0 攻击、1.0 攻速、3.0 攻击距离，手持时移动速度 -20%。
+- 词条为 4.0 攻击、1.0 攻速、3.0 攻击距离，不再有移速惩罚。
 - 命中前方 1.8 格、半径 1.5 格内的一名玩家，造成 12 点钝器伤害。
 - 命中后石料变成「碎石」。
 - 判定在开始使用 5 刻后进行，过早松手不会触发。
@@ -163,7 +163,7 @@ Tiroaw 是道具主线数据包之一，收录武器、药物、材料和一批�
 - 获取途径：场景里的武器点位，消耗 1 点武器点数，见[武器](../weapons.md)。
 
 ```dev
-- 物品为 `minecraft:stone`，`custom_data` 为 `blunt:1b`，`item_name="weapon"`，主手 `attack_damage` +4、`attack_speed` -3、`movement_speed` -0.02。
+- 物品本体为 `minecraft:feather`（`item_model` 仍为 `minecraft:stone`），没有 `custom_data`，`item_name="weapon"`，最大耐久 8，附魔 `enchantment_skadi:heavy` 4 级；主手 `attack_damage` +3、`attack_speed` -3，不再有 `movement_speed` 修正。
 - `advancement/stone.json`（`using_item`）调用 `effection/stone/stone.mcfunction`，5 刻后 `hold_check` 在 `last_using_time` 不在 0..2 时转入 `attack`。
 - `attack` 对 `^ ^ ^1.8`、`distance=..1.5` 的玩家造成 12 点 `player_attack` 伤害，再调用 `clues:api/broken_item/broken_replace` 换成「碎石」。
 - 给予函数：`datapacks/manosaba/data/props_tiroaw/function/give/common/green/stone.mcfunction`
@@ -181,7 +181,7 @@ Tiroaw 是道具主线数据包之一，收录武器、药物、材料和一批�
 - 获取途径：见[来源与概率](by-source.md)（物资点与任务奖励已按 beta2.5.0 重排）。
 
 ```dev
-- 物品为 `minecraft:white_shulker_box`，`custom_data` 为 `medicine:1`，最大堆叠 16。
+- 物品为 `minecraft:white_shulker_box`，`custom_data` 为 `medicine:1`，最大堆叠 4。
 - `consumable` 的 `on_consume_effects` 施加 `regeneration` 6 刻、amplifier 4（生命恢复 V），每 3 刻回复 1 点，共 2 点，与游戏内说明一致。
 - `advancement/bandage.json` 调用 `effection/medical_props/bandage.mcfunction`，按 `bleed_degree` 分支处理。
 - 外部调用：`datapacks/manosaba/data/props_skadi/function/effection/common/creative_ai/creative_ai_regular.mcfunction`
@@ -239,7 +239,7 @@ Tiroaw 是道具主线数据包之一，收录武器、药物、材料和一批�
 
 ## 蓝（含 beta2.5.0 稀有度调整）
 
-> 新版将「医疗包」由蓝稀有度升为紫，给予文件位于紫色组，效果不变；下方仍保留原顺序。新增蓝道具「采血针」见文末。
+> 新版将「医疗包」由蓝稀有度升为紫，给予文件位于紫色组，最大堆叠与回复量有调整（见下方条目）；下方仍保留原顺序。新增蓝道具「采血针」见文末。
 
 ### 鲁米诺试剂
 
@@ -262,19 +262,18 @@ Tiroaw 是道具主线数据包之一，收录武器、药物、材料和一批�
 
 ### 简易短矛
 
-从背后攻击时造成高额伤害，命中后折断。
+词条为 4.0 攻击、4.0 攻速、2.0 攻击距离的普通近战武器；旧版「背刺」特化在当前快照中已停用。
 
 - 词条为 4.0 攻击、4.0 攻速、2.0 攻击距离。
-- 背刺命中造成 16 点伤害，随后短矛变成「断裂的简易短矛」。
-- 耐久 7 点，降到 6 点时同样折断。
-- 游戏内说明：「从背后发动攻击时造成16点伤害」。
+- 旧版「背刺命中造成 16 点伤害并折断」已不再触发；物品说明仍保留「从背后发动攻击时造成16点伤害」的文案。
+- 最大耐久 7 点，耐久耗尽后变成「断裂的简易短矛」。
 - 合成表文件未启用，简易短矛当前没有生效的合成表。
 - 获取途径：场景里的武器点位，消耗 2 点武器点数，见[武器](../weapons.md)。
 
 ```dev
 - 物品为 `minecraft:breeze_rod`，`custom_data` 为 `sharp:1b`，最大耐久 7，主手 `attack_damage` +3、`entity_interaction_range` -1。
-- `advancement/simple_short_spear.json`（`player_hurt_entity`）调用 `effection/additional_damage/simple_short_spear.mcfunction`，经 `asks/common/attack_detect/backstab` 取背后目标并造成 16 点 `player_attack` 伤害，命中即换成「断裂的简易短矛」。
-- `function/break_test.mcfunction` 在 `damage=6` 时替换为同一件破损物品。
+- `advancement/simple_short_spear.json`（`player_hurt_entity`）的 `item_model` 条件已改为不存在的 `manosaba:simple_short_spear1111`，且 `effection/additional_damage/simple_short_spear.mcfunction` 第 1 至 12 行（取背刺目标、16 点 `player_attack` 伤害、折断替换）已整体注释，因此实际物品不会触发背刺效果。
+- 新损坏流程在耐久耗尽（`damage` 等于 `max_damage`）时按 `item_model="manosaba:simple_short_spear"` 调用 `props_tiroaw:function/break_test.mcfunction`（L2–7）替换为同一件破损物品；旧的 `damage=6` 阈值已不适用。
 - `recipe/simple_short_spear.暂注` 不是 `.json`，不会被加载；其中配方为木棍加燧石。
 - 给予函数：`datapacks/manosaba/data/props_tiroaw/function/give/common/blue/simple_short_spear.mcfunction`
 ```
@@ -303,14 +302,14 @@ Tiroaw 是道具主线数据包之一，收录武器、药物、材料和一批�
 
 没有额外效果，只按词条结算。
 
-- 词条为 4.0 攻击、1.6 攻速、4.0 攻击距离。
-- 耐久 7 点，降到 6 点时变成「断裂的台球杆」。
+- 词条为 3.0 攻击、1.6 攻速、3.7 攻击距离，附魔沉重 II。
+- 最大耐久 14 点，耐久耗尽时变成「断裂的台球杆」。
 - 游戏内说明只有外观描述：「一根木质的台球杆。」
 - 获取途径：场景里的武器点位，消耗 2 点武器点数，见[武器](../weapons.md)。
 
 ```dev
-- 物品为 `minecraft:breeze_rod`，`item_model` 为 `manosaba:cue`，`custom_data` 为 `blunt:1b`，`item_name="weapon"`，最大耐久 7，主手 `attack_damage` +3、`attack_speed` -2.4、`entity_interaction_range` +1。
-- 本命名空间内没有专属效果函数；`function/break_test.mcfunction` 在 `damage=6` 时换成「断裂的台球杆」。
+- 物品为 `minecraft:breeze_rod`，`item_model` 为 `manosaba:cue`，`item_name="weapon"`，最大耐久 14，附魔 `enchantment_skadi:heavy` 2 级；主手 `attack_damage` +2.0、`attack_speed` -2.4、`entity_interaction_range` +0.7；不再有 `custom_data`。
+- 本命名空间内没有专属效果函数；`function/break_test.mcfunction` 按 `item_model="manosaba:cue"` 匹配（L17–22），耐久耗尽时换成「断裂的台球杆」。
 - 武器系统另有同名物品：`datapacks/manosaba/data/manosaba/function/weapon/main/summon/cue/`
 - 给予函数：`datapacks/manosaba/data/props_tiroaw/function/give/common/blue/cue.mcfunction`
 ```
@@ -349,21 +348,22 @@ Tiroaw 是道具主线数据包之一，收录武器、药物、材料和一批�
 
 ### 医疗包
 
-恢复 8 点生命值并清除出血。
+给予函数版恢复 12 点生命值并清除出血；合成表产物恢复 8 点。
 
-- 使用耗时 3 秒。
-- 游戏内说明：「立刻恢复8点生命值」。
+- 使用耗时 5.5 秒（两种来源相同）。
+- 给予函数版游戏内说明为「立刻恢复12点生命值」；合成表产物的说明是不带回复数值的旧版风味文本，其实际回复仍为 8 点。
 - 同时清除瞬间伤害、中毒与凋零状态。
 - 没有出血时也会消耗并恢复生命值，只是不处理出血。
 - 大出血提示「『大出血』 未见好转」，需要加压止血带；其余出血等级全部治愈。
 - 获取途径：见[来源与概率](by-source.md)（物资点与任务奖励已按 beta2.5.0 重排）。
 
 ```dev
-- 物品为 `minecraft:gray_shulker_box`，`custom_data` 为 `medicine:2`，最大堆叠 4。
-- `consumable` 的 `on_consume_effects` 施加 `regeneration` 8 刻、amplifier 5（生命恢复 VI），每刻回复 1 点，共 8 点，与游戏内说明一致；并移除 `instant_damage`、`poison`、`wither`。
+- 物品为 `minecraft:gray_shulker_box`，`custom_data` 为 `medicine:2`，最大堆叠 1。
+- 给予函数版 `consumable` 的 `on_consume_effects` 施加 `regeneration` 12 刻、amplifier 5（生命恢复 VI），每刻回复 1 点，共 12 点，与说明一致；`consume_seconds` 5.5；并移除 `instant_damage`、`poison`、`wither`。
+- 合成表 `recipe/medical_kit.json` 产物同样为最大堆叠 1、`consume_seconds` 5.5，但 `regeneration` 仍为 8 刻、amplifier 5（共 8 点），与给予函数版不一致。
 - `advancement/medical_kit.json` 调用 `effection/medical_props/medical_kit.mcfunction`，`bleed_degree` 为 4 时提示，其余调用 `damage:damages/bleed_damage/bleed_clear`。
 - 合成表：`datapacks/manosaba/data/props_tiroaw/recipe/medical_kit.json`
-- 给予函数：`datapacks/manosaba/data/props_tiroaw/function/give/common/blue/medical_kit.mcfunction`
+- 给予函数：`datapacks/manosaba/data/props_tiroaw/function/give/common/purple/medical_kit.mcfunction`
 ```
 
 ## 紫
@@ -372,21 +372,22 @@ Tiroaw 是道具主线数据包之一，收录武器、药物、材料和一批�
 
 ### 万用修补剂
 
-修补另一只手里物品的耐久。
+附魔材料／一次性道具，修补另一只手里物品的耐久。
 
 - 使用耗时 1 秒。
-- 把另一只手物品已损耗的耐久修补一半。
+- 使另一只手里物品恢复其最大耐久值一半的耐久（在现有剩余耐久上增加，不超过上限），同时清除其「易碎」附魔，并把「脆弱」附魔等级 +1。
 - 另一只手没有物品时提示「请将需要修复的物品放在主手」或「请将需要修复的物品放在副手」。
-- 目标损伤过重时提示「该物品损伤过重/需要特殊道具修复」。
-- 目标没有耐久时提示「该物品无法修复」。
+- 目标损伤过重时，主手提示「该物品损伤过重」；副手仍提示「该物品损伤过重/需要特殊道具修复」。
+- 目标没有最大耐久时提示「该物品无法修复」。
 - 修补成功提示「修复成功」；失败时修补剂返还。
-- 游戏内说明：「修补一半另一手持有的物品的耐久（如果它没有完全损坏）」。
+- 游戏内说明：「修复另一手持有的物品的一半耐久，移除其易碎附魔并为其附魔：脆弱 I」。
 - 获取途径：见[来源与概率](by-source.md)（物资点与任务奖励已按 beta2.5.0 重排）。
 
 ```dev
-- 物品为 `minecraft:resin_clump`，`custom_data` 为 `repair_agent:1`，最大堆叠 2。
+- 物品为 `minecraft:resin_clump`，`custom_data` 为 `repair_agent:1`，最大堆叠 2；lore 的类别标签为「附魔材料」「一次性」。
 - `advancement/repair_agent.json` 调用 `asks/common/repair_agent/hand_check.mcfunction`，按手位进入 `effection/repair_agent/mainhand` 或 `offhand`。
-- 目标带 `surveyable:1b` 或没有 `minecraft:damage` 组件时失败；成功时施加 `set_damage` +0.5。
+- 失败条件：目标带 `surveyable:1b`（主手提示「该物品损伤过重」、副手仍为旧提示「该物品损伤过重/需要特殊道具修复」），或目标没有 `minecraft:max_damage` 组件（提示「该物品无法修复」）。
+- 成功时施加 `set_damage`：`damage:0.5, add:1b`，在现有剩余耐久比例上增加最大耐久的 50%（封顶）；`set_enchantments` 把 `enchantment_skadi:vulnerable` 加 1，并把 `enchantment_skadi:fragile` 设为 0 以清除易碎，再分别调用 `enchantment_skadi:limit_correction_mainhand`（主手）或 `limit_correction_offhand`（副手）。
 - 给予函数：`datapacks/manosaba/data/props_tiroaw/function/give/common/purple/repair_agent.mcfunction`
 ```
 
@@ -414,16 +415,16 @@ Tiroaw 是道具主线数据包之一，收录武器、药物、材料和一批�
 
 ### 加压止血带
 
-止血并获得 30 秒抗性提升 II。
+止血；新版不再给予抗性提升。
 
 - 使用耗时 1 秒。
-- 游戏内说明：「立刻止血，获得30秒抗性提升II」。
-- 没有出血时也会消耗并获得抗性提升，只是不止血；有任何出血时全部治愈，包括大出血。
+- 游戏内说明仍写「立刻止血，获得30秒抗性提升II」，但新版已不给予抗性提升，说明与实现不符。
+- 没有出血时也会消耗，只是不止血；有任何出血时全部治愈，包括大出血。
 - 获取途径：见[来源与概率](by-source.md)（物资点与任务奖励已按 beta2.5.0 重排）。
 
 ```dev
 - 物品为 `minecraft:black_shulker_box`，`custom_data` 为 `medicine:3`，最大堆叠 2。
-- `consumable` 的 `on_consume_effects` 施加 `resistance` 600 刻、amplifier 1（抗性提升 II），与游戏内说明一致。
+- 新版 `consumable` 已无 `on_consume_effects`；旧版给予函数与旧版配方都包含的 `resistance` 600 刻、amplifier 1 已从新版两处删除（`recipe/tourniquet.json` 整段消失），因此不再获得抗性提升；物品 lore 仍写「获得30秒抗性提升II」。
 - `advancement/tourniquet.json` 调用 `effection/medical_props/tourniquet.mcfunction`，有出血时调用 `damage:damages/bleed_damage/bleed_clear`。
 - 合成表：`datapacks/manosaba/data/props_tiroaw/recipe/tourniquet.json`
 - 给予函数：`datapacks/manosaba/data/props_tiroaw/function/give/common/purple/tourniquet.mcfunction`
@@ -585,14 +586,14 @@ Tiroaw 是道具主线数据包之一，收录武器、药物、材料和一批�
 - 两种状态都有 1 秒使用冷却。
 - 开状态命中时以自身攻击力追加电击伤害，落地 1.0 倍，腾空 1.5 倍，并附带「触电」：暂时失能，并进入一段时间的严重虚弱状态。
 - 开状态每次命中会改动 0.2 点电量刻度；能量水晶每次充能改动 0.5 点。
-- 电量刻度达到 5 以上时提示「电量不足，已关闭」并自动关闭；刻度与实际电量的对应关系待确认。
-- 耐久 6 点。
+- 电量刻度达到 7 以上时提示「电量不足，已关闭」并自动关闭；刻度与实际电量的对应关系待确认。
+- 最大耐久 8 点；关闭形态初始已损耗 8 点，开启形态为满电。
 - 获取途径：场景里的武器点位，固定 1 处，消耗 4 点武器点数，见[武器](../weapons.md)。
 
 ```dev
-- 关为 `minecraft:copper_bulb`（`damage=6`），开为 `minecraft:oxidized_copper_bulb`（`damage=0`，`custom_data` 为 `additional_damage:2`），`item_model` 均为 `manosaba:electric_baton`，最大耐久 6，冷却组 `energy_props`。
+- 关为 `minecraft:copper_bulb`（`damage=8`），开为 `minecraft:oxidized_copper_bulb`（`damage=0`，`custom_data` 为 `additional_damage:2`），两者 `item_model` 均为 `manosaba:electric_baton`、`item_name="weapon"`，最大耐久 8，冷却组 `energy_props`。
 - `advancement/electric_baton_off.json`、`electric_baton_on.json` 分别调用 `asks/unique/electric_baton/off.mcfunction`、`on.mcfunction`，1 刻后进入 `regive/unique/electric_baton/` 下对应函数。
-- `advancement/electric_baton.json`（`player_hurt_entity`）调用 `effection/additional_damage/electric_baton.mcfunction`：读取物品 `damage` 到 `power_point`，为 6 及以上时返回；否则按攻击力造成 `lightning_bolt` 伤害，施加 `set_damage` -0.2，`power_point` 不小于 5 时关闭。
+- `advancement/electric_baton.json`（`player_hurt_entity`）调用 `effection/additional_damage/electric_baton.mcfunction`：读取物品 `damage` 到 `power_point`，为 8 及以上时返回；否则按攻击力造成 `lightning_bolt` 伤害，施加 `set_damage` -0.2，`power_point` 不小于 7 时提示「电量不足，已关闭」并以 `{"damage":8}` 调用 `regive/unique/electric_baton/off/mainhand_off` 关闭。
 - 武器系统另有同名物品：`datapacks/manosaba/data/manosaba/function/weapon/main/summon/baton/`
 - 给予函数：`datapacks/manosaba/data/props_tiroaw/function/give/unique/electric_baton/`
 ```
@@ -715,7 +716,7 @@ Tiroaw 是道具主线数据包之一，收录武器、药物、材料和一批�
 - 物品为 `minecraft:crying_obsidian`，`item_model` 与 `item_model` 同为 `manosaba:defensive_matrix`，`custom_data={defensive_matrix:1}`，`max_damage=600`、`damage=0`，最大堆叠 1，无 `consumable`。
 - 触发：`advancement/defence.json` 为 `inventory_changed`，条件为副手装备该模型，奖励 `asks/common/defensive_matrix/using`。函数读取副手 `damage`，达到 600 则失败；已有 `defencing` 标签也失败，否则添加标签、提示「防御矩阵已开启」，并以 `add_multiplied_base` -0.2 添加移速修正，召唤 `interaction` 并进入 `effection/defensive_matrix/detect`。
 - 屏障实体每刻跟随玩家脚部下方 0.2 格（`detect_macro`）；源码写入的碰撞箱为宽 1.4、高 3。副手不再持有该模型时调用 `stop`：清除交互实体、移除移速修正、移除 `defencing` 标签并提示「防御矩阵已关闭」。
-- 受击路径：`advancement/defence_attack.json`（`player_hurt_entity`，要求受伤实体带 `defencing`）→ `be_attack` → `search`；按攻击力换算后对攻击者主手耐久扣除，并进入 10 刻 `attack_cooling`。`damage` 中当物品 `damage` 达到 600 时调用 `stop`。
+- 受击路径：`advancement/defence_attack.json`（`player_hurt_entity`，要求受伤实体带 `defencing`）→ `be_attack` → `search`。`search` 按攻击者主手 `max_damage` 的 0.9 倍换算（`damage = 0.01 × ⌊100 / ⌊0.9×max_damage⌋⌋`，约为最大耐久的 1/(0.9×max_damage)）扣除攻击者主手耐久（通常约 1 点），再把攻击者 `attack_damage×0.02` 写入 interaction 的 `data.damage` 并调用 `damage`。`damage` 对防守者副手施加 `set_damage` 减 `data.damage`（即每次受击损耗 2%×攻击力 的耐久比例，600 耐久下约 12×攻击力 点），把 interaction 的 `attack_cooling` 设为 10 刻（`detect` 每刻递减），当副手 `damage` 达到 600 时调用 `stop`。
 - 说明中的「无法交互／使用主动道具」和「高速移动短暂失效」在当前函数里没有对应的直接开关；实现效果以实机为准。
 - 给予函数：`datapacks/manosaba/data/props_tiroaw/function/give/common/red/defensive_matrix.mcfunction`
 ```
@@ -748,6 +749,7 @@ Tiroaw 是道具主线数据包之一，收录武器、药物、材料和一批�
 - 使用冷却 0.2 秒。
 - 满电可发射 10 次，每发消耗 1 点电量；空电时无法发射。
 - 激光碰到方块会反射，最多反射约 9 次。
+- 激光的飞行速度较旧版降低约 28%。
 - 命中玩家造成 4 点火焰伤害，并扣 2 点最大生命值。
 - 能量水晶每次充能 0.05 点。
 - 游戏内说明：「发射单束高能激光，可经墙壁反射」。
@@ -757,6 +759,7 @@ Tiroaw 是道具主线数据包之一，收录武器、药物、材料和一批�
 - 物品为 `minecraft:redstone_torch`，`item_model` 为 `manosaba:resonance_laser`，`custom_data` 为 `resonance_laser:1`，最大耐久 10，满电 `damage=0`、空电 `damage=10`，冷却组 `energy_props`。
 - `advancement/resonance_laser.json`（`consume_item`）调用 `asks/unique/resonance_laser/using.mcfunction`，按手位进入 `effection/resonance_laser/mainhand` 或 `offhand`：空电时只重新给予物品，否则在眼前生成带 `item_display` 的 `arrow`（`life` 1199、`damage` 0.01、标签 `laser`）并把电量加 1。
 - 反射由 `asks/unique/resonance_laser/land_detect.mcfunction`、`bound_detect.mcfunction` 与 `effection/resonance_laser/bound/` 下的 `x`、`y`、`z`、`result_check` 完成，`stuck_timer` 达到 9 时激光消失。
+- 激光速度：`Motion` 换算系数由 0.0006 降为 0.00043（约 −28.3%），`summon.mcfunction` 的 L42–44 与 `bound/result_check.mcfunction` 的 L39–44（x/y/z 正负向）均已同步调整。
 - `advancement/laser.json`（`entity_hurt_player`，来源为带 `laser` 标签的箭）调用 `effection/resonance_laser/damage.mcfunction`：4 点 `in_fire` 伤害并调用 `api/health_operation/data_get` -2。
 - 给予函数：`datapacks/manosaba/data/props_tiroaw/function/give/unique/resonance_laser/`
 ```
@@ -793,9 +796,11 @@ Tiroaw 是道具主线数据包之一，收录武器、药物、材料和一批�
 - **台球杆：**攻击伤害由 4.0 降为 3.0，攻速 1.6，攻击距离由 4.0 缩至 3.7，最大耐久由 7 增为 14，附魔沉重 II；不再使用自定义钝器标签。旧段落「4 点钝器、4 格」的表述作废。
 - **石料：**攻击伤害由 5.0 降为 4.0，攻速 1.0，攻击距离 3.0，最大耐久由未标注的旧值改为 8，附魔沉重 IV，并去掉旧版移速惩罚和钝器标签；重击仍造成 12 点伤害并碎成「碎石」。物品改为羽毛并沿用石头模型，因此不能再按原版石头堆叠。旧段落中的攻击力与基础物品以此为准。
 - **绷带：**最大堆叠由 16 降为 4；使用耗时 1.5 秒、恢复 2 点生命值以及按出血等级处理的规则未变。
-- **医疗包：**稀有度由蓝升为紫，给予文件迁至紫色组；恢复 8 点生命值、清除大出血以下出血的效果未变。旧「蓝」段落和旧配方引用以总览表为准。
-- **万用修补剂：**类型由主动道具改为「附魔材料」，使用一次后消耗。对另一只手持有的可修复物品，把耐久恢复到一半，同时移除其「易碎」附魔并赋予「脆弱 I」；没有最大耐久的物品、损伤过重的物品或需要特殊道具修复的物品不能修复。旧版「只修一半耐久」的描述已不完整。
-- **加压止血带：**仍可清除全部出血，但新版移除了使用后给予 30 秒抗性提升 II 的效果；最大堆叠 2。旧段落中关于抗性提升的描述作废。
-- **电棍（关／开）：**物品类型由独特改为武器，最大耐久由 6 提高到 8，关闭形态的初始损伤也由 6 改为 8，开启形态仍为满电。相关开关、伤害、扣电与重新给予函数同步调整；实际攻击显示关闭形态攻击 2.0、开启形态攻击 4.0，攻速 4.0，攻击距离 3.0，开启时另带 2 点附加伤害。
+- **医疗包：**稀有度由蓝升为紫，给予文件迁至紫色组；最大堆叠 4→1、使用耗时 3→5.5 秒。给予函数版回复量 8→12 点、说明改为「立刻恢复12点生命值」；合成表产物仍为 8 点回复，两条来源不一致。旧「蓝」段落、旧数值和旧路径以此为准。
+- **万用修补剂：**类型由主动道具改为「附魔材料」，使用一次后消耗。对另一只手持有的可修复物品，在现有剩余耐久上补充最大耐久一半的耐久值（封顶），同时移除其「易碎」附魔并令「脆弱」等级 +1；没有最大耐久组件的物品不能修复，损伤过重时主手提示「该物品损伤过重」、副手仍提示「该物品损伤过重/需要特殊道具修复」。旧版「只修一半耐久」的描述不够完整。
+- **加压止血带：**仍可清除全部出血，但新版移除了使用后给予 30 秒抗性提升 II 的效果；最大堆叠 2。物品说明文字没有同步修改，仍写「立刻止血，获得30秒抗性提升II」，与实际效果不符。旧段落中关于抗性提升的描述作废。
+- **电棍（关／开）：**物品类型由独特改为武器，最大耐久由 6 提高到 8，关闭形态的初始损伤也由 6 改为 8，开启形态仍为满电。相关开关、伤害、扣电与重新给予函数同步调整；实际攻击显示关闭形态攻击 2.0、开启形态攻击 4.0，攻速 4.0，攻击距离 3.0，开启时另带 2 点附加伤害；电量刻度达到 7 以上时提示「电量不足，已关闭」并自动关闭。
 - **实验性防御矩阵：**由旧「防御矩阵」改名并重做，见上方同名条目。旧版按住使用展开箭矢屏障的整段实现已被删除。
+- **简易短矛：**背刺追加伤害函数已整体注释，触发进度的物品模型条件改为不存在的模型，旧版「背刺 16 点伤害并折断」不再触发；最大耐久仍为 7，耐久耗尽后照常换成「断裂的简易短矛」。
+- **快速谐振步枪：**激光速度换算系数由 0.0006 降为 0.00043（约 −28.3%）。
 - **合成配方：**医疗包、加压止血带等四项配方文件有调整，材料与产物以重新生成的[合成表](recipes.md)为准；本页不重复配方明细。

@@ -14,6 +14,7 @@
   - [新手引导与提示](gameplay/guide.md)
   - [调查与线索](gameplay/survey.md)
   - [魔女审判](gameplay/tribunal.md)
+  - [万圣惊魂夜](gameplay/halloween.md)
   - [死亡、遗体与尸检](gameplay/death.md)
   - [大厅](gameplay/lobby.md)
   - [悖演间憩](gameplay/minigames.md)
